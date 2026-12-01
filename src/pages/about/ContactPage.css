@@ -1,0 +1,59 @@
+/* /contact: the address on a fill card beside phone / fax / email rows, then "Support Our Work". */
+
+/* The grid answers to the main column's width (which depends on the sidebar), not the viewport. */
+.contact-page__details {
+  container-type: inline-size;
+}
+
+.contact-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* Side by side once the address fits on the card at its natural width beside ~260px of rows. */
+@container (min-width: 660px) {
+  .contact-page__grid {
+    grid-template-columns: minmax(0, max-content) minmax(260px, 1fr);
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+}
+
+/* A Kicker is 12px caps; keep it so inside the card (cards size their own h2s at 17px). */
+.contact-page__visit .contact-page__kicker {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  letter-spacing: var(--tr-kicker);
+}
+
+.contact-page__address {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-style: normal;
+}
+
+.contact-page__address-line:first-child {
+  color: var(--navy);
+  font-weight: var(--fw-semibold);
+}
+
+.contact-page__line {
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-page__more {
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .contact-page__more {
+    margin-top: var(--space-7);
+  }
+}

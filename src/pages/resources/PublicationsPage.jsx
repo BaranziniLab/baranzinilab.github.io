@@ -1,13 +1,267 @@
-import { PageLayout } from '../../components';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import {
+  Button,
+  EmptyState,
+  Icon,
+  PageLayout,
+  Pagination,
+  Row,
+  RowList,
+  Kicker,
+  SearchField,
+  usePagination,
+} from '../../components';
+import {
+  findJournal,
+  groupByYear,
+  journalOptions,
+  matchesQuery,
+  publications,
+  yearOptions,
+} from './publicationData.js';
+import './PublicationsPage.css';
 
-// TODO(page agent): replace this placeholder with the real page.
-// Original: /publications (legacy /publication-list) — rows + title filter + ?journal= filter + Pagination.
-// Import data directly, e.g. import people from '../../data/people.json'; build with the
-// components in src/components (see DESIGN.md) and put page CSS in a sibling .css file.
-export default function PublicationsPage() {
+const PAGE_SIZE = 20;
+const DEBOUNCE_MS = 250;
+
+function plural(n, word) {
+  return `${n} ${word}${n === 1 ? '' : 's'}`;
+}
+
+/** One publication: title (to its page), authors, then journal · date · citation. */
+function PublicationRow({ pub }) {
+  // journal · date · citation. A separator stays at the end of the part before it, so a wrapped
+  // line never starts with a dot; the date and the citation never split.
+  const parts = [
+    pub.journal ? { key: 'journal', node: <cite className="publications-page__journal">{pub.journal}</cite> } : null,
+    pub.date || pub.year ? { key: 'date', node: <span className="publications-page__part num">{pub.date || pub.year}</span> } : null,
+    pub.citation ? { key: 'citation', node: <span className="publications-page__part num">{pub.citation}</span> } : null,
+  ].filter(Boolean);
   return (
-    <PageLayout title="Publications">
-      <p>This page is being rebuilt.</p>
+    <Row
+      to={pub.route || `/publications/${pub.slug}`}
+      title={pub.title}
+      meta={pub.authors ? <span className="publications-page__authors">{pub.authors}</span> : null}
+    >
+      <p className="publications-page__source">
+        {parts.map((part, i) => (
+          <Fragment key={part.key}>
+            {part.node}
+            {i < parts.length - 1 ? (
+              <>
+                <span className="publications-page__dot" aria-hidden="true">
+                  {'\u00a0·'}
+                </span>{' '}
+              </>
+            ) : null}
+          </Fragment>
+        ))}
+      </p>
+    </Row>
+  );
+}
+
+/** A native select on a fill, with a chevron. */
+function FilterSelect({ id, label, value, onChange, children }) {
+  return (
+    <div className="publications-page__field">
+      <label className="publications-page__label" htmlFor={id}>
+        {label}
+      </label>
+      <div className="publications-page__select">
+        <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+          {children}
+        </select>
+        <Icon name="chevron-down" size={16} className="publications-page__select-icon" />
+      </div>
+    </div>
+  );
+}
+
+export default function PublicationsPage() {
+  const [params, setParams] = useSearchParams();
+  const qParam = (params.get('q') || '').trim();
+  const journalParam = params.get('journal') || '';
+  const yearParam = (params.get('year') || '').trim();
+
+  // ?journal= accepts the journal key or its legacy slug (old /publications/<journal> pages).
+  const journal = useMemo(() => findJournal(journalParam), [journalParam]);
+  const journalValue = journal ? journal.slug : journalParam;
+  const knownYear = yearOptions.some((y) => y.year === yearParam);
+
+  // The search box is local state, written to ?q= after a short pause (instant, but one history entry).
+  const [text, setText] = useState(qParam);
+  const written = useRef(qParam);
+
+  useEffect(() => {
+    // The URL changed from outside (Back/Forward, a link): show its query in the box.
+    if (qParam !== written.current) {
+      written.current = qParam;
+      setText(qParam);
+    }
+  }, [qParam]);
+
+  const writeQuery = useCallback(
+    (value) => {
+      const next = value.trim();
+      written.current = next;
+      setParams(
+        (prev) => {
+          const out = new URLSearchParams(prev);
+          if (next) out.set('q', next);
+          else out.delete('q');
+          out.delete('page');
+          return out;
+        },
+        { replace: true, preventScrollReset: true },
+      );
+    },
+    [setParams],
+  );
+
+  useEffect(() => {
+    if (text.trim() === qParam) return undefined;
+    const timer = setTimeout(() => writeQuery(text), DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [text, qParam, writeQuery]);
+
+  const setFilter = (key, value) => {
+    setParams(
+      (prev) => {
+        const out = new URLSearchParams(prev);
+        if (value) out.set(key, value);
+        else out.delete(key);
+        out.delete('page');
+        return out;
+      },
+      { preventScrollReset: true },
+    );
+  };
+
+  const hasFilters = Boolean(qParam || journalParam || yearParam);
+
+  const reset = () => {
+    written.current = '';
+    setText('');
+    setParams(new URLSearchParams(), { preventScrollReset: true });
+  };
+
+  const filtered = useMemo(
+    () =>
+      publications.filter((pub) => {
+        if (journalParam && (!journal || pub.journalKey !== journal.slug)) return false;
+        if (yearParam && String(pub.year) !== yearParam) return false;
+        return matchesQuery(pub, qParam);
+      }),
+    [journal, journalParam, yearParam, qParam],
+  );
+
+  const { page, pageCount, pageItems, start, end, total } = usePagination(filtered, PAGE_SIZE);
+  const groups = useMemo(() => groupByYear(pageItems), [pageItems]);
+
+  const journalName = journal ? journal.name : journalParam;
+  const scope = [
+    journalParam ? ` in ${journalName}` : '',
+    yearParam ? ` from ${yearParam}` : '',
+    qParam ? ` matching “${qParam}”` : '',
+  ].join('');
+
+  return (
+    <PageLayout
+      title="Publications"
+      docTitle={journal ? `${journal.name} · Publications` : 'Publications'}
+      className="publications-page"
+    >
+      <div className="publications-page__main">
+        <div className="publications-page__filters" id="publication-filters">
+          <div className="publications-page__field publications-page__field--search">
+            <span className="publications-page__label" aria-hidden="true">
+              Title or author
+            </span>
+            <SearchField
+              id="publication-search"
+              label="Search publications by title or author"
+              placeholder="Search titles and authors"
+              value={text}
+              onChange={setText}
+              onSearch={writeQuery}
+            />
+          </div>
+          <FilterSelect id="publication-journal" label="Journal" value={journalValue} onChange={(v) => setFilter('journal', v)}>
+            <option value="">All journals</option>
+            {journalParam && !journal ? <option value={journalParam}>{journalParam}</option> : null}
+            {journalOptions
+              .filter((j) => j.count > 0 || j.slug === journalValue)
+              .map((j) => (
+                <option key={j.slug} value={j.slug}>
+                  {j.name} ({j.count})
+                </option>
+              ))}
+          </FilterSelect>
+          <FilterSelect id="publication-year" label="Year" value={yearParam} onChange={(v) => setFilter('year', v)}>
+            <option value="">All years</option>
+            {yearParam && !knownYear ? <option value={yearParam}>{yearParam}</option> : null}
+            {yearOptions.map((y) => (
+              <option key={y.year} value={y.year}>
+                {y.year} ({y.count})
+              </option>
+            ))}
+          </FilterSelect>
+        </div>
+
+        <div className="publications-page__status">
+          <p className="publications-page__count" aria-live="polite" aria-atomic="true">
+            {total === 0 ? (
+              <>No publications{scope}</>
+            ) : total > PAGE_SIZE ? (
+              <>
+                Showing{' '}
+                <strong className="num">
+                  {start + 1}–{end}
+                </strong>{' '}
+                of <strong className="num">{total}</strong> publications{scope}
+              </>
+            ) : (
+              <>
+                <strong className="num">{total}</strong> {total === 1 ? 'publication' : 'publications'}
+                {scope}
+              </>
+            )}
+          </p>
+          {hasFilters && total > 0 ? (
+            <Button variant="ghost" size="sm" arrow={false} icon={<Icon name="close" size={14} />} onClick={reset}>
+              Clear filters
+            </Button>
+          ) : null}
+        </div>
+
+        {total === 0 ? (
+          <EmptyState
+            title={journalParam && journal && journal.count === 0 ? `No publications from ${journal.name} are listed` : 'No publications match'}
+            action={<Button onClick={reset}>Clear filters</Button>}
+          >
+            Try another word, journal or year, or clear the filters to see all {plural(publications.length, 'publication')}.
+          </EmptyState>
+        ) : (
+          <div className="publications-page__results">
+            {groups.map((group) => (
+              <section key={group.year} className="publications-page__year" aria-labelledby={`pub-year-${group.year}`}>
+                <Kicker as="h2" id={`pub-year-${group.year}`} className="publications-page__year-label">
+                  <span className="num">{group.year}</span>
+                </Kicker>
+                <RowList density="compact">
+                  {group.items.map((pub) => (
+                    <PublicationRow key={pub.slug} pub={pub} />
+                  ))}
+                </RowList>
+              </section>
+            ))}
+          </div>
+        )}
+
+        <Pagination page={page} pageCount={pageCount} label="Publication pages" scrollTo="#publication-filters" />
+      </div>
     </PageLayout>
   );
 }

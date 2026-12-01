@@ -1,0 +1,283 @@
+/* Research articles (overview + Genetics / Immunology / Data Science).
+   An editorial column: prose held to a reading measure, a section rule on every h2,
+   figures on quiet fill plates that may run wider than the prose, captions beneath. */
+
+.research-article {
+  container: research-article / inline-size;
+  min-width: 0;
+}
+
+.research-nowrap {
+  white-space: nowrap;
+}
+
+/* ── Vertical rhythm ─────────────────────────────────── */
+.research-article__flow > * + * {
+  margin-top: var(--space-5);
+}
+
+.research-article__flow > * + .research-figure,
+.research-article__flow > * + .research-figures,
+.research-article__flow > .research-figure + *,
+.research-article__flow > .research-figures + * {
+  margin-top: var(--space-7);
+}
+
+.research-article__section {
+  margin-top: var(--space-8);
+}
+
+.research-article__section:first-child {
+  margin-top: 0;
+}
+
+/* ── Prose ───────────────────────────────────────────── */
+.research-article__prose {
+  max-width: 68ch;
+}
+
+/* ── Sub-headings inside a section (h3): kicker bar, sentence case ── */
+.research-article__subhead {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 68ch;
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.research-article__subhead::before {
+  content: '';
+  flex: none;
+  align-self: stretch;
+  width: 4px;
+  border-radius: 1px;
+  background: var(--teal);
+}
+
+.research-article__subhead > span {
+  min-width: 0;
+}
+
+.research-article__flow > * + .research-article__subhead {
+  margin-top: var(--space-7);
+}
+
+.research-article__flow > .research-article__subhead + * {
+  margin-top: var(--space-3);
+}
+
+/* Section titles are h2s inside the shared SectionHeader; give anchors room under the sticky nav. */
+.research-article__section [id] {
+  scroll-margin-top: var(--scroll-offset);
+}
+
+/* A heading that is itself a link (e.g. iMSMS). */
+.research-article__heading-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.research-article__heading-link:hover {
+  color: var(--blue);
+  text-decoration-color: var(--cyan);
+}
+
+.research-article__heading-icon {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: -1px;
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.research-article__heading-link:hover .research-article__heading-icon {
+  transform: translate(2px, -2px);
+}
+
+/* ── "Learn More" ────────────────────────────────────── */
+.research-article__cta {
+  margin: 0;
+}
+
+.research-article__flow > * + .research-article__cta {
+  margin-top: var(--space-4);
+}
+
+/* ── Figures ─────────────────────────────────────────── */
+.research-figure {
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+.research-figure__plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-5);
+  border-radius: var(--r-container);
+  background: var(--fill);
+}
+
+.research-figure__media {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Most figures are diagrams on white: multiply lets the plate show through the white, so the
+   figure reads as printed on the plate (no box inside a box). Photos barely change. */
+.research-figure__img {
+  mix-blend-mode: multiply;
+}
+
+.research-figure .research-figure__caption {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+/* Consecutive small figures. Narrow column: stacked. Medium (480-599px): each figure beside its
+   caption. Wide (600px+): side by side, plates in one row and captions aligned in the next. */
+.research-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6) var(--space-5);
+}
+
+.research-figures .research-figure__plate {
+  padding: var(--space-4);
+}
+
+@container research-article (min-width: 480px) and (max-width: 599px) {
+  .research-figures > .research-figure {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto;
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+}
+
+@container research-article (min-width: 600px) {
+  .research-figures--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .research-figures--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .research-figures > .research-figure {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-3);
+  }
+}
+
+/* Large figures open the full-size file. */
+.research-figure__zoom {
+  display: block;
+  border-radius: var(--r-element);
+  cursor: zoom-in;
+}
+
+@container research-article (max-width: 479px) {
+  .research-figure__plate {
+    padding: var(--space-4);
+  }
+}
+
+/* Phones: plates run to the screen edges so detailed figures get every pixel of width. */
+@media (max-width: 640px) {
+  .research-figure__plate,
+  .research-figures .research-figure__plate {
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-4) var(--space-3);
+    border-radius: 0;
+  }
+}
+
+/* …except small figures that sit beside their caption (they never span the column). */
+@container research-article (min-width: 480px) {
+  .research-figures .research-figure__plate {
+    margin-inline: 0;
+    padding: var(--space-4);
+    border-radius: var(--r-container);
+  }
+}
+
+/* ── Previous / next ─────────────────────────────────── */
+.research-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.research-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.research-pager__link--next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.research-pager__dir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--subtle);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-kicker);
+  text-transform: uppercase;
+}
+
+.research-pager__arrow {
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.research-pager__link--prev:hover .research-pager__arrow {
+  transform: translateX(-2px);
+}
+
+.research-pager__link--next:hover .research-pager__arrow {
+  transform: translateX(2px);
+}
+
+.research-pager__title {
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+@container research-article (max-width: 479px) {
+  .research-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .research-pager__link--next {
+    grid-column: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

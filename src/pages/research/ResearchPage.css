@@ -1,0 +1,67 @@
+/* /research overview: topic links row, then the three overview sections (ResearchArticle.css). */
+
+.research-page__topics {
+  margin-bottom: var(--space-8);
+}
+
+.research-page__topic-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@container research-article (min-width: 600px) {
+  .research-page__topic-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+.research-page__topic-item {
+  display: flex;
+  min-width: 0;
+}
+
+.research-page__topic {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.research-page__topic-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.research-page__topic-title {
+  min-width: 0;
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+}
+
+.research-page__topic-blurb {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+.research-page__topic-arrow {
+  flex: none;
+  margin-top: 4px;
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.research-page__topic:hover .research-page__topic-arrow {
+  transform: translateX(2px);
+}

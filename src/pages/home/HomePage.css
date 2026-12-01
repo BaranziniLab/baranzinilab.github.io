@@ -1,0 +1,96 @@
+/* Home: hero carousel on the full measure, then the intro (main column) beside the sidebar.
+   Column widths and breakpoints follow PageLayout so the home page lines up with every inner page. */
+
+.home-page {
+  padding-bottom: var(--section-gap);
+}
+
+.home-page__hero {
+  margin-top: var(--space-6);
+}
+
+/* ── Body: main column + sidebar ───────────────────────── */
+.home-page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
+  gap: var(--section-gap) var(--column-gap);
+  align-items: start;
+  margin-top: var(--section-gap);
+}
+
+.home-page__main {
+  min-width: 0;
+}
+
+.home-page__kicker {
+  margin-bottom: var(--space-4);
+}
+
+.home-page__headline {
+  max-width: 24ch;
+}
+
+.home-page__prose {
+  margin-top: var(--space-5);
+}
+
+/* The lab's network figure: white artwork resting on a quiet fill, no caption. */
+.home-page__figure {
+  margin-top: var(--space-7);
+  padding: clamp(12px, 2.4vw, 32px);
+  border-radius: var(--r-surface);
+  background: var(--fill);
+}
+
+/* ── Sidebar ───────────────────────────────────────────── */
+.home-page__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.home-page__aside-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home-research__cta {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 1240px) {
+  .home-page__body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+/* Below 1024px the sidebar moves under the main column, in two columns of cards. */
+@media (max-width: 1023px) {
+  .home-page__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-page__aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-page__hero {
+    margin-top: var(--space-4);
+  }
+
+  .home-page__figure {
+    margin-top: var(--space-6);
+  }
+
+  .home-page__aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

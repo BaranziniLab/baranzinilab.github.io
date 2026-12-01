@@ -1,0 +1,107 @@
+/* /news — a lead story on page 1, then hairline rows (RowList), then pagination. */
+
+/* Summary text (plain text with blank-line paragraphs in the data). */
+.news-summary {
+  overflow-wrap: anywhere;
+}
+
+.news-summary p {
+  margin: 0;
+}
+
+.news-summary p + p {
+  margin-top: var(--space-2);
+}
+
+/* ── Lead story (page 1) ─────────────────────────────── */
+.news-lead {
+  container-type: inline-size;
+  padding-bottom: var(--space-6);
+}
+
+.news-lead__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.news-lead__media,
+.news-lead__body {
+  min-width: 0;
+}
+
+.news-lead__kicker {
+  margin-bottom: var(--space-3);
+}
+
+.news-lead__title {
+  margin: 0;
+  color: var(--navy);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-tight);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.news-lead__title a {
+  color: inherit;
+}
+
+.news-lead__title a:hover {
+  color: var(--blue);
+}
+
+.news-lead__meta {
+  margin: var(--space-2) 0 0;
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.news-lead__summary {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.news-lead__more {
+  margin-top: var(--space-3);
+}
+
+/* Stacked (narrow column): a wider, shorter frame so the image does not dominate. */
+@container (max-width: 599px) {
+  .news-lead__media .news-lead__img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Image and text side by side once the main column is wide enough. */
+@container (min-width: 600px) {
+  .news-lead__inner {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    gap: var(--space-6);
+  }
+
+  .news-lead--text .news-lead__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Count under the page links ─────────────────────── */
+.news-page__count {
+  margin: var(--space-3) 0 0;
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  text-align: center;
+}
+
+/* With a single page there are no page links above it. */
+.row-list + .news-page__count {
+  margin-top: var(--space-6);
+}

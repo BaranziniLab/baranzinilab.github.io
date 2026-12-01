@@ -1,16 +1,43 @@
+import { useMemo } from 'react';
 import { useLocation } from 'react-router';
-import { PageLayout } from '../../components';
+import { NotFoundPage, PageLayout } from '../../components';
 import { sectionByKey, normalizePath } from '../../lib/site.js';
+import pages from '../../data/pages.json';
+import { parseArticle } from './researchContent.js';
+import { ArticleBlocks, ArticleSection, TopicPager } from './ResearchArticle.jsx';
 
-// TODO(page agent): replace this placeholder with the real research topic page.
-// One component serves /research/genetics, /research/immunology and /research/data-science;
-// pick the content by pathname (e.g. from src/data/research.json or pages.json).
+/**
+ * /research/genetics, /research/immunology, /research/data-science.
+ * One component; the content comes from pages.json by pathname. The page's HTML is laid out as
+ * an editorial article: intro prose, then one section per <h2> with its figures and captions,
+ * then links to the previous and next pages of the Research section.
+ */
 export default function ResearchTopicPage() {
   const { pathname } = useLocation();
-  const topic = sectionByKey('research').children.find((c) => normalizePath(c.href) === normalizePath(pathname));
+  const path = normalizePath(pathname);
+  const page = pages[path];
+  const article = useMemo(() => (page ? parseArticle(page.html) : null), [page]);
+
+  if (!page || !article) return <NotFoundPage />;
+
+  const pagesInSection = sectionByKey('research')?.children ?? [];
+  const index = pagesInSection.findIndex((child) => normalizePath(child.href) === path);
+  const prev = index > 0 ? pagesInSection[index - 1] : null;
+  const next = index >= 0 && index < pagesInSection.length - 1 ? pagesInSection[index + 1] : null;
+
   return (
-    <PageLayout title={topic?.label || 'Research'}>
-      <p>This page is being rebuilt.</p>
+    <PageLayout title={page.title} lead={page.lead || undefined} className="topic-page">
+      <article className="research-article topic-page__article" aria-label={page.title}>
+        {article.intro.length ? (
+          <div className="research-article__flow topic-page__intro">
+            <ArticleBlocks blocks={article.intro} fallbackAlt={page.title} />
+          </div>
+        ) : null}
+        {article.sections.map((section) => (
+          <ArticleSection key={section.id} section={section} />
+        ))}
+        <TopicPager prev={prev} next={next} />
+      </article>
     </PageLayout>
   );
 }

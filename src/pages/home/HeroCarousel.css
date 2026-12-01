@@ -1,0 +1,232 @@
+/* Home hero carousel: image left (~60%), navy panel right, teal block under the panel
+   (the original site's signature). Below 960px the image sits above the panel. */
+
+.hero-carousel {
+  --hero-accent-h: var(--space-3);
+  --hero-pad: clamp(24px, 3.2vw, 44px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-rows: minmax(0, 1fr) var(--hero-accent-h);
+  touch-action: pan-y pinch-zoom; /* horizontal swipes change slides; scrolling and zoom still work */
+}
+
+/* ── Image stack ───────────────────────────────────────── */
+.hero-carousel__media {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--r-surface) 0 0 var(--r-surface);
+  background: var(--paper);
+}
+
+/* A 3:2 floor for the image box. It grows with the panel when the text is taller,
+   so the hero has one height for every slide. */
+.hero-carousel__media::before {
+  content: '';
+  display: block;
+  padding-top: 66.667%;
+}
+
+.hero-carousel__image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+}
+
+/* The incoming image fades in on top of the outgoing one, so the page never shows through. */
+.hero-carousel__image.is-prev {
+  z-index: 1;
+  opacity: 1;
+}
+
+.hero-carousel__image.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+/* ── Navy panel ────────────────────────────────────────── */
+.hero-carousel__panel {
+  display: flex;
+  flex-direction: column;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding: var(--hero-pad);
+  border-radius: 0 var(--r-surface) var(--r-surface) 0;
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+.hero-carousel__controls {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.hero-carousel__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--h-touch);
+  height: var(--h-touch);
+  padding: 0;
+  border: 1px solid var(--on-navy-subtle);
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--on-navy);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.hero-carousel__control:hover {
+  border-color: var(--on-navy);
+  background: var(--navy-2);
+}
+
+.hero-carousel__control:active {
+  transform: scale(0.96);
+}
+
+.hero-carousel__control:focus-visible {
+  outline-offset: 3px;
+  border-radius: var(--r-full);
+}
+
+/* Every slide's text shares one grid cell: the panel is as tall as the longest slide. */
+.hero-carousel__slides {
+  display: grid;
+  margin-top: var(--space-6);
+  outline: none;
+}
+
+.hero-carousel__slides:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+  border-radius: var(--r-element);
+}
+
+.hero-carousel__slide {
+  grid-area: 1 / 1;
+  align-self: start;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  /* outgoing text: a quick fade, then hidden */
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    visibility 0s linear var(--dur-fast);
+}
+
+.hero-carousel__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  /* incoming text: waits for the outgoing text, then fades in */
+  transition:
+    opacity var(--dur-med) var(--ease) var(--dur-fast),
+    visibility 0s;
+}
+
+.hero-carousel__title {
+  margin: 0;
+  color: var(--on-navy);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-tight);
+  text-wrap: balance;
+}
+
+.hero-carousel__text {
+  margin: var(--space-3) 0 0;
+  max-width: 46ch;
+  color: var(--on-navy-muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.hero-carousel__cta {
+  margin-top: var(--space-5);
+}
+
+.hero-carousel__counter {
+  margin: auto 0 0;
+  padding-top: var(--space-5);
+  color: var(--on-navy-muted);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-caps);
+}
+
+/* ── Teal block under the panel ────────────────────────── */
+.hero-carousel__accent {
+  grid-column: 2;
+  grid-row: 2;
+  width: 30%;
+  min-width: var(--space-9);
+  border-radius: 0 0 var(--r-inner) 0;
+  background: var(--teal);
+}
+
+/* ── Narrower desktops: give the panel a little more room ── */
+@media (max-width: 1240px) {
+  .hero-carousel {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  }
+}
+
+/* ── Tablet and phone: image above the panel ───────────── */
+@media (max-width: 959px) {
+  .hero-carousel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto var(--hero-accent-h);
+  }
+
+  .hero-carousel__media {
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: var(--r-surface) var(--r-surface) 0 0;
+  }
+
+  /* 16:9 on tablets keeps the stacked hero within one screen; phones go back to 3:2 below. */
+  .hero-carousel__media::before {
+    padding-top: 56.25%;
+  }
+
+  .hero-carousel__panel {
+    grid-column: 1;
+    grid-row: 2;
+    border-radius: 0 0 var(--r-surface) 0;
+  }
+
+  .hero-carousel__accent {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .hero-carousel__text {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-carousel {
+    --hero-pad: var(--space-5);
+  }
+
+  .hero-carousel__media::before {
+    padding-top: 66.667%;
+  }
+
+  .hero-carousel__slides {
+    margin-top: var(--space-5);
+  }
+}

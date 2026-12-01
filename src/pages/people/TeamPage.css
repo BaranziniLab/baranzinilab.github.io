@@ -1,0 +1,145 @@
+/* Lab Team (/people): hairline rows, portrait at the left, the PI's row a little larger. */
+
+.team-page__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.team-page__member {
+  --team-photo: 160px;
+  display: grid;
+  grid-template-columns: var(--team-photo) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'photo head'
+    'photo text';
+  column-gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.team-page__photo {
+  grid-area: photo;
+  display: block;
+  align-self: start;
+  border-radius: var(--r-container);
+}
+
+.team-page__photo:hover {
+  text-decoration: none;
+}
+
+.team-page__photo .portrait {
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.team-page__photo:hover .portrait {
+  opacity: 0.92;
+}
+
+.team-page__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.team-page__name {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  overflow-wrap: anywhere;
+}
+
+.team-page__name a {
+  color: var(--navy);
+}
+
+.team-page__name a:hover {
+  color: var(--blue);
+}
+
+.team-page__position {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-medium);
+}
+
+.team-page__dept {
+  margin: var(--space-2) 0 0;
+}
+
+.team-page__text {
+  grid-area: text;
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+
+.team-page__teaser {
+  display: -webkit-box;
+  margin: 0;
+  max-width: var(--measure-prose);
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  white-space: pre-line;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+.team-page__member--featured .team-page__teaser {
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+
+.team-page__more {
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 1240px) {
+  .team-page__member {
+    --team-photo: 136px;
+    column-gap: var(--space-5);
+  }
+}
+
+/* Phones: portrait beside the name, the teaser runs the full width below. */
+@media (max-width: 640px) {
+  .team-page__member {
+    --team-photo: 88px;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'photo head'
+      'text text';
+    column-gap: var(--space-4);
+    padding: var(--space-5) 0;
+  }
+
+  .team-page__name {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .team-page__member--featured .team-page__name {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+  }
+
+  .team-page__position {
+    font-size: var(--fs-md);
+    line-height: var(--lh-md);
+  }
+
+  .team-page__text {
+    margin-top: var(--space-4);
+  }
+
+  .team-page__member--featured .team-page__teaser {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+}

@@ -1,0 +1,269 @@
+/* Alumni (/alumni). Narrow: stacked hairline rows with meta lines.
+   Wide (the list's own width >= 720px): an aligned, table-like list with column heads. */
+
+.alumni-page__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.alumni-page__filter {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.alumni-page__status {
+  margin: 0;
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.alumni-page__table {
+  container-type: inline-size;
+  container-name: alumni;
+}
+
+.alumni-page__head {
+  display: none;
+}
+
+.alumni-page__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  isolation: isolate;
+}
+
+.alumni-page__row {
+  position: relative;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Hover tint behind the row (never touching the hairlines); the name's link covers the row. */
+.alumni-page__row::before {
+  content: '';
+  position: absolute;
+  inset: 4px calc(-1 * var(--space-3));
+  z-index: -1;
+  border-radius: var(--r-element);
+  background: var(--fill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.alumni-page__row:hover::before,
+.alumni-page__row:focus-within::before {
+  opacity: 1;
+}
+
+.alumni-page__name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.alumni-page__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+
+.alumni-page__name {
+  min-width: 0;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.alumni-page__name a {
+  color: var(--navy);
+}
+
+.alumni-page__row:hover .alumni-page__name a {
+  color: var(--blue);
+}
+
+.alumni-page__cells {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0;
+  margin: var(--space-1) 0 0;
+  min-width: 0;
+}
+
+.alumni-page__cell {
+  min-width: 0;
+}
+
+/* Stacked: position on its own line, then "years · location". */
+.alumni-page__cell--position {
+  flex: 1 0 100%;
+}
+
+.alumni-page__cell--years + .alumni-page__cell--location:not(.is-empty) dd::before {
+  content: '·';
+  margin: 0 6px;
+  color: var(--ghost);
+}
+
+.alumni-page__cell dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.alumni-page__cell.is-empty {
+  display: none;
+}
+
+.alumni-page__cell--years dd,
+.alumni-page__cell--location dd {
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.alumni-page__cell--position dd {
+  color: var(--ink-2);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+.alumni-page__position + .alumni-page__institution::before {
+  content: ' · ';
+  color: var(--ghost);
+}
+
+.alumni-page__institution {
+  color: var(--muted);
+}
+
+.alumni-page__none {
+  color: var(--ghost);
+}
+
+/* ── Wide: aligned columns ───────────────────────────── */
+@container alumni (min-width: 720px) {
+  .alumni-page__head,
+  .alumni-page__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 3fr);
+    column-gap: var(--space-5);
+    align-items: baseline;
+  }
+
+  .alumni-page__head {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line-2);
+    color: var(--subtle);
+    font-size: var(--fs-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: var(--tr-caps);
+    text-transform: uppercase;
+  }
+
+  .alumni-page__list {
+    border-top: 0;
+  }
+
+  .alumni-page__row {
+    padding: var(--space-4) 0;
+  }
+
+  .alumni-page__cells {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.85fr);
+    column-gap: var(--space-5);
+    margin: 0;
+  }
+
+  .alumni-page__row .alumni-page__cell--years {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .alumni-page__row .alumni-page__cell--position {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .alumni-page__row .alumni-page__cell--location {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .alumni-page__cell--years + .alumni-page__cell--location:not(.is-empty) dd::before {
+    content: none;
+  }
+
+  .alumni-page__head .alumni-page__cells {
+    align-items: end;
+  }
+
+  .alumni-page__cell.is-empty {
+    display: block;
+  }
+
+  .alumni-page__name {
+    font-size: var(--fs-body);
+    line-height: var(--lh-md);
+    font-weight: var(--fw-semibold);
+  }
+
+  .alumni-page__who {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .alumni-page__cell--years dd,
+  .alumni-page__cell--location dd,
+  .alumni-page__cell--position dd {
+    font-size: var(--fs-md);
+    line-height: var(--lh-md);
+  }
+
+  .alumni-page__cell--years dd {
+    color: var(--ink-2);
+  }
+
+  .alumni-page__cell--location dd {
+    color: var(--muted);
+  }
+
+  .alumni-page__position,
+  .alumni-page__institution {
+    display: block;
+  }
+
+  .alumni-page__institution {
+    margin-top: 2px;
+    font-size: var(--fs-sm);
+    line-height: var(--lh-sm);
+  }
+
+  .alumni-page__position + .alumni-page__institution::before {
+    content: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .alumni-page__filter {
+    max-width: none;
+  }
+
+  .alumni-page__row::before {
+    inset: 4px calc(-1 * var(--space-2));
+  }
+}

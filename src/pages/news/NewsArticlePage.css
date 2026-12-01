@@ -1,0 +1,193 @@
+/* /news/:slug — meta line, lead figure, story body, links, newer/older tiles. */
+
+.news-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  margin: 0;
+  color: var(--subtle);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+.news-article__author {
+  color: var(--ink-2);
+  font-weight: var(--fw-medium);
+}
+
+.news-article__sep {
+  color: var(--ghost);
+}
+
+/* Lead figure: shown at its own size (never upscaled), capped in height. */
+.news-article__figure {
+  margin-bottom: var(--space-6);
+}
+
+.news-article .news-article__figure-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+  border-radius: var(--r-container);
+}
+
+/* Figures placed straight in the story body (not inside a paragraph) get room below. */
+.news-article__body > img,
+.news-article__body > a > img {
+  margin-bottom: var(--space-5);
+}
+
+.news-article__links {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-7);
+}
+
+.news-article__link-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.news-article__link-host .icon {
+  flex: none;
+  color: var(--teal-dark);
+}
+
+/* ── Footer: newer / older tiles + back link ─────────── */
+.news-article__footer {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.news-pager__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-pager__item {
+  min-width: 0;
+}
+
+.news-pager__item--older {
+  grid-column: 2;
+}
+
+.news-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-container);
+  background: var(--fill);
+  color: var(--navy);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.news-pager__link:hover {
+  background: var(--fill-strong);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.news-pager__item--older .news-pager__link {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.news-pager__dir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal-ink);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-kicker);
+  text-transform: uppercase;
+}
+
+.news-pager__dir .icon {
+  flex: none;
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.news-pager__item--newer .news-pager__link:hover .icon {
+  transform: translateX(-2px);
+}
+
+.news-pager__item--older .news-pager__link:hover .icon {
+  transform: translateX(2px);
+}
+
+.news-pager__title {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.news-pager__link:hover .news-pager__title {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.news-pager__date {
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.news-article__back {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .news-pager__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .news-pager__item--older {
+    grid-column: auto;
+  }
+
+  .news-pager__item--older .news-pager__link {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .news-article__footer {
+    margin-top: var(--space-7);
+  }
+}
+
+/* Workaround (see report): on phones the long story title in the breadcrumb trail wrapped onto
+   its own lines with a hanging separator. Keep the trail on one line; the H1 below carries the
+   full title. */
+@media (max-width: 640px) {
+  .news-article-page .breadcrumbs__item:last-child {
+    flex: 1 1 0;
+    min-width: 6ch;
+  }
+
+  .news-article-page .breadcrumbs__current {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

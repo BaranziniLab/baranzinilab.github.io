@@ -1,0 +1,86 @@
+/* Alumnus detail (/alumni/:slug): a definition list in hairline rows. */
+
+.alumnus-page__body--photo {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.alumnus-page__main {
+  min-width: 0;
+}
+
+.alumnus-page__fields {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.alumnus-page__field {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Labels keep their own case ("iPQB Rotation Program Only", "Year/s in Baranzini Lab"). */
+.alumnus-page__field dt {
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.alumnus-page__field dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  overflow-wrap: anywhere;
+}
+
+.alumnus-page__bio {
+  margin-top: var(--space-6);
+}
+
+.alumnus-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alumnus-page__back {
+  margin-top: var(--space-7);
+}
+
+@media (max-width: 640px) {
+  .alumnus-page__body--photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .alumnus-page__photo {
+    max-width: 160px;
+  }
+
+  .alumnus-page__field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+    padding: var(--space-3) 0;
+  }
+
+  .alumnus-page__field dd {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  .alumnus-page__back {
+    margin-top: var(--space-6);
+  }
+}

@@ -1,0 +1,174 @@
+/* Person profile (/people/:slug): portrait + facts, bio, publications. */
+
+.person-page__profile {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-7);
+}
+
+.person-page__photo {
+  min-width: 0;
+}
+
+.person-page__facts {
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+.person-page__position {
+  margin: 0;
+  color: var(--navy);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-tight);
+  text-wrap: balance;
+}
+
+.person-page__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+}
+
+.person-page__position + .person-page__list {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.person-page__list:empty {
+  display: none;
+}
+
+.person-page__fact {
+  min-width: 0;
+}
+
+.person-page__fact dt {
+  color: var(--subtle);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.person-page__fact dd {
+  margin: var(--space-1) 0 0;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+
+.person-page__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+}
+
+.person-page__contact .icon {
+  flex: none;
+  color: var(--teal-dark);
+}
+
+.person-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
+}
+
+/* ── Publications ───────────────────────────────────── */
+.person-page__pubs {
+  margin-top: var(--section-gap);
+}
+
+.person-page__pubs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.person-page__pubs-filter {
+  flex: 1 1 280px;
+  max-width: 420px;
+}
+
+.person-page__pubs-status {
+  margin: 0;
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.person-page__pubs-journal {
+  font-style: italic;
+}
+
+.person-page__pubs-self {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+}
+
+.person-page__pubs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 1240px) {
+  .person-page__profile {
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .person-page__profile {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .person-page__facts {
+    padding-top: 0;
+  }
+
+  .person-page__position {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .person-page__list {
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .person-page__position + .person-page__list {
+    padding-top: var(--space-3);
+  }
+
+  .person-page__fact dd {
+    font-size: var(--fs-md);
+    line-height: var(--lh-md);
+  }
+
+  .person-page__pubs-filter {
+    max-width: none;
+  }
+}
+
+.person-page__contact span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,106 @@
+/* Lab Photos (/lab-photos): a short photo essay. Each photo keeps its own proportions and is never
+   taller than ~72% of the viewport. Wide column: portraits sit beside their caption; landscapes
+   run the full column with the caption below. Narrow column: everything stacks. */
+
+.lab-photos-page__intro {
+  margin-bottom: var(--space-7);
+}
+
+.lab-photos-page__list {
+  container-type: inline-size;
+  container-name: lab-photos;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-photos-page__item + .lab-photos-page__item {
+  margin-top: var(--space-8);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.lab-photos-page__figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.lab-photos-page__frame {
+  width: min(100%, calc(var(--photo-ratio) * 72vh));
+  width: min(100%, calc(var(--photo-ratio) * 72svh));
+  min-width: 0;
+}
+
+.lab-photos-page__caption {
+  max-width: 60ch;
+  margin-top: var(--space-5);
+}
+
+.lab-photos-page__count {
+  margin: 0 0 var(--space-2);
+  color: var(--subtle);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.lab-photos-page__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+
+.lab-photos-page__text {
+  margin: var(--space-3) 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+@container lab-photos (min-width: 640px) {
+  .lab-photos-page__item--portrait .lab-photos-page__figure {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: end;
+  }
+
+  .lab-photos-page__item--portrait .lab-photos-page__frame {
+    width: min(60cqi, calc(var(--photo-ratio) * 72vh));
+    width: min(60cqi, calc(var(--photo-ratio) * 72svh));
+  }
+
+  .lab-photos-page__item--portrait .lab-photos-page__caption {
+    margin-top: 0;
+    padding-bottom: var(--space-2);
+  }
+
+  .lab-photos-page__item--landscape .lab-photos-page__caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--space-6);
+    align-items: baseline;
+    max-width: none;
+  }
+
+  .lab-photos-page__item--landscape .lab-photos-page__count {
+    grid-column: 1 / -1;
+  }
+
+  .lab-photos-page__item--landscape .lab-photos-page__text {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-photos-page__item + .lab-photos-page__item {
+    margin-top: var(--space-7);
+    padding-top: var(--space-7);
+  }
+
+  .lab-photos-page__caption {
+    margin-top: var(--space-4);
+  }
+}

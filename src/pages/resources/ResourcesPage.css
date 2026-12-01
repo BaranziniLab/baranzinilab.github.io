@@ -1,0 +1,112 @@
+/* Resources: an intro, then one hairline-separated row per tool
+   (title, figure, full description, download link). */
+
+.resources-page__intro {
+  max-width: var(--measure-prose);
+}
+
+.resources-page__tools {
+  container-type: inline-size;
+  list-style: none;
+  margin: var(--space-7) 0 0;
+  padding: 0;
+}
+
+/* Each tool opens on a hairline with a short teal segment, like a SectionHeader rule. */
+.resources-page__tool {
+  position: relative;
+  padding: var(--space-5) 0 var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.resources-page__tool::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--teal);
+}
+
+.resources-page__tool:last-child {
+  padding-bottom: 0;
+}
+
+.resources-page__tool-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'title'
+    'body';
+  row-gap: var(--space-5);
+}
+
+.resources-page__tool--media .resources-page__tool-inner {
+  grid-template-areas:
+    'title'
+    'media'
+    'body';
+}
+
+.resources-page__tool-title {
+  grid-area: title;
+  color: var(--navy);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-tight);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.resources-page__tool-media {
+  grid-area: media;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.resources-page__tool-body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.resources-page__tool-prose {
+  max-width: var(--measure-prose);
+}
+
+.resources-page__tool-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+/* Wide enough for text and figure side by side: the figure sits at the right of the
+   description, as on the original page. */
+@container (min-width: 620px) {
+  .resources-page__tool--media .resources-page__tool-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
+    grid-template-areas:
+      'title title'
+      'body media';
+    column-gap: var(--space-6);
+  }
+
+  .resources-page__tool-media {
+    max-width: none;
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .resources-page__tool {
+    padding-bottom: var(--space-7);
+  }
+
+  .resources-page__tool-title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

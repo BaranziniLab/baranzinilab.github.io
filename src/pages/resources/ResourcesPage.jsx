@@ -1,13 +1,78 @@
-import { PageLayout } from '../../components';
+import { Button, Img, PageLayout, Prose } from '../../components';
+import pages from '../../data/pages.json';
+import './ResourcesPage.css';
 
-// TODO(page agent): replace this placeholder with the real page.
-// Original: /resources — tools and datasets (SPOKE etc.).
-// Import data directly, e.g. import people from '../../data/people.json'; build with the
-// components in src/components (see DESIGN.md) and put page CSS in a sibling .css file.
-export default function ResourcesPage() {
+const page = pages['/resources'];
+
+/** Anchor id for a tool title: "Domain Knowledge Score (DKS)" -> "domain-knowledge-score-dks". */
+function anchorFor(title) {
+  return String(title)
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** One tool: title, its full description (with every inline link), its download link and its figure. */
+function ToolRow({ item }) {
+  const id = anchorFor(item.title);
+  const image = item.image?.src ? item.image : null;
   return (
-    <PageLayout title="Resources">
-      <p>This page is being rebuilt.</p>
+    <li className={`resources-page__tool${image ? ' resources-page__tool--media' : ''}`}>
+      <article className="resources-page__tool-inner" aria-labelledby={`tool-${id}`}>
+        <h2 className="resources-page__tool-title" id={`tool-${id}`}>
+          {item.title}
+        </h2>
+        {image ? (
+          <div className="resources-page__tool-media">
+            <Img
+              src={image.src}
+              alt={image.alt || item.title}
+              width={image.width}
+              height={image.height}
+              fit="contain"
+              rounded={false}
+              frame={false}
+            />
+          </div>
+        ) : null}
+        <div className="resources-page__tool-body">
+          <Prose html={item.html} className="resources-page__tool-prose" />
+          {item.link?.href ? (
+            <div className="resources-page__tool-action">
+              <Button href={item.link.href}>{item.link.label}</Button>
+            </div>
+          ) : null}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+export default function ResourcesPage() {
+  const hero = page.heroImage;
+  const items = (page.blocks || []).filter((b) => b.type === 'items').flatMap((b) => b.items || []);
+
+  return (
+    <PageLayout
+      title={page.title}
+      lead={page.lead || undefined}
+      className="resources-page"
+      hero={
+        hero?.src ? (
+          <Img src={hero.src} alt={hero.alt ?? ''} ratio="21/8" ratioSm="3/2" rounded="surface" eager />
+        ) : null
+      }
+    >
+      {page.html ? <Prose html={page.html} className="resources-page__intro" /> : null}
+      {items.length ? (
+        <ul className="resources-page__tools" aria-label="Tools">
+          {items.map((item) => (
+            <ToolRow key={item.title} item={item} />
+          ))}
+        </ul>
+      ) : null}
     </PageLayout>
   );
 }

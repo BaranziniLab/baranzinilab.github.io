@@ -1,13 +1,107 @@
-import { PageLayout } from '../../components';
+import { Icon, Img, PageLayout, Prose, Row, RowList } from '../../components';
+import { isExternal } from '../../lib/url.js';
+import pages from '../../data/pages.json';
+import { TrailingIcon } from './ResearchArticle.jsx';
+import './CollaboratorsPage.css';
 
-// TODO(page agent): replace this placeholder with the real page.
-// Original: /collaborators.
-// Import data directly, e.g. import people from '../../data/people.json'; build with the
-// components in src/components (see DESIGN.md) and put page CSS in a sibling .css file.
-export default function CollaboratorsPage() {
+/** "imsms.org" from "http://imsms.org/?page_id=21". */
+function hostOf(href) {
+  if (!href || !isExternal(href)) return null;
+  try {
+    return new URL(href, 'https://example.invalid').hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+
+function imageOf(image, name) {
+  if (!image) return undefined;
+  if (typeof image === 'string') return { src: image, alt: name };
+  return image.src ? { src: image.src, alt: image.alt || name, fit: 'contain' } : undefined;
+}
+
+/** One collaborator: title (linked, new tab when external), the site's host, optional logo and text. */
+function CollaboratorRow({ item }) {
+  const href = item.link?.href;
+  const label = item.link?.label;
+  const external = href ? isExternal(href) : false;
+  const host = hostOf(href);
+  const showLabel = label && label !== item.title;
+  const meta =
+    host || showLabel ? (
+      <>
+        {showLabel ? <span>{label}</span> : null}
+        {showLabel && host ? <span aria-hidden="true"> · </span> : null}
+        {host ? <span>{host}</span> : null}
+      </>
+    ) : null;
   return (
-    <PageLayout title="Collaborators">
-      <p>This page is being rebuilt.</p>
+    <Row
+      href={href}
+      titleAs="p"
+      title={
+        external ? (
+          <TrailingIcon text={item.title} icon={<Icon name="external" size={15} className="collab-page__ext" />} />
+        ) : (
+          item.title
+        )
+      }
+      meta={meta}
+      thumb={imageOf(item.image, item.title)}
+      thumbSize="sm"
+      className="collab-page__row"
+    >
+      {item.html ? <Prose html={item.html} size="sm" /> : null}
+    </Row>
+  );
+}
+
+function Block({ block }) {
+  if (block?.type === 'items' && block.items?.length) {
+    return (
+      <RowList className="collab-page__list" label="Collaborators">
+        {block.items.map((item, i) => (
+          <CollaboratorRow key={`${item.title}-${i}`} item={item} />
+        ))}
+      </RowList>
+    );
+  }
+  if (block?.html) return <Prose html={block.html} className="collab-page__prose" />;
+  return null;
+}
+
+/**
+ * /collaborators: lead, the group photo, then the collaborating groups as link rows
+ * (pages['/collaborators'].blocks, placed before or after the page HTML per blocksPosition).
+ */
+export default function CollaboratorsPage() {
+  const page = pages['/collaborators'];
+  const photo = page.heroImage;
+  const html = String(page.html || '').trim();
+  const blocks = (page.blocks || []).map((block, i) => <Block key={i} block={block} />);
+  const blocksFirst = page.blocksPosition === 'before';
+
+  return (
+    <PageLayout title={page.title} lead={page.lead} className="collab-page">
+      <div className="collab-page__flow">
+        {photo ? (
+          <Img
+            src={photo.src}
+            alt={photo.alt || page.title}
+            width={photo.width}
+            height={photo.height}
+            ratio="16/9"
+            ratioSm="4/3"
+            position="center 64%"
+            rounded="surface"
+            eager
+            className="collab-page__photo"
+          />
+        ) : null}
+        {blocksFirst ? blocks : null}
+        {html ? <Prose html={html} className="collab-page__prose" /> : null}
+        {blocksFirst ? null : blocks}
+      </div>
     </PageLayout>
   );
 }

@@ -1,0 +1,263 @@
+/* One publication: byline (authors), a facts list, actions, full citation,
+   lab members, then previous/next. */
+
+/* Publication titles run to 180 characters. PageLayout caps the H1 at 22ch, which stacks a
+   long title six or seven lines deep; give it a wider measure on this page only.
+   (Workaround: PageLayout has no long-title variant yet.) */
+.publication-page .page-layout__title {
+  max-width: 36ch;
+}
+
+.publication-page__authors {
+  max-width: var(--measure-prose);
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-h3);
+  line-height: 28px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* ── Facts ───────────────────────────────────────────── */
+.publication-page__facts {
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.publication-page__fact {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: var(--space-1) var(--space-5);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.publication-page__fact dt {
+  color: var(--subtle);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.publication-page__fact dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+
+.publication-page__journal cite {
+  font-style: italic;
+}
+
+.publication-page__abbrev {
+  color: var(--subtle);
+}
+
+.publication-page__ext {
+  display: inline;
+  overflow-wrap: anywhere;
+}
+
+.publication-page__ext-tail {
+  white-space: nowrap;
+}
+
+.publication-page__ext-icon {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -1px;
+  color: var(--teal-dark);
+}
+
+/* ── Actions ─────────────────────────────────────────── */
+.publication-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.publication-page__actions .button {
+  max-width: 100%;
+}
+
+/* ── Sections ────────────────────────────────────────── */
+.publication-page__section {
+  margin-top: var(--space-8);
+}
+
+.publication-page__abstract {
+  max-width: var(--measure-prose);
+  margin: 0;
+}
+
+.publication-page__cite-text {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  overflow-wrap: anywhere;
+}
+
+.publication-page__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.publication-page__copy-note {
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+/* ── Lab members ─────────────────────────────────────── */
+.publication-page__members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-2) var(--space-5);
+  /* The hover fill reaches 8px past the text column, so portraits line up with the text edge. */
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0;
+  list-style: none;
+}
+
+.publication-page__member {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-2);
+  border-radius: var(--r-container);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.publication-page__member:hover,
+.publication-page__member:focus-within {
+  background: var(--fill);
+}
+
+.publication-page__member .portrait {
+  flex: none;
+}
+
+.publication-page__member-text {
+  min-width: 0;
+}
+
+.publication-page__member-link {
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+/* The name's link covers the whole entry. */
+.publication-page__member-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-container);
+}
+
+.publication-page__member-link:hover {
+  color: var(--blue);
+}
+
+.publication-page__member-role {
+  margin: 2px 0 0;
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+/* ── Previous / next ─────────────────────────────────── */
+.publication-page__pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.publication-page__pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.publication-page__pager-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--teal-ink);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-kicker);
+  text-transform: uppercase;
+}
+
+.publication-page__pager-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  color: var(--navy);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  font-weight: var(--fw-semibold);
+  overflow-wrap: anywhere;
+}
+
+.publication-page__pager-meta {
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  overflow-wrap: anywhere;
+}
+
+.publication-page__pager-year {
+  white-space: nowrap;
+}
+
+.publication-page__back {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .publication-page__authors {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  .publication-page__fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .publication-page__section,
+  .publication-page__pager {
+    margin-top: var(--space-7);
+  }
+
+  .publication-page__pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .publication-page__pager-empty {
+    display: none;
+  }
+}

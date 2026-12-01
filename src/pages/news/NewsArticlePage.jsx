@@ -1,18 +1,129 @@
-import { useParams } from 'react-router';
-import { PageLayout } from '../../components';
-import { titleFromSlug } from '../../lib/slug.js';
+import { Link, useParams } from 'react-router';
+import { PageLayout, Prose, Img, RowList, Row, SectionHeader, Button, Icon, NotFoundPage } from '../../components';
+import { stories, byline, hostOf, capitalize, bodyHasImage, withImageAlt, listHrefFor } from './newsUtils.js';
+import './NewsArticlePage.css';
 
-// TODO(page agent): replace this placeholder with the real detail page.
-// Route /news/:slug — headline, date, author, image, body html (src/data/news.json).
-// Look the record up by slug in its data file, e.g.
-//   import people from '../../data/people.json';
-//   const person = people.find((p) => p.slug === slug);
-// and render <NotFoundPage /> when it is missing.
+/** Newer / older story tiles, in the order of the news list (newest first). */
+function StoryPager({ newer, older }) {
+  if (!newer && !older) return null;
+  return (
+    <nav className="news-pager" aria-label="More stories">
+      <ul className="news-pager__list">
+        {newer ? (
+          <li className="news-pager__item news-pager__item--newer">
+            <Link to={newer.route} className="news-pager__link" rel="prev">
+              <span className="news-pager__dir">
+                <Icon name="arrow-left" size={14} />
+                Newer story
+              </span>
+              <span className="news-pager__title">{newer.title}</span>
+              <time className="news-pager__date" dateTime={newer.date}>
+                {newer.dateDisplay}
+              </time>
+            </Link>
+          </li>
+        ) : null}
+        {older ? (
+          <li className="news-pager__item news-pager__item--older">
+            <Link to={older.route} className="news-pager__link" rel="next">
+              <span className="news-pager__dir">
+                Older story
+                <Icon name="arrow-right" size={14} />
+              </span>
+              <span className="news-pager__title">{older.title}</span>
+              <time className="news-pager__date" dateTime={older.date}>
+                {older.dateDisplay}
+              </time>
+            </Link>
+          </li>
+        ) : null}
+      </ul>
+    </nav>
+  );
+}
+
 export default function NewsArticlePage() {
   const { slug } = useParams();
+  const index = stories.findIndex((n) => n.slug === slug);
+  if (index < 0) return <NotFoundPage />;
+
+  const item = stories[index];
+  const newer = stories[index - 1];
+  const older = stories[index + 1];
+  const author = byline(item);
+  // The lead image is shown on its own only when the story body does not already show it
+  // (or another figure standing in for it).
+  const showLeadImage = Boolean(item.image) && !item.imageInBody && !bodyHasImage(item.html);
+  const html = withImageAlt(item.html, item.imageAlt || item.title);
+  const links = (item.links || []).filter((l) => l?.href);
+
   return (
-    <PageLayout title={titleFromSlug(slug)}>
-      <p>This page is being rebuilt.</p>
+    <PageLayout
+      title={item.title}
+      kicker="News"
+      className="news-article-page"
+      lead={
+        <p className="news-article__meta">
+          {author ? <span className="news-article__author">{author}</span> : null}
+          {author ? (
+            <span className="news-article__sep" aria-hidden="true">
+              ·
+            </span>
+          ) : null}
+          <time dateTime={item.date}>{item.dateDisplay}</time>
+        </p>
+      }
+    >
+      <article className="news-article" aria-label={item.title}>
+        {showLeadImage ? (
+          <Img
+            src={item.image}
+            alt={item.imageAlt || item.title}
+            className="news-article__figure"
+            imgClassName="news-article__figure-img"
+            rounded={false}
+            frame={false}
+            eager
+          />
+        ) : null}
+
+        <Prose html={html} measure className="news-article__body" />
+
+        {links.length ? (
+          <section className="news-article__links" aria-labelledby="story-links">
+            <SectionHeader title="Links in this story" id="story-links" />
+            <RowList density="compact">
+              {links.map((link, i) => (
+                <Row
+                  key={`${link.href}-${i}`}
+                  href={link.href}
+                  titleAs="h3"
+                  title={capitalize(link.label) || hostOf(link.href)}
+                  meta={
+                    <span className="news-article__link-host">
+                      {hostOf(link.href)}
+                      <Icon name="external" size={12} />
+                    </span>
+                  }
+                />
+              ))}
+            </RowList>
+          </section>
+        ) : null}
+      </article>
+
+      <footer className="news-article__footer">
+        <StoryPager newer={newer} older={older} />
+        <Button
+          variant="ghost"
+          to={listHrefFor(index)}
+          arrow={false}
+          icon={<Icon name="arrow-left" size={16} />}
+          className="news-article__back"
+        >
+          All news
+        </Button>
+      </footer>
     </PageLayout>
   );
 }

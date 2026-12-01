@@ -1,0 +1,170 @@
+/* Publications: a filter bar (title/author search, journal, year), a result count,
+   then hairline rows grouped under kicker-style year labels, then pagination. */
+
+.publications-page__main {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+/* ── Filter bar ──────────────────────────────────────── */
+.publications-page__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 132px);
+  grid-template-areas:
+    'search search'
+    'journal year';
+  gap: var(--space-4) var(--space-3);
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.publications-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.publications-page__field--search {
+  grid-area: search;
+}
+
+.publications-page__field:nth-child(2) {
+  grid-area: journal;
+}
+
+.publications-page__field:nth-child(3) {
+  grid-area: year;
+}
+
+.publications-page__label {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-caps);
+  text-transform: uppercase;
+}
+
+.publications-page__select {
+  position: relative;
+  min-width: 0;
+}
+
+.publications-page__select select {
+  display: block;
+  width: 100%;
+  height: 38px;
+  padding: 0 36px 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--r-element);
+  background: var(--fill);
+  color: var(--ink);
+  font-size: var(--fs-md);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.publications-page__select select:hover {
+  background: var(--fill-strong);
+}
+
+.publications-page__select select:focus-visible {
+  background: var(--paper);
+  border-color: var(--blue);
+  border-radius: var(--r-element);
+}
+
+.publications-page__select-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* One row of three controls when the column is wide enough. */
+@container (min-width: 700px) {
+  .publications-page__filters {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 132px);
+    grid-template-areas: 'search journal year';
+  }
+}
+
+/* ── Count + clear ───────────────────────────────────── */
+.publications-page__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  min-height: var(--h-control);
+  margin: var(--space-6) 0 var(--space-6);
+}
+
+.publications-page__count {
+  margin: 0;
+  min-width: 0;
+  color: var(--subtle);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  overflow-wrap: anywhere;
+}
+
+.publications-page__count strong {
+  color: var(--ink);
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Results ─────────────────────────────────────────── */
+.publications-page__year + .publications-page__year {
+  margin-top: var(--space-7);
+}
+
+/* The year: a kicker (teal bar, tracked caps) sitting on the group's first hairline. */
+.publications-page__year-label {
+  margin-bottom: var(--space-3);
+}
+
+.publications-page__authors {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.publications-page__source {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.publications-page__journal {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.publications-page__part {
+  white-space: nowrap;
+}
+
+.publications-page__dot {
+  margin: 0 0.15em 0 0.1em;
+  color: var(--ghost);
+}
+
+@media (max-width: 640px) {
+  .publications-page__authors {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .publications-page__status {
+    margin: var(--space-5) 0;
+  }
+}
