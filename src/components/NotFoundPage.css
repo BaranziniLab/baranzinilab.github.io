@@ -1,0 +1,8 @@
+.not-found-page__search {
+  max-width: 560px;
+}
+
+.not-found-page__actions {
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

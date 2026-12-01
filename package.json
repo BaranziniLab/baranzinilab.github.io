@@ -1,0 +1,28 @@
+{
+  "name": "baranzini-lab-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React rebuild of the Baranzini Lab website at UCSF.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve:qa": "vite build && vite preview --port 4173 --strictPort",
+    "qa:shots": "node scripts/qa/screenshot.mjs",
+    "qa:layout": "node scripts/qa/check-layout.mjs",
+    "qa:states": "node scripts/qa/shell-states.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.0",
+    "dompurify": "^3.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.2",
+    "vite": "^8.4.0"
+  }
+}

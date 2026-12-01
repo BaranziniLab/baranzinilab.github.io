@@ -1,0 +1,377 @@
+# Baranzini Lab website · Design system
+
+The content and the tabs of the original site (baranzinilab.ucsf.edu), on the UCSF colours, in the
+Biorouter design language (minimal, calm, precise), set in a National Geographic-like face.
+
+- **Stack:** Vite + React 19 + react-router 7 (`createBrowserRouter`), plain JSX, plain CSS.
+- **Font:** Figtree (self-hosted, `@fontsource-variable/figtree`), the closest open-license match to
+  National Geographic's proprietary Geograph. Never reference National Geographic's font files.
+- **Living reference:** `/design` renders every component below with sample content.
+
+```
+src/
+  main.jsx, App.jsx           router (routes, legacy redirects), entry
+  styles/tokens.css           every colour, size, radius, duration, shadow (the only place hexes live)
+  styles/base.css             reset, document defaults, .wrap/.sr-only/.cluster/.stack utilities
+  components/                 shared components, one .jsx + one .css each; import from 'components'
+  components/layout/          the shell: UcsfBar, SiteHeader, MainNav, MobileNav, Footer, SkipLink, ScrollToTop
+  lib/                        site.json helpers (sections), useDocumentTitle, url + text helpers
+  pages/<section>/<Page>.jsx  one file per route, with its own <Page>.css beside it
+  data/*.json                 content (extracted; read-only for page code)
+public/images, public/files   assets referenced from the data as "/images/…", "/files/…"
+scripts/qa/                   screenshot + layout checks (see QA)
+```
+
+---
+
+## 1. Principles
+
+1. **Calm.** White paper, flat surfaces. Nothing glows, bounces or gradients.
+2. **Fills before lines.** Cards, fields, chips and secondary buttons rest on `--fill` with a
+   transparent 1px border, and step to `--fill-strong` on hover. Lines are structural only: row
+   separators, section rules, the header edge, table rules.
+3. **Rows, not cards, for anything enumerable.** Publications, news, alumni, search results,
+   openings: hairline-separated rows (`RowList` + `Row`). A card is for one standalone thing.
+   A box never sits inside a box.
+4. **Colour is evidence.** Teal marks *where you are* (active nav underline, current-page rail,
+   kicker bars, section-rule segment). `--cta` blue marks *the* primary action. Hover is neutral.
+   No coloured section backgrounds, no decorative colour.
+5. **Shadows only on floating things:** the nav dropdown. Nothing else casts a shadow.
+6. **One headline per page hero is two-tone:** first line navy, second line `--soft`.
+7. **Everything reachable, everything visible when focused:** 2px cyan focus ring, keyboard dropdowns,
+   skip link, 24px minimum tap targets on phones.
+8. **No overlap, no overflow** at any width from 320px up. `npm run qa:layout` enforces it.
+
+## 2. Tokens (`src/styles/tokens.css`)
+
+Use the custom properties, never raw hex, in page CSS.
+
+### Colour
+
+| Token | Value | Use |
+|---|---|---|
+| `--navy` | `#052049` | Brand ink: UCSF bar, footer, headings, wordmark, active chip |
+| `--blue` | `#0F388A` | Links (`--link`), ghost buttons |
+| `--cta` / `--cta-hover` | `#006BE9` / `#0058C2` | Primary buttons only ("light blue for buttons") |
+| `--cyan` | `#178CCB` | Link hover underline, focus ring (`--focus`) |
+| `--teal` | `#16A0AC` | UCSF accent: rails, kicker bars, active underline. Never text on white |
+| `--teal-dark` | `#14828C` | Arrows, list markers, accent on washes |
+| `--teal-ink` | `#0E6E77` | Teal as small text (row eyebrows), 6.0:1 |
+| `--paper` | `#FFFFFF` | Page ground |
+| `--fill` / `--fill-strong` | `#F2F4F6` / `#E6E9ED` | Resting fill / hover fill |
+| `--wash-blue` | `#E6EEF6` | Portrait fallback, selected tint |
+| `--wash-cyan` | `#E2F4FC` | Informational note, search highlight |
+| `--wash-teal` | `#E8F6F8` | "New" mark, teal-accented note |
+| `--line` / `--line-2` | `#E1E5EA` / `#CBD2DA` | Hairline / table-head rule |
+| `--ink` | `#1D2433` | Body text (15.5:1) |
+| `--ink-2` | `#3A4356` | Secondary prose, nav labels |
+| `--muted` | `#4F586B` | Descriptions, captions (7.1:1) |
+| `--subtle` | `#5B6477` | Meta lines, dates, placeholders (5.9:1; 5.4:1 on fill) |
+| `--soft` | `#6B7486` | Second line of a two-tone headline (4.7:1) |
+| `--ghost` | `#9AA3B2` | Decoration only (separators), never text |
+| `--on-navy`, `--on-navy-muted`, `--on-navy-subtle` | white, 78%, 64% | Text on navy |
+
+All text tokens pass WCAG AA on `--paper` and `--fill`.
+
+### Type (Figtree)
+
+| Token | Size / line | Use |
+|---|---|---|
+| `--fs-xs` | 12 / 16 | Kickers (uppercase, `--tr-kicker` .2em, 700), chips sm, legal |
+| `--fs-sm` | 13 / 20 | Meta, breadcrumbs, captions, UCSF bar |
+| `--fs-md` | 14 / 22 | Buttons, sidebar text, row descriptions, menus |
+| `--fs-body` | 16 / 26 | Page prose (default) |
+| `--fs-h3` | 17 / 24 | Row titles, card titles |
+| `--fs-h2` | 24 / 32 | Section titles, prose h2 |
+| `--fs-title` | clamp(30px, 3.2vw, 44px) / 1.1 | Page H1 |
+| `--fs-display` | clamp(36px, 5vw, 64px) / 1.04 | Home hero headline |
+
+Headlines: weight 600, tracking `--tr-tight` (−0.02em; display −0.03em), `text-wrap: balance`.
+Weights: 400 body, 500 nav/controls, 600 headings and emphasis, 700 kickers only.
+Use `font-variant-numeric: tabular-nums` (`.num`) for years, counts, page numbers.
+
+### Space, geometry, motion
+
+- Space: `--space-1…9` = 4, 8, 12, 16, 24, 32, 48, 64, 96. `--section-gap` = clamp(56px, 7vw, 96px).
+- Measure: `.wrap` = `min(100% - 2 × --gutter, 1240px)` centred; `--gutter` = max(20px, 5vw).
+  Prose measure `--measure-prose` = 72ch (opt-in via `<Prose measure>`).
+- Radii: `--r-inner` 4 (chips' inner, code), `--r-element` 8 (buttons, fields, menu items, row hover),
+  `--r-container` 12 (cards, images, dropdown), `--r-surface` 16 (hero images), `--r-full` (circles, pills).
+- Controls: `--h-control` 32, `--h-cta` 40, `--h-touch` 44.
+- Motion: `--ease` cubic-bezier(0.24, 1, 0.4, 1); `--dur-fast` 125ms (hover), `--dur-menu` 175ms
+  (dropdowns), `--dur-med` 300ms (panels, header edge), `--dur-slow` 525ms (reveal). Reveal = 8px rise +
+  fade. No bounce. `prefers-reduced-motion` nulls every transition globally.
+- Shadows: `--shadow-popover` (dropdown). Layers: `--z-sticky` 100, `--z-dropdown` 200, `--z-overlay` 300.
+
+### Breakpoints
+
+| Width | What changes |
+|---|---|
+| ≥ 1241 | Full measure 1240px; sidebar 340px |
+| 1024–1240 | Sidebar 300px |
+| < 1024 (`max-width: 1023px`) | Sidebar moves under the content (cards in 2 columns); section pages become a chip row under the H1 |
+| < 960 (`max-width: 959px`) | Header becomes one 60px row: wordmark, search link, 44px menu button → full-height menu panel |
+| ≤ 720 | UCSF bar shows logo + 3 compact links (university name is visually hidden) |
+| ≤ 640 | Rows stack their aside; thumbnails shrink to 88px; sidebar cards 1 column; `ratioSm` applies |
+| ≤ 560 | Footer one column |
+
+Write media queries with these numbers (`max-width: 1023px`, `959px`, `640px`).
+
+## 3. The shell (already wired in `App.jsx`; pages never render it)
+
+`Layout` = `SkipLink` → `UcsfBar` → `SiteHeader` (sticky) → `<main id="main">` → `Footer`, plus `ScrollToTop`.
+
+- **UcsfBar:** navy 40px; UCSF logo (`/images/brand/ucsf-logo.svg`, text "UCSF" fallback) +
+  "University of California San Francisco"; right: UCSF Health, Search UCSF, About UCSF. No "Give".
+- **SiteHeader:** row 1 = "Baranzini Lab" wordmark + `SearchField` (→ `/search?q=`); row 2 = `MainNav`
+  from `site.json`. Sticky with a negative top: once scrolled only the nav row stays, gains a compact
+  wordmark and a hairline.
+- **MainNav:** items with children are disclosure buttons: open on hover, click, Enter/Space or ArrowDown;
+  ArrowUp/Down/Home/End move inside; Escape or an outside click closes and returns focus. Active section
+  = teal 3px underline; current page in a menu = teal rail.
+- **MobileNav (< 960px):** full-width panel under the header: search, accordion sections (current one
+  open), UCSF links. Closes on navigation, Escape, or resizing to desktop. Locks page scroll.
+- **Footer:** navy; "Baranzini Lab at UCSF" + tagline; Visit (address); Contact (phone, fax, email →
+  /contact); hairline; © + legal links.
+- **Sections** (`lib/site.js` → `sectionForPath(pathname)`): about = /about, /news, /openings, /contact ·
+  people = /people, /alumni, /lab-photos · research = /research/** · collaborators · resources =
+  /resources, /publications/** · news-events = /news-events. (/news belongs to About Us, as on the
+  original site.)
+
+## 4. Page template: `PageLayout`
+
+```jsx
+import { PageLayout, Prose, Img } from '../../components';
+import pages from '../../data/pages.json';
+
+export default function AboutPage() {
+  const page = pages['/about'];
+  return (
+    <PageLayout
+      title={page.title}
+      lead={page.lead}
+      hero={page.heroImage && <Img src={page.heroImage.src} alt={page.heroImage.alt} ratio="21/8" ratioSm="3/2" rounded="surface" eager />}
+      className="about-page"
+    >
+      <Prose html={page.html} />
+    </PageLayout>
+  );
+}
+```
+
+Renders: breadcrumbs → kicker → H1 (+ optional muted second line) → lead → (chip row < 1024px) →
+optional hero → main column + sidebar. It sets `document.title` to "<title> | Baranzini Lab".
+
+| Prop | Default | Meaning |
+|---|---|---|
+| `title` | required | H1 (string or node) |
+| `titleMuted` | – | Second line of the H1 in `--soft` (the two-tone headline) |
+| `docTitle` | `title` text | `<title>` override (`""` gives just "Baranzini Lab") |
+| `kicker` | section label | Eyebrow above the H1; hidden automatically when it equals the title; `false` hides |
+| `lead` | – | Intro paragraph(s), 20/30 |
+| `breadcrumbs` | auto | `[{ label, to }]` to override; `false` hides. Auto: Home › Section › (section page) › Title |
+| `section` | from URL | Force a section key |
+| `hero` | – | Node between header and columns, full measure (use `<Img eager …/>`) |
+| `headerAside` | – | Node right of the H1 (e.g. a `Button`) |
+| `sidebar` | `true` | `true` = SectionNav + Support + Join; `false` = full width; node = custom sidebar |
+| `sidebarBefore` / `sidebarAfter` | – | Extra blocks around Support/Join (e.g. `LatestNewsBlock`) |
+| `subnav` | `true` | `false` hides the < 1024px chip row |
+| `className` | – | Your page block name (e.g. `team-page`) |
+
+Rules: one H1 per page (PageLayout's). Sections inside the main column use `SectionHeader` (h2).
+Space top-level sections with `.page-section` (adds `--section-gap` between siblings). The home page
+is full width: compose it from components (no PageLayout sidebar), call `useDocumentTitle('')`.
+
+## 5. Components (`import { … } from '../../components'`)
+
+### Kicker
+NatGeo eyebrow: 12px, uppercase, .2em, 700, 4px teal bar. Write natural case.
+`<Kicker>Latest news</Kicker>` · props: `as` ('p'), `bar` (true), `tone` ('default' | 'on-dark'), `id`, `className`.
+
+### SectionHeader
+Hairline rule with a 40px teal segment, a small label, optional "see all" link.
+`<SectionHeader title="Publications" link={{ to: '/publications', label: 'All publications' }} />`
+Props: `title`, `as` ('h2'), `id`, `variant` ('label' 12px caps | 'title' 24px), `description`, `link` ({ to | href, label }).
+A `RowList` directly after it drops its own top hairline.
+
+### Headline
+`<Headline first="Exploring the genetics" second="of complex diseases." />` · props: `as` ('h1'), `size`
+('display' | 'title'), `first`, `second`. One per page (the home hero). Inner pages use PageLayout's `titleMuted`.
+
+### Prose
+`<Prose html={record.html} />` renders HTML from the data. Props: `html`, `size` ('md' 16px | 'sm' 14px),
+`measure` (cap at 72ch), `as`, `className`; or children instead of `html`.
+- Sanitized with DOMPurify (no scripts/styles/handlers; `class` and `style` attributes are dropped).
+  Iframes are kept only from YouTube, Vimeo, Google, UCSF, Box; they become responsive 16:9.
+- Expects plain semantic HTML: `p, h2–h4, ul/ol/li, blockquote, table, figure/figcaption, img, a,
+  strong/em, iframe, hr, dl`. Do not put an `h1` in data HTML (PageLayout owns it). Tables get a
+  horizontal scroller; images are responsive, rounded 12px, lazy, and hidden if they fail to load.
+- Links: root-relative (`/people/x`) and old absolute links (`https://baranzinilab.ucsf.edu/x`) navigate
+  client-side; `/images/…` and `/files/…` get the deploy base; external links open in a new tab with
+  `rel="noopener noreferrer"`. Legacy paths (`/node/36`) are fine: the router redirects them.
+
+### Button
+`variant`: 'primary' (`--cta`, one per view) | 'secondary' (fill) | 'ghost' (blue text + → arrow).
+`size`: 'md' 40px | 'sm' 32px. `to` / `href` make it a link (external → new tab + ↗); otherwise a
+`<button type="button">`. Also `icon`, `arrow`, `block`, `disabled`, `onClick`.
+```jsx
+<Button to="/openings">See open positions</Button>
+<Button variant="secondary" href={pub.doiUrl} size="sm">DOI</Button>
+<Button variant="ghost" to="/research">Learn more</Button>
+```
+
+### Card
+One standalone object on `--fill`, radius 12, no border/shadow. `as`, `to`/`href` (whole card is a link,
+hovers to `--fill-strong`), `tone` ('fill' | 'wash-blue' | 'wash-teal' | 'paper'), `padding` ('sm' | 'md' | 'lg').
+Inside a card, `h2/h3` are 17px and `p` is 14px muted. Controls inside a card rest on `--paper` automatically.
+
+### RowList + Row
+```jsx
+<RowList>
+  {items.map((n) => (
+    <Row key={n.slug} to={n.route} title={n.title} meta={`${n.dateDisplay} · By ${n.author}`}
+         thumb={n.image ? { src: n.image, alt: n.imageAlt ?? '' } : undefined}>
+      {n.summary}
+    </Row>
+  ))}
+</RowList>
+```
+RowList: `as` ('ul' | 'ol'), `density` ('default' 24px | 'compact' 16px padding), `flush`, `label`.
+Row: `title` (node), `to`/`href`, `titleAs` ('h3'), `eyebrow` (teal caps label, e.g. journal), `meta`
+(one quiet 13px line), `children` (14px muted description), `thumb` ({ src, alt, ratio?, fit? } or
+{ name, src } for people), `thumbSize` ('sm' 64 | 'md' 128 | 'lg' 200), `thumbShape` ('rect' | 'square' |
+'circle' → Portrait with initials), `aside` (right column; drops under on phones), `stretched` (whole row
+clickable; nested links in meta/children/aside still work). Hover = a neutral fill behind the row.
+
+### Chip / ChipRow
+`<ChipRow label="Filter by journal">…</ChipRow>` wraps (never overflows).
+`<Chip>` props: `to`/`href` (link), `onClick` (toggle, `aria-pressed`), `active` (navy fill), `size`
+('md' 32 | 'sm' 24), `count`.
+
+### Portrait
+`<Portrait src={p.photo} name={p.name} ratio="4/5" position={p.photoPosition} />` — fixed ratio, lazy,
+`object-fit: cover`, initials on `--wash-blue` when there is no photo or it fails. Props: `src`, `name`,
+`alt` (defaults to name; `""` if the name is printed beside it), `ratio` ('1/1'), `shape` ('rounded' |
+'circle'), `size` (px; omit to fill the column), `position` ('center 25%'), `eager`.
+
+### Img
+`<Img src alt ratio="16/9" />` — lazy, fixed aspect ratio (no layout shift), removed if it fails.
+Props: `src`, `alt` (required; `""` if decorative), `ratio` or `width`+`height`, `ratioSm` (< 640px),
+`fit` ('cover' | 'contain'), `position`, `rounded` (true 12 | 'surface' 16 | 'element' 8 | false),
+`caption`, `credit`, `eager` (above the fold), `frame` (fill behind letterboxing), `className`.
+Root-relative `src` gets the deploy base automatically (also in Portrait, Row thumbs, Prose).
+
+### Pagination + usePagination
+```jsx
+const { page, pageCount, pageItems } = usePagination(filtered, 20);   // reads ?page=
+…
+<Pagination page={page} pageCount={pageCount} />                      // links keep other params
+```
+Accessible `<nav aria-label="Pagination">`, `aria-current="page"`, Previous/Next (icon-only on phones),
+ellipsis after 7 pages, scrolls `#main` into view on change. Props: `param` ('page'), `label`, `scrollTo`.
+
+### SearchField
+`<SearchField />` (header size) · `<SearchField size="lg" value={q} onChange={setQ} onSearch={run} />`.
+Without `onSearch` it navigates to `/search?q=`. Props: `size` ('sm' | 'lg'), `label` (visually hidden),
+`placeholder`, `defaultValue`, `value`/`onChange`, `onSearch`, `autoFocus`, `id`. Use it for list filters too.
+
+### Sidebar blocks
+`SectionNav` (section pages with a teal rail on the current one; auto from the URL; `section`, `title`),
+`SupportBlock` (text only, no donate link), `JoinBlock` (positions from `site.sidebar.join`),
+`ResearchProjectsBlock`, `LatestNewsBlock({ items, title, moreTo, moreLabel })` (items: `{ title,
+route|to|href|slug, date, image, imageAlt }`), `DefaultSidebar({ before, after })`.
+
+### Others
+- `Breadcrumbs({ items })` — PageLayout makes these; use directly only outside PageLayout.
+- `EmptyState({ title, children, action, icon })` — "no results" box on `--fill`.
+- `Reveal({ as, delay })` — 8px rise + fade on first scroll into view. Not for above-the-fold content.
+- `SmartLink({ to | href })` — one link for data hrefs: internal → router Link, files → base-prefixed `<a>`,
+  external → new tab. Use it whenever an href comes from JSON.
+- `Icon({ name, size })` — search, chevron-*, arrow-*, external, menu, close, mail, phone, pin, file, calendar, user.
+- `NotFoundPage` — render it from a detail page when the slug is unknown (`if (!item) return <NotFoundPage />`).
+
+### Hooks and helpers (`src/lib`)
+`useDocumentTitle(title)`, `sectionForPath(pathname)`, `sectionByKey(key)`, `currentChild(section, pathname)`,
+`site` (site.json), `asset(path)`, `isExternal(href)`, `toInternal(href)`, `stripHtml(html)`,
+`truncate(text, n)`, `initials(name)`, `fold(text)` (accent-insensitive compare), `formatDate('2026-04-27')`
+→ "April 27, 2026", `titleFromSlug(slug)`.
+
+## 6. Writing a page
+
+1. Replace the placeholder in `src/pages/<section>/<Page>.jsx` (keep the default export and the path).
+2. Import data directly: `import people from '../../data/people.json';`. Never fetch, never edit data.
+3. Wrap in `PageLayout` (except home). Pass `className="<page>-page"`.
+4. Page CSS lives in `src/pages/<section>/<Page>.css`, imported by the page. Class names are BEM on the
+   page block: `.team-page`, `.team-page__grid`, `.team-page__member--pi`. Use tokens only.
+5. Lists of many things → `RowList`/`Row`. Grids are for portraits and photos (CSS grid with
+   `repeat(auto-fill, minmax(…, 1fr))`, gaps from the space scale).
+6. Detail pages: look up by `slug` from `useParams()`, render `NotFoundPage` if missing.
+7. Add a new route only in `App.jsx`, with its page file, and add it to `scripts/qa/routes.json`.
+8. Run the QA below at 1440, 1024, 768, 390 and look at every screenshot.
+
+### Do
+- Use `SmartLink`/`Button`/`Row` for data hrefs; `Img`/`Portrait` for every image (base path + lazy + no shift).
+- Give every image real `alt` text from the data (`photoAlt`, `imageAlt`), or `""` if decorative.
+- Keep text in `--ink`/`--muted`/`--subtle`; links in `--blue`.
+- Let things wrap: `min-width: 0` on grid/flex children, `overflow-wrap: anywhere` for long titles/URLs.
+
+### Don't
+- Don't style or restyle the shell or shared components from page CSS (no `.row__title { … }` overrides).
+  If a variant is missing, add it to the component.
+- Don't use raw hex colours, new font sizes, shadows, gradients, or borders around cards.
+- Don't use teal or `--cta` as decoration (no teal headings, no blue panels).
+- Don't add a "Give/Donate" link. Don't download or reference National Geographic fonts.
+- Don't set fixed heights on text containers or `overflow: hidden` on text without `text-overflow`.
+- Don't use `position: absolute` for layout of text.
+- Don't import data files from `components/` (only `site.json` and `legacy-redirects.json` are used there).
+
+## 7. QA (`scripts/qa`, Playwright with the system Chrome; no browser download)
+
+Serve a build, or use the dev server:
+
+```bash
+npm run serve:qa                                    # vite build && vite preview --port 4173 --strictPort
+npx vite --port 5181 --strictPort --bypass-lock     # dev server on your own port (also shows React warnings)
+```
+Vite 8 allows one dev and one preview process per project unless `--bypass-lock` is passed. When several
+people (or agents) work at once, each runs its own dev server on its own port with `--bypass-lock`, passes
+that port as `--base`, and stops only its own server. Do not run `serve:qa` in parallel: concurrent builds
+overwrite the same `dist/`.
+
+Screenshots (full page, fonts and lazy images loaded, reduced motion so reveals are at rest):
+
+```bash
+npm run qa:shots -- --base http://localhost:4173 --out qa-output/shots --widths 1440,1024,768,390 --routes /,/about,/research/genetics
+npm run qa:shots -- --all                                      # every route in scripts/qa/routes.json
+npm run qa:shots -- --routes /about --widths 1440 --action dropdown:About\ Us   # viewport shot of an open menu
+npm run qa:shots -- --routes / --widths 390 --action menu                       # mobile menu open
+npm run qa:states -- --out qa-output/states                    # dropdowns, sticky header, focus, mobile menu
+```
+Files: `<out>/<route-slug>@<width>.png` (`/` → `home`, `/research/genetics` → `research-genetics`);
+with an action `…@<width>--<action>.png`. Actions: `menu`, `dropdown:<Label>`, `hover:<Label>`,
+`scroll:<px>`, `focus:<tabs>`. Options: `--height 900`, `--full`, `--no-full`.
+
+Layout check (exit code 1 on any issue):
+
+```bash
+npm run qa:layout -- --base http://localhost:4173 --routes /,/people --widths 1440,1024,768,390
+npm run qa:layout -- --all --redirects --json qa-output/layout.json
+npm run qa:layout -- --routes / --widths 390 --action menu      # check the open menu too
+```
+Reports, per route × width: `horizontal-overflow`, `wider-than-viewport`, `overlapping-text` (unrelated
+visible text boxes intersecting > 2px; text hidden under an opaque layer is ignored), `clipped-text`
+(overflow hidden/clip without ellipsis or line-clamp), `broken-image`, `small-tap-target` (< 24px
+without 24px clearance, widths ≤ 480; inline links in sentences exempt), `console-error`, `page-error`,
+`http-error` (≥ 400), `missing-asset` (an image/font/script answered with the SPA page = file missing),
+`request-failed`, and with `--redirects` the legacy redirects in `routes.json`. `--json -` prints the JSON
+to stdout; `--ignore type1,type2` skips types; `--quiet` prints only the summary. Mark intentional
+decorative overlaps with `data-qa-ignore` (sparingly).
+
+`scripts/qa/routes.json`: `static` (every static route), `dynamic` (2 samples per `/:slug` route),
+`extra` (a 404), `redirects` (legacy path → expected target). Update it when you add routes.
+
+## 8. Build and deploy
+
+`npm run dev` · `npm run build` (must stay warning-free) · `npm run preview`.
+`BASE_PATH=/repo-name/ npm run build` builds for a GitHub Pages project site; the router basename and
+every `asset()` path follow it, and the build copies `index.html` to `404.html` so deep links work.

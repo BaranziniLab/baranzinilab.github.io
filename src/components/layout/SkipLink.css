@@ -1,0 +1,22 @@
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: 12px;
+  z-index: var(--z-skip);
+  padding: 10px 14px;
+  border-radius: var(--r-element);
+  background: var(--navy);
+  color: #fff;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  transform: translateY(calc(-100% - 24px));
+  transition: transform var(--dur-menu) var(--ease);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  color: #fff;
+  text-decoration: none;
+  outline-color: var(--cyan);
+}

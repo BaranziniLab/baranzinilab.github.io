@@ -1,0 +1,173 @@
+.main-nav {
+  height: 100%;
+}
+
+.main-nav__list {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: clamp(4px, 1.2vw, 20px);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav__item {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.main-nav__trigger,
+.main-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.main-nav__list > li:last-child .main-nav__link,
+.main-nav__list > li:last-child .main-nav__trigger {
+  padding-right: 0;
+}
+
+.main-nav__trigger:hover,
+.main-nav__link:hover,
+.main-nav__item.is-open .main-nav__trigger {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.main-nav__trigger:focus-visible,
+.main-nav__link:focus-visible {
+  outline-offset: -6px;
+  border-radius: var(--r-element);
+}
+
+/* Active section: a teal underline on the bottom edge of the nav row. */
+.main-nav__item.is-active > .main-nav__trigger,
+.main-nav__item.is-active > .main-nav__link {
+  color: var(--navy);
+  font-weight: var(--fw-semibold);
+}
+
+.main-nav__item.is-active > .main-nav__trigger::after,
+.main-nav__item.is-active > .main-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: var(--teal);
+}
+
+.main-nav__list > li:last-child.is-active > .main-nav__link::after,
+.main-nav__list > li:last-child.is-active > .main-nav__trigger::after {
+  right: 0;
+}
+
+.main-nav__chevron {
+  color: var(--subtle);
+  transition: transform var(--dur-menu) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.main-nav__item.is-open .main-nav__chevron {
+  transform: rotate(180deg);
+  color: var(--navy);
+}
+
+/* Dropdown: a floating surface (hairline + shadow), the only shadows in the header. */
+.main-nav__menu {
+  position: absolute;
+  top: 100%;
+  left: -11px;
+  z-index: var(--z-dropdown);
+  min-width: 232px;
+  padding-top: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    visibility 0s linear var(--dur-fast);
+}
+
+.main-nav__menu--end {
+  left: auto;
+  right: 0;
+}
+
+.main-nav__item.is-open .main-nav__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dur-menu) var(--ease),
+    transform var(--dur-menu) var(--ease),
+    visibility 0s;
+}
+
+.main-nav__menu-list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-container);
+  background: var(--paper);
+  box-shadow: var(--shadow-popover);
+}
+
+.main-nav__menu-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--r-element);
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 22px;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.main-nav__menu-link:hover {
+  background: var(--fill);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.main-nav__menu-link.is-current {
+  color: var(--navy);
+  font-weight: var(--fw-semibold);
+}
+
+.main-nav__menu-link.is-current::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+.main-nav__menu-link:focus-visible {
+  outline-offset: -2px;
+}

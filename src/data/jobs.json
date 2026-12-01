@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "bioinformatician-software-developer",
+    "route": "/openings/bioinformatician-software-developer",
+    "legacy": "/node/1306",
+    "title": "Bioinformatician/Software Developer",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Bioinformatician/Software Developer"
+      }
+    ],
+    "teaser": "Grow SPOKE 10 times larger.",
+    "html": "<h2>Job Summary</h2>\n<p>The successful candidate will work as apart of a collaborative team of basic scientists, medical doctors, and bioinformaticians to continue development of a knowledge network encompassing various aspects of publically available biomedical data. The ultimate goal of this project is to help doctors make more informed, and evidence based decisions on individual patients as they come to the various clinics. In addition, this project will be the foundation of several collaborations to help develop more effective therapies.</p>\n<h3>Contact Us About a Job</h3>\n<p>Please email <a href=\"mailto:Sergio.Baranzini@ucsf.edu\">Dr. Sergio Baranzini</a> directly.</p>",
+    "meta": {},
+    "contactEmail": "Sergio.Baranzini@ucsf.edu"
+  },
+  {
+    "slug": "postdoctoral-fellow-immunology-microbiology",
+    "route": "/openings/postdoctoral-fellow-immunology-microbiology",
+    "legacy": "/node/1311",
+    "title": "Postdoctoral Fellow: Immunology/Microbiology/Molecular Biology",
+    "breadcrumbs": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Postdoctoral Fellow: Immunology/Microbiology/Molecular Biology"
+      }
+    ],
+    "teaser": "Role of gut bacteria in multiple sclerosis.",
+    "html": "<h2>Job Summary</h2>\n<p>The successful applicant will work in a multidisciplinary setting with basic scientists, computational scientists and clinicians to investigate the regulatory crosstalk between T cell and B cell responses and gut bacteria.</p>\n<h3>Contact Us About a Job</h3>\n<p>Please email <a href=\"mailto:Sergio.Baranzini@ucsf.edu\">Dr. Sergio Baranzini</a> directly.</p>",
+    "meta": {},
+    "contactEmail": "Sergio.Baranzini@ucsf.edu"
+  }
+]

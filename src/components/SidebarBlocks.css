@@ -1,0 +1,202 @@
+/* Sidebar blocks: a section nav on a hairline rail, then quiet filled cards. */
+
+.sidebar-block + .sidebar-block {
+  margin-top: var(--space-4);
+}
+
+.sidebar-block__kicker {
+  margin-bottom: var(--space-4);
+}
+
+.sidebar-card {
+  padding: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--r-container);
+  background: var(--fill);
+}
+
+.sidebar-card__text {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+.sidebar-card__text + .sidebar-links {
+  margin-top: var(--space-3);
+}
+
+.sidebar-card__more {
+  margin-top: var(--space-3);
+}
+
+/* ── Section nav ─────────────────────────────────────── */
+.section-nav {
+  padding-bottom: var(--space-4);
+}
+
+.section-nav + .sidebar-block {
+  margin-top: var(--space-5);
+}
+
+.section-nav__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+.section-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 0 8px var(--space-4);
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+  line-height: 22px;
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.section-nav__link:hover {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.section-nav__link:hover::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--navy);
+}
+
+.section-nav__link.is-current {
+  color: var(--navy);
+  font-weight: var(--fw-semibold);
+}
+
+.section-nav__link.is-current::before,
+.section-nav__link.is-current:hover::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+.section-nav__link:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--r-element);
+}
+
+/* ── Link list inside a card ─────────────────────────── */
+.sidebar-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-links li + li {
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-links__link {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 10px 0;
+  color: var(--blue);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  font-weight: var(--fw-semibold);
+}
+
+.sidebar-links__link span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.sidebar-links__link:hover {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.sidebar-links__link:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.sidebar-links__arrow {
+  flex: none;
+  margin-top: 4px;
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.sidebar-links__link:hover .sidebar-links__arrow {
+  transform: translateX(2px);
+}
+
+/* ── Latest news (mini rows) ─────────────────────────── */
+.news-mini {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-mini__item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) 0;
+}
+
+.news-mini__item:first-child {
+  padding-top: 0;
+}
+
+.news-mini__item + .news-mini__item {
+  border-top: 1px solid var(--line);
+}
+
+.news-mini__item:not(:has(.news-mini__thumb)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.news-mini__body {
+  min-width: 0;
+}
+
+.news-mini__date {
+  margin: 0 0 2px;
+  color: var(--subtle);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+
+.news-mini__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--navy);
+  font-size: var(--fs-md);
+  line-height: 20px;
+  font-weight: var(--fw-semibold);
+}
+
+a.news-mini__title:hover {
+  color: var(--blue);
+}

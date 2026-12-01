@@ -1,0 +1,93 @@
+{
+  "labName": "Baranzini Lab",
+  "footerName": "Baranzini Lab at UCSF",
+  "tagline": "Exploring the genetics and molecular mechanisms underlying complex diseases.",
+  "ucsfBar": {
+    "home": { "label": "University of California San Francisco", "href": "https://www.ucsf.edu" },
+    "links": [
+      { "label": "UCSF Health", "href": "https://www.ucsfhealth.org/" },
+      { "label": "Search UCSF", "href": "https://www.ucsf.edu/search" },
+      { "label": "About UCSF", "href": "https://www.ucsf.edu/about" }
+    ]
+  },
+  "nav": [
+    {
+      "label": "About Us", "href": "/about",
+      "children": [
+        { "label": "Overview", "href": "/about" },
+        { "label": "News", "href": "/news" },
+        { "label": "Openings", "href": "/openings" },
+        { "label": "Contact Us", "href": "/contact" }
+      ]
+    },
+    {
+      "label": "People", "href": "/people",
+      "children": [
+        { "label": "Current Team", "href": "/people" },
+        { "label": "Alumni", "href": "/alumni" },
+        { "label": "Lab Photos", "href": "/lab-photos" }
+      ]
+    },
+    {
+      "label": "Research", "href": "/research",
+      "children": [
+        { "label": "Overview", "href": "/research" },
+        { "label": "Genetics", "href": "/research/genetics" },
+        { "label": "Immunology", "href": "/research/immunology" },
+        { "label": "Data Science", "href": "/research/data-science" }
+      ]
+    },
+    { "label": "Collaborators", "href": "/collaborators" },
+    {
+      "label": "Resources", "href": "/resources",
+      "children": [
+        { "label": "Overview", "href": "/resources" },
+        { "label": "Publications", "href": "/publications" }
+      ]
+    },
+    { "label": "News & Events", "href": "/news-events" }
+  ],
+  "contact": {
+    "address": [
+      "Department of Neurology",
+      "UCSF School of Medicine",
+      "Box 3206, 675 Nelson Rising Lane, 215",
+      "University of California, San Francisco",
+      "San Francisco, CA 94158"
+    ],
+    "phone": "(415) 502-6865",
+    "fax": "(415) 476-5229",
+    "email": { "label": "Contact Us", "href": "/contact" }
+  },
+  "legal": [
+    { "label": "Contact Us", "href": "/contact" },
+    { "label": "Accessibility", "href": "https://www.ucsf.edu/accessibility-resources" },
+    { "label": "Privacy Policy", "href": "https://www.ucsf.edu/website-privacy-policy" },
+    { "label": "Terms of Use", "href": "https://websites.ucsf.edu/website-terms-use" },
+    { "label": "A-Z Website List", "href": "https://websites.ucsf.edu/azlist" }
+  ],
+  "copyright": "© 2026 The Regents of the University of California",
+  "sidebar": {
+    "support": {
+      "title": "Support Our Work",
+      "text": "We are committed to open science, and we make all of our work available to the scientific community and those interested in new discoveries in any biomedical area."
+    },
+    "join": {
+      "title": "Join Our Team",
+      "items": [
+        { "label": "Bioinformatician/Software Developer", "href": "/openings/bioinformatician-software-developer" },
+        { "label": "Postdoctoral Fellow: Immunology/Microbiology/Molecular Biology", "href": "/openings/postdoctoral-fellow-immunology-microbiology" }
+      ]
+    },
+    "research": {
+      "title": "Research Projects",
+      "text": "Learn about our current research projects.",
+      "items": [
+        { "label": "Genetics", "href": "/research/genetics" },
+        { "label": "Immunology", "href": "/research/immunology" },
+        { "label": "Bioinformatics", "href": "/research/data-science" }
+      ],
+      "cta": { "label": "Learn more", "href": "/research" }
+    }
+  }
+}

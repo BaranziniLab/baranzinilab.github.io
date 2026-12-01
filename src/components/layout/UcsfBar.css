@@ -1,0 +1,126 @@
+.ucsf-bar {
+  --focus: #7fd3f0;
+  background: var(--navy);
+  color: var(--on-navy);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.ucsf-bar__inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--ucsf-bar-h);
+}
+
+.ucsf-bar__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--on-navy);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.ucsf-bar__home:hover {
+  color: var(--on-navy);
+  text-decoration: none;
+}
+
+.ucsf-bar__home:hover .ucsf-bar__name {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ucsf-logo {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 20px;
+}
+
+.ucsf-logo--text {
+  height: auto;
+  font-size: 17px;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.ucsf-bar__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ucsf-bar__nav {
+  display: flex;
+  min-width: 0;
+}
+
+.ucsf-bar__links {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ucsf-bar__links li {
+  display: flex;
+}
+
+.ucsf-bar__link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  color: var(--on-navy-muted);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.ucsf-bar__links li:last-child .ucsf-bar__link {
+  padding-right: 0;
+}
+
+.ucsf-bar__link:hover {
+  color: var(--on-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+}
+
+.ucsf-bar :focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 720px) {
+  .ucsf-bar {
+    font-size: var(--fs-xs);
+  }
+
+  /* The name stays readable to assistive tech; the logo carries it visually. */
+  .ucsf-bar__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ucsf-bar__link {
+    padding: 0 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ucsf-bar__link {
+    padding: 0 6px;
+  }
+}

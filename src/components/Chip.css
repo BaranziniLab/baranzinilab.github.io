@@ -1,0 +1,71 @@
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  background: var(--control-ground, var(--fill));
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: 1;
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.chip--md {
+  height: var(--h-control);
+  padding: 0 14px;
+}
+
+.chip--sm {
+  height: 24px;
+  padding: 0 10px;
+  font-size: var(--fs-xs);
+}
+
+.chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip__count {
+  color: var(--subtle);
+  font-weight: var(--fw-regular);
+}
+
+button.chip {
+  font-family: inherit;
+}
+
+.chip--interactive {
+  cursor: pointer;
+}
+
+.chip--interactive:hover {
+  background: var(--control-hover, var(--fill-strong));
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.chip.is-active,
+.chip.is-active:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+.chip.is-active .chip__count {
+  color: rgba(255, 255, 255, 0.75);
+}

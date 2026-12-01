@@ -1,0 +1,120 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--h-cta);
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--r-element);
+  font-size: var(--fs-md);
+  line-height: 1;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button[disabled],
+.button[aria-disabled='true'] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.button--sm {
+  height: var(--h-control);
+  padding: 0 12px;
+  font-size: var(--fs-sm);
+}
+
+.button--block {
+  display: flex;
+  width: 100%;
+}
+
+.button__icon {
+  display: inline-flex;
+}
+
+.button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* primary: the one call to action of a view */
+.button--primary {
+  background: var(--cta);
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: var(--cta-hover);
+  color: #fff;
+}
+
+/* secondary: fills before lines */
+.button--secondary {
+  background: var(--fill);
+  color: var(--navy);
+}
+
+.button--secondary:hover {
+  background: var(--fill-strong);
+  color: var(--navy);
+}
+
+/* ghost: a text action with an arrow */
+.button--ghost {
+  height: auto;
+  min-height: var(--h-control);
+  padding: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--blue);
+}
+
+.button--ghost.button--md {
+  min-height: var(--h-control);
+  font-size: var(--fs-body);
+}
+
+.button--ghost:hover {
+  color: var(--navy);
+}
+
+.button--ghost:hover .button__label {
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.button__arrow {
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.button--primary .button__arrow {
+  color: currentColor;
+}
+
+.button:hover .button__arrow {
+  transform: translateX(3px);
+}
+
+.button__ext {
+  opacity: 0.7;
+}

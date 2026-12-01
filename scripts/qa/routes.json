@@ -1,0 +1,39 @@
+{
+  "static": [
+    "/",
+    "/about",
+    "/openings",
+    "/contact",
+    "/people",
+    "/alumni",
+    "/lab-photos",
+    "/research",
+    "/research/genetics",
+    "/research/immunology",
+    "/research/data-science",
+    "/collaborators",
+    "/resources",
+    "/publications",
+    "/news",
+    "/news-events",
+    "/search?q=spoke"
+  ],
+  "dynamic": {
+    "/people/:slug": ["/people/sergio-baranzini-phd", "/people/gianmarco-bellucci-md"],
+    "/alumni/:slug": ["/alumni/sara-smith", "/alumni/miriam-gorostidi"],
+    "/openings/:slug": ["/openings/bioinformatician-software-developer", "/openings/postdoctoral-fellow-immunology-microbiology"],
+    "/news/:slug": ["/news/biorouter-v1-60-0-released", "/news/supercharging-large-language-models-using-kg-rag-framework"],
+    "/publications/:slug": [
+      "/publications/use-of-animal-models-to-understand-cns-neuroimmunology-guidance-from-the-international-society-for",
+      "/publications/innate-immune-dysregulation-precedes-clinical-onset-in-neuromyelitis-optica"
+    ]
+  },
+  "extra": ["/this-page-does-not-exist"],
+  "redirects": {
+    "/node/36": null,
+    "/lab-team-view": "/people",
+    "/publication-list": "/publications",
+    "/publications/nature-medicine": "/publications?journal=nature-medicine",
+    "/content/contact-us": "/contact"
+  }
+}

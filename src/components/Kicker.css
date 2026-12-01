@@ -1,0 +1,30 @@
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--navy);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-kicker);
+  text-transform: uppercase;
+}
+
+.kicker--bar::before {
+  content: '';
+  flex: none;
+  align-self: stretch;
+  width: 4px;
+  min-height: 16px;
+  border-radius: 1px;
+  background: var(--teal);
+}
+
+.kicker--on-dark {
+  color: var(--on-navy);
+}
+
+.kicker a {
+  color: inherit;
+}

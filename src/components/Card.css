@@ -1,0 +1,78 @@
+.card {
+  display: block;
+  border: 1px solid transparent;
+  border-radius: var(--r-container);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.card--fill {
+  background: var(--fill);
+  /* controls inside a filled card step back toward the page */
+  --control-ground: var(--paper);
+  --control-hover: var(--fill-strong);
+}
+
+.card--wash-blue {
+  background: var(--wash-blue);
+  --control-ground: var(--paper);
+}
+
+.card--wash-teal {
+  background: var(--wash-teal);
+  --control-ground: var(--paper);
+}
+
+.card--paper {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.card--pad-sm {
+  padding: var(--space-4);
+}
+
+.card--pad-md {
+  padding: var(--space-5);
+}
+
+.card--pad-lg {
+  padding: var(--space-6);
+}
+
+.card--link {
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.card--link:hover {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.card--fill.card--link:hover {
+  background: var(--fill-strong);
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.card h2,
+.card h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  margin-bottom: var(--space-2);
+}
+
+.card p {
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+@media (max-width: 600px) {
+  .card--pad-lg {
+    padding: var(--space-5);
+  }
+}

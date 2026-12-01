@@ -1,0 +1,826 @@
+[
+  {
+    "slug": "ai-mag",
+    "name": "AI Mag",
+    "count": 1,
+    "abbrev": "AI Mag",
+    "legacy": null,
+    "route": "/publications?journal=ai-mag"
+  },
+  {
+    "slug": "aids-res-hum-retroviruses",
+    "name": "AIDS Res Hum Retroviruses",
+    "count": 1,
+    "abbrev": "AIDS Res Hum Retroviruses",
+    "legacy": null,
+    "route": "/publications?journal=aids-res-hum-retroviruses"
+  },
+  {
+    "slug": "am-j-hum-genet",
+    "name": "Am J Hum Genet",
+    "count": 1,
+    "abbrev": "Am J Hum Genet",
+    "legacy": null,
+    "route": "/publications?journal=am-j-hum-genet"
+  },
+  {
+    "slug": "am-j-med-genet",
+    "name": "Am J Med Genet",
+    "count": 1,
+    "abbrev": "Am J Med Genet",
+    "legacy": null,
+    "route": "/publications?journal=am-j-med-genet"
+  },
+  {
+    "slug": "ann-clin-transl-neurol",
+    "name": "Ann Clin Transl Neurol",
+    "count": 2,
+    "abbrev": "Ann Clin Transl Neurol",
+    "legacy": null,
+    "route": "/publications?journal=ann-clin-transl-neurol"
+  },
+  {
+    "slug": "annals-of-neurology",
+    "name": "Annals of neurology",
+    "count": 9,
+    "abbrev": "Ann Neurol",
+    "legacy": "/publications/annals-of-neurology",
+    "route": "/publications?journal=annals-of-neurology"
+  },
+  {
+    "slug": "annu-rev-neurosci",
+    "name": "Annu Rev Neurosci",
+    "count": 1,
+    "abbrev": "Annu Rev Neurosci",
+    "legacy": null,
+    "route": "/publications?journal=annu-rev-neurosci"
+  },
+  {
+    "slug": "arch-neurol",
+    "name": "Arch Neurol",
+    "count": 1,
+    "abbrev": "Arch Neurol",
+    "legacy": null,
+    "route": "/publications?journal=arch-neurol"
+  },
+  {
+    "slug": "autoimmunity",
+    "name": "Autoimmunity",
+    "count": 1,
+    "abbrev": "Autoimmunity",
+    "legacy": null,
+    "route": "/publications?journal=autoimmunity"
+  },
+  {
+    "slug": "biochem-biophys-res-commun",
+    "name": "Biochem Biophys Res Commun",
+    "count": 1,
+    "abbrev": "Biochem Biophys Res Commun",
+    "legacy": null,
+    "route": "/publications?journal=biochem-biophys-res-commun"
+  },
+  {
+    "slug": "bioinformatics",
+    "name": "Bioinformatics",
+    "count": 3,
+    "abbrev": "Bioinformatics",
+    "legacy": null,
+    "route": "/publications?journal=bioinformatics"
+  },
+  {
+    "slug": "bioinformatics-advances",
+    "name": "Bioinformatics advances",
+    "count": 1,
+    "abbrev": "Bioinform Adv",
+    "legacy": "/publications/bioinformatics-advances",
+    "route": "/publications?journal=bioinformatics-advances"
+  },
+  {
+    "slug": "biorxiv-the-preprint-server-for-biology",
+    "name": "bioRxiv : the preprint server for biology",
+    "count": 3,
+    "abbrev": "bioRxiv",
+    "legacy": "/publications/biorxiv-the-preprint-server-for-biology",
+    "route": "/publications?journal=biorxiv-the-preprint-server-for-biology"
+  },
+  {
+    "slug": "bmc-bioinformatics",
+    "name": "BMC Bioinformatics",
+    "count": 2,
+    "abbrev": "BMC Bioinformatics",
+    "legacy": null,
+    "route": "/publications?journal=bmc-bioinformatics"
+  },
+  {
+    "slug": "bmc-genomics",
+    "name": "BMC Genomics",
+    "count": 3,
+    "abbrev": "BMC Genomics",
+    "legacy": null,
+    "route": "/publications?journal=bmc-genomics"
+  },
+  {
+    "slug": "bmc-med-genet",
+    "name": "BMC Med Genet",
+    "count": 2,
+    "abbrev": "BMC Med Genet",
+    "legacy": null,
+    "route": "/publications?journal=bmc-med-genet"
+  },
+  {
+    "slug": "bmj-open",
+    "name": "BMJ Open",
+    "count": 1,
+    "abbrev": "BMJ Open",
+    "legacy": null,
+    "route": "/publications?journal=bmj-open"
+  },
+  {
+    "slug": "brain",
+    "name": "Brain",
+    "count": 5,
+    "abbrev": "Brain",
+    "legacy": null,
+    "route": "/publications?journal=brain"
+  },
+  {
+    "slug": "cell",
+    "name": "Cell",
+    "count": 3,
+    "abbrev": "Cell",
+    "legacy": null,
+    "route": "/publications?journal=cell"
+  },
+  {
+    "slug": "cell-reports-medicine",
+    "name": "Cell reports. Medicine",
+    "count": 0,
+    "abbrev": null,
+    "legacy": "/publications/cell-reports-medicine",
+    "route": "/publications?journal=cell-reports-medicine"
+  },
+  {
+    "slug": "clin-exp-neuroimmunol",
+    "name": "Clin Exp Neuroimmunol",
+    "count": 1,
+    "abbrev": "Clin Exp Neuroimmunol",
+    "legacy": null,
+    "route": "/publications?journal=clin-exp-neuroimmunol"
+  },
+  {
+    "slug": "clin-genet",
+    "name": "Clin Genet",
+    "count": 2,
+    "abbrev": "Clin Genet",
+    "legacy": null,
+    "route": "/publications?journal=clin-genet"
+  },
+  {
+    "slug": "clin-immunol",
+    "name": "Clin Immunol",
+    "count": 2,
+    "abbrev": "Clin Immunol",
+    "legacy": null,
+    "route": "/publications?journal=clin-immunol"
+  },
+  {
+    "slug": "clin-transl-sci",
+    "name": "Clin Transl Sci",
+    "count": 2,
+    "abbrev": "Clin Transl Sci",
+    "legacy": null,
+    "route": "/publications?journal=clin-transl-sci"
+  },
+  {
+    "slug": "commun-biol",
+    "name": "Commun Biol",
+    "count": 1,
+    "abbrev": "Commun Biol",
+    "legacy": null,
+    "route": "/publications?journal=commun-biol"
+  },
+  {
+    "slug": "conf-proc-ieee-eng-med-biol-soc",
+    "name": "Conf Proc IEEE Eng Med Biol Soc",
+    "count": 1,
+    "abbrev": "Conf Proc IEEE Eng Med Biol Soc",
+    "legacy": null,
+    "route": "/publications?journal=conf-proc-ieee-eng-med-biol-soc"
+  },
+  {
+    "slug": "crit-care",
+    "name": "Crit Care",
+    "count": 1,
+    "abbrev": "Crit Care",
+    "legacy": null,
+    "route": "/publications?journal=crit-care"
+  },
+  {
+    "slug": "critical-care-explorations",
+    "name": "Critical care explorations",
+    "count": 1,
+    "abbrev": "Crit Care Explor",
+    "legacy": "/publications/critical-care-explorations",
+    "route": "/publications?journal=critical-care-explorations"
+  },
+  {
+    "slug": "curr-opin-genet-dev",
+    "name": "Curr Opin Genet Dev",
+    "count": 1,
+    "abbrev": "Curr Opin Genet Dev",
+    "legacy": null,
+    "route": "/publications?journal=curr-opin-genet-dev"
+  },
+  {
+    "slug": "curr-opin-immunol",
+    "name": "Curr Opin Immunol",
+    "count": 1,
+    "abbrev": "Curr Opin Immunol",
+    "legacy": null,
+    "route": "/publications?journal=curr-opin-immunol"
+  },
+  {
+    "slug": "current-opinion-in-neurology",
+    "name": "Current opinion in neurology",
+    "count": 2,
+    "abbrev": "Curr Opin Neurol",
+    "legacy": "/publications/current-opinion-in-neurology",
+    "route": "/publications?journal=current-opinion-in-neurology"
+  },
+  {
+    "slug": "data-brief",
+    "name": "Data Brief",
+    "count": 1,
+    "abbrev": "Data Brief",
+    "legacy": null,
+    "route": "/publications?journal=data-brief"
+  },
+  {
+    "slug": "ebiomedicine",
+    "name": "EBioMedicine",
+    "count": 0,
+    "abbrev": null,
+    "legacy": "/publications/ebiomedicine",
+    "route": "/publications?journal=ebiomedicine"
+  },
+  {
+    "slug": "elife",
+    "name": "Elife",
+    "count": 1,
+    "abbrev": "Elife",
+    "legacy": null,
+    "route": "/publications?journal=elife"
+  },
+  {
+    "slug": "f1000res",
+    "name": "F1000Res",
+    "count": 2,
+    "abbrev": "F1000Res",
+    "legacy": null,
+    "route": "/publications?journal=f1000res"
+  },
+  {
+    "slug": "front-cell-dev-biol",
+    "name": "Front Cell Dev Biol",
+    "count": 1,
+    "abbrev": "Front Cell Dev Biol",
+    "legacy": null,
+    "route": "/publications?journal=front-cell-dev-biol"
+  },
+  {
+    "slug": "front-genet",
+    "name": "Front Genet",
+    "count": 1,
+    "abbrev": "Front Genet",
+    "legacy": null,
+    "route": "/publications?journal=front-genet"
+  },
+  {
+    "slug": "front-med-lausanne",
+    "name": "Front Med (Lausanne)",
+    "count": 1,
+    "abbrev": "Front Med (Lausanne)",
+    "legacy": null,
+    "route": "/publications?journal=front-med-lausanne"
+  },
+  {
+    "slug": "frontiers-in-artificial-intelligence",
+    "name": "Frontiers in artificial intelligence",
+    "count": 1,
+    "abbrev": "Front Artif Intell",
+    "legacy": "/publications/frontiers-in-artificial-intelligence",
+    "route": "/publications?journal=frontiers-in-artificial-intelligence"
+  },
+  {
+    "slug": "genes-brain-behav",
+    "name": "Genes Brain Behav",
+    "count": 1,
+    "abbrev": "Genes Brain Behav",
+    "legacy": null,
+    "route": "/publications?journal=genes-brain-behav"
+  },
+  {
+    "slug": "genes-dev",
+    "name": "Genes Dev",
+    "count": 1,
+    "abbrev": "Genes Dev",
+    "legacy": null,
+    "route": "/publications?journal=genes-dev"
+  },
+  {
+    "slug": "genes-immun",
+    "name": "Genes Immun",
+    "count": 4,
+    "abbrev": "Genes Immun",
+    "legacy": null,
+    "route": "/publications?journal=genes-immun"
+  },
+  {
+    "slug": "genome-biol",
+    "name": "Genome Biol",
+    "count": 1,
+    "abbrev": "Genome Biol",
+    "legacy": null,
+    "route": "/publications?journal=genome-biol"
+  },
+  {
+    "slug": "genome-med",
+    "name": "Genome Med",
+    "count": 2,
+    "abbrev": "Genome Med",
+    "legacy": null,
+    "route": "/publications?journal=genome-med"
+  },
+  {
+    "slug": "glia",
+    "name": "Glia",
+    "count": 1,
+    "abbrev": "Glia",
+    "legacy": null,
+    "route": "/publications?journal=glia"
+  },
+  {
+    "slug": "gut-microbes",
+    "name": "Gut microbes",
+    "count": 1,
+    "abbrev": "Gut Microbes",
+    "legacy": "/publications/gut-microbes",
+    "route": "/publications?journal=gut-microbes"
+  },
+  {
+    "slug": "hum-mol-genet",
+    "name": "Hum Mol Genet",
+    "count": 6,
+    "abbrev": "Hum Mol Genet",
+    "legacy": null,
+    "route": "/publications?journal=hum-mol-genet"
+  },
+  {
+    "slug": "immunol-rev",
+    "name": "Immunol Rev",
+    "count": 1,
+    "abbrev": "Immunol Rev",
+    "legacy": null,
+    "route": "/publications?journal=immunol-rev"
+  },
+  {
+    "slug": "int-j-epidemiol",
+    "name": "Int J Epidemiol",
+    "count": 1,
+    "abbrev": "Int J Epidemiol",
+    "legacy": null,
+    "route": "/publications?journal=int-j-epidemiol"
+  },
+  {
+    "slug": "j-aapos",
+    "name": "J AAPOS",
+    "count": 1,
+    "abbrev": "J AAPOS",
+    "legacy": null,
+    "route": "/publications?journal=j-aapos"
+  },
+  {
+    "slug": "j-allergy-clin-immunol",
+    "name": "J Allergy Clin Immunol",
+    "count": 1,
+    "abbrev": "J Allergy Clin Immunol",
+    "legacy": null,
+    "route": "/publications?journal=j-allergy-clin-immunol"
+  },
+  {
+    "slug": "j-am-med-inform-assoc",
+    "name": "J Am Med Inform Assoc",
+    "count": 1,
+    "abbrev": "J Am Med Inform Assoc",
+    "legacy": null,
+    "route": "/publications?journal=j-am-med-inform-assoc"
+  },
+  {
+    "slug": "j-autoimmun",
+    "name": "J Autoimmun",
+    "count": 1,
+    "abbrev": "J Autoimmun",
+    "legacy": null,
+    "route": "/publications?journal=j-autoimmun"
+  },
+  {
+    "slug": "j-biochem-mol-biol",
+    "name": "J Biochem Mol Biol",
+    "count": 1,
+    "abbrev": "J Biochem Mol Biol",
+    "legacy": null,
+    "route": "/publications?journal=j-biochem-mol-biol"
+  },
+  {
+    "slug": "j-clin-transl-sci",
+    "name": "J Clin Transl Sci",
+    "count": 1,
+    "abbrev": "J Clin Transl Sci",
+    "legacy": null,
+    "route": "/publications?journal=j-clin-transl-sci"
+  },
+  {
+    "slug": "j-exp-med",
+    "name": "J Exp Med",
+    "count": 4,
+    "abbrev": "J Exp Med",
+    "legacy": null,
+    "route": "/publications?journal=j-exp-med"
+  },
+  {
+    "slug": "j-immunol",
+    "name": "J Immunol",
+    "count": 8,
+    "abbrev": "J Immunol",
+    "legacy": null,
+    "route": "/publications?journal=j-immunol"
+  },
+  {
+    "slug": "j-med-genet",
+    "name": "J Med Genet",
+    "count": 1,
+    "abbrev": "J Med Genet",
+    "legacy": null,
+    "route": "/publications?journal=j-med-genet"
+  },
+  {
+    "slug": "j-neuroimmunol",
+    "name": "J Neuroimmunol",
+    "count": 5,
+    "abbrev": "J Neuroimmunol",
+    "legacy": null,
+    "route": "/publications?journal=j-neuroimmunol"
+  },
+  {
+    "slug": "j-neurosci",
+    "name": "J Neurosci",
+    "count": 1,
+    "abbrev": "J Neurosci",
+    "legacy": null,
+    "route": "/publications?journal=j-neurosci"
+  },
+  {
+    "slug": "j-rehabil-res-dev",
+    "name": "J Rehabil Res Dev",
+    "count": 1,
+    "abbrev": "J Rehabil Res Dev",
+    "legacy": null,
+    "route": "/publications?journal=j-rehabil-res-dev"
+  },
+  {
+    "slug": "jama-neurol",
+    "name": "JAMA Neurol",
+    "count": 1,
+    "abbrev": "JAMA Neurol",
+    "legacy": null,
+    "route": "/publications?journal=jama-neurol"
+  },
+  {
+    "slug": "jci-insight",
+    "name": "JCI Insight",
+    "count": 1,
+    "abbrev": "JCI Insight",
+    "legacy": null,
+    "route": "/publications?journal=jci-insight"
+  },
+  {
+    "slug": "lancet",
+    "name": "Lancet",
+    "count": 1,
+    "abbrev": "Lancet",
+    "legacy": null,
+    "route": "/publications?journal=lancet"
+  },
+  {
+    "slug": "life-basel",
+    "name": "Life (Basel)",
+    "count": 1,
+    "abbrev": "Life (Basel)",
+    "legacy": null,
+    "route": "/publications?journal=life-basel"
+  },
+  {
+    "slug": "medrxiv",
+    "name": "medRxiv",
+    "count": 2,
+    "abbrev": "medRxiv",
+    "legacy": null,
+    "route": "/publications?journal=medrxiv"
+  },
+  {
+    "slug": "msystems",
+    "name": "mSystems",
+    "count": 1,
+    "abbrev": "mSystems",
+    "legacy": null,
+    "route": "/publications?journal=msystems"
+  },
+  {
+    "slug": "multiple-sclerosis-houndmills-basingstoke-england",
+    "name": "Multiple sclerosis (Houndmills, Basingstoke, England)",
+    "count": 21,
+    "abbrev": "Mult Scler",
+    "legacy": "/publications/multiple-sclerosis-houndmills-basingstoke-england",
+    "route": "/publications?journal=multiple-sclerosis-houndmills-basingstoke-england"
+  },
+  {
+    "slug": "muscle-nerve",
+    "name": "Muscle Nerve",
+    "count": 1,
+    "abbrev": "Muscle Nerve",
+    "legacy": null,
+    "route": "/publications?journal=muscle-nerve"
+  },
+  {
+    "slug": "nat-aging",
+    "name": "Nat Aging",
+    "count": 1,
+    "abbrev": "Nat Aging",
+    "legacy": null,
+    "route": "/publications?journal=nat-aging"
+  },
+  {
+    "slug": "nat-commun",
+    "name": "Nat Commun",
+    "count": 4,
+    "abbrev": "Nat Commun",
+    "legacy": null,
+    "route": "/publications?journal=nat-commun"
+  },
+  {
+    "slug": "nat-genet",
+    "name": "Nat Genet",
+    "count": 3,
+    "abbrev": "Nat Genet",
+    "legacy": null,
+    "route": "/publications?journal=nat-genet"
+  },
+  {
+    "slug": "nat-neurosci",
+    "name": "Nat Neurosci",
+    "count": 3,
+    "abbrev": "Nat Neurosci",
+    "legacy": null,
+    "route": "/publications?journal=nat-neurosci"
+  },
+  {
+    "slug": "nat-rev-genet",
+    "name": "Nat Rev Genet",
+    "count": 1,
+    "abbrev": "Nat Rev Genet",
+    "legacy": null,
+    "route": "/publications?journal=nat-rev-genet"
+  },
+  {
+    "slug": "nature",
+    "name": "Nature",
+    "count": 4,
+    "abbrev": "Nature",
+    "legacy": null,
+    "route": "/publications?journal=nature"
+  },
+  {
+    "slug": "nature-medicine",
+    "name": "Nature medicine",
+    "count": 2,
+    "abbrev": "Nat Med",
+    "legacy": "/publications/nature-medicine",
+    "route": "/publications?journal=nature-medicine"
+  },
+  {
+    "slug": "nature-reviews-neurology",
+    "name": "Nature reviews. Neurology",
+    "count": 3,
+    "abbrev": "Nat Rev Neurol",
+    "legacy": "/publications/nature-reviews-neurology",
+    "route": "/publications?journal=nature-reviews-neurology"
+  },
+  {
+    "slug": "neurobiol-aging",
+    "name": "Neurobiol Aging",
+    "count": 1,
+    "abbrev": "Neurobiol Aging",
+    "legacy": null,
+    "route": "/publications?journal=neurobiol-aging"
+  },
+  {
+    "slug": "neurol-genet",
+    "name": "Neurol Genet",
+    "count": 1,
+    "abbrev": "Neurol Genet",
+    "legacy": null,
+    "route": "/publications?journal=neurol-genet"
+  },
+  {
+    "slug": "neurol-res",
+    "name": "Neurol Res",
+    "count": 1,
+    "abbrev": "Neurol Res",
+    "legacy": null,
+    "route": "/publications?journal=neurol-res"
+  },
+  {
+    "slug": "neurology",
+    "name": "Neurology",
+    "count": 3,
+    "abbrev": "Neurology",
+    "legacy": null,
+    "route": "/publications?journal=neurology"
+  },
+  {
+    "slug": "neurologyr-neuroimmunology-neuroinflammation",
+    "name": "Neurology(R) neuroimmunology & neuroinflammation",
+    "count": 6,
+    "abbrev": "Neurol Neuroimmunol Neuroinflamm",
+    "legacy": "/publications/neurologyr-neuroimmunology-neuroinflammation",
+    "route": "/publications?journal=neurologyr-neuroimmunology-neuroinflammation"
+  },
+  {
+    "slug": "neuromolecular-med",
+    "name": "Neuromolecular Med",
+    "count": 1,
+    "abbrev": "Neuromolecular Med",
+    "legacy": null,
+    "route": "/publications?journal=neuromolecular-med"
+  },
+  {
+    "slug": "neuroscience",
+    "name": "Neuroscience",
+    "count": 1,
+    "abbrev": "Neuroscience",
+    "legacy": null,
+    "route": "/publications?journal=neuroscience"
+  },
+  {
+    "slug": "neurotherapeutics",
+    "name": "Neurotherapeutics",
+    "count": 2,
+    "abbrev": "Neurotherapeutics",
+    "legacy": null,
+    "route": "/publications?journal=neurotherapeutics"
+  },
+  {
+    "slug": "nihon-rinsho-meneki-gakkai-kaishi",
+    "name": "Nihon Rinsho Meneki Gakkai Kaishi",
+    "count": 1,
+    "abbrev": "Nihon Rinsho Meneki Gakkai Kaishi",
+    "legacy": null,
+    "route": "/publications?journal=nihon-rinsho-meneki-gakkai-kaishi"
+  },
+  {
+    "slug": "ophthalmic-genet",
+    "name": "Ophthalmic Genet",
+    "count": 1,
+    "abbrev": "Ophthalmic Genet",
+    "legacy": null,
+    "route": "/publications?journal=ophthalmic-genet"
+  },
+  {
+    "slug": "pac-symp-biocomput",
+    "name": "Pac Symp Biocomput",
+    "count": 3,
+    "abbrev": "Pac Symp Biocomput",
+    "legacy": null,
+    "route": "/publications?journal=pac-symp-biocomput"
+  },
+  {
+    "slug": "pharmacogenomics",
+    "name": "Pharmacogenomics",
+    "count": 1,
+    "abbrev": "Pharmacogenomics",
+    "legacy": null,
+    "route": "/publications?journal=pharmacogenomics"
+  },
+  {
+    "slug": "physiol-genomics",
+    "name": "Physiol Genomics",
+    "count": 1,
+    "abbrev": "Physiol Genomics",
+    "legacy": null,
+    "route": "/publications?journal=physiol-genomics"
+  },
+  {
+    "slug": "plos-biol",
+    "name": "PLoS Biol",
+    "count": 1,
+    "abbrev": "PLoS Biol",
+    "legacy": null,
+    "route": "/publications?journal=plos-biol"
+  },
+  {
+    "slug": "plos-comput-biol",
+    "name": "PLoS Comput Biol",
+    "count": 1,
+    "abbrev": "PLoS Comput Biol",
+    "legacy": null,
+    "route": "/publications?journal=plos-comput-biol"
+  },
+  {
+    "slug": "plos-one",
+    "name": "PLoS One",
+    "count": 4,
+    "abbrev": "PLoS One",
+    "legacy": null,
+    "route": "/publications?journal=plos-one"
+  },
+  {
+    "slug": "pnas-nexus",
+    "name": "PNAS Nexus",
+    "count": 1,
+    "abbrev": "PNAS Nexus",
+    "legacy": null,
+    "route": "/publications?journal=pnas-nexus"
+  },
+  {
+    "slug": "proc-natl-acad-sci-u-s-a",
+    "name": "Proc Natl Acad Sci U S A",
+    "count": 5,
+    "abbrev": "Proc Natl Acad Sci U S A",
+    "legacy": null,
+    "route": "/publications?journal=proc-natl-acad-sci-u-s-a"
+  },
+  {
+    "slug": "res-sq",
+    "name": "Res Sq",
+    "count": 1,
+    "abbrev": "Res Sq",
+    "legacy": null,
+    "route": "/publications?journal=res-sq"
+  },
+  {
+    "slug": "sci-immunol",
+    "name": "Sci Immunol",
+    "count": 1,
+    "abbrev": "Sci Immunol",
+    "legacy": null,
+    "route": "/publications?journal=sci-immunol"
+  },
+  {
+    "slug": "sci-rep",
+    "name": "Sci Rep",
+    "count": 2,
+    "abbrev": "Sci Rep",
+    "legacy": null,
+    "route": "/publications?journal=sci-rep"
+  },
+  {
+    "slug": "science",
+    "name": "Science",
+    "count": 1,
+    "abbrev": "Science",
+    "legacy": null,
+    "route": "/publications?journal=science"
+  },
+  {
+    "slug": "science-translational-medicine",
+    "name": "Science translational medicine",
+    "count": 4,
+    "abbrev": "Sci Transl Med",
+    "legacy": "/publications/science-translational-medicine",
+    "route": "/publications?journal=science-translational-medicine"
+  },
+  {
+    "slug": "summit-transl-bioinform",
+    "name": "Summit Transl Bioinform",
+    "count": 1,
+    "abbrev": "Summit Transl Bioinform",
+    "legacy": null,
+    "route": "/publications?journal=summit-transl-bioinform"
+  },
+  {
+    "slug": "thyroid",
+    "name": "Thyroid",
+    "count": 1,
+    "abbrev": "Thyroid",
+    "legacy": null,
+    "route": "/publications?journal=thyroid"
+  },
+  {
+    "slug": "trends-genet",
+    "name": "Trends Genet",
+    "count": 1,
+    "abbrev": "Trends Genet",
+    "legacy": null,
+    "route": "/publications?journal=trends-genet"
+  }
+]

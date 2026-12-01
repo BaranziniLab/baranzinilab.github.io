@@ -1,0 +1,23 @@
+.headline {
+  color: var(--navy);
+  font-weight: var(--fw-semibold);
+  text-wrap: balance;
+}
+
+.headline--display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tr-display);
+}
+
+.headline--title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--tr-tight);
+}
+
+/* The second line always starts on its own line, in the muted ink. */
+.headline__soft {
+  display: block;
+  color: var(--soft);
+}

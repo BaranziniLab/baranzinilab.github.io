@@ -1,0 +1,306 @@
+[
+  {
+    "slug": "biorouter-v1-60-0-released",
+    "route": "/news/biorouter-v1-60-0-released",
+    "legacy": "/news/biorouter-v1-60-0-released",
+    "title": "BioRouter v1.60.0 released!",
+    "date": "2026-04-27",
+    "dateDisplay": "April 27, 2026",
+    "author": "Wanjun Gu",
+    "image": "/images/news/screenshot-2026-03-05-at-2-15-47-pm.png",
+    "imageAlt": "BioRouter Landing Screenshot",
+    "summary": "Comprehensive model update across all providers (Claude Sonnet 4.6, GPT-5.2, Gemini 3), GPT-5.4 support via the OpenAI Responses API, seamless AWS Bedrock endpoint configuration, CLI binary for all platforms, and session history fix for pre-v1.50 upgrades.",
+    "html": "<p>Comprehensive model update across all providers (Claude Sonnet 4.6, GPT-5.2, Gemini 3), GPT-5.4 support via the OpenAI Responses API, seamless AWS Bedrock endpoint configuration, CLI binary for all platforms, and session history fix for pre-v1.50 upgrades.</p><p>Read the full release notes here!</p><p><a href=\"https://github.com/BaranziniLab/BioRouter/releases/tag/v1.60.0\">https://github.com/BaranziniLab/BioRouter/releases/tag/v1.60.0</a></p>",
+    "links": [
+      {
+        "label": "Read the full release notes here!",
+        "href": "https://github.com/BaranziniLab/BioRouter/releases/tag/v1.60.0"
+      }
+    ],
+    "imageInBody": false
+  },
+  {
+    "slug": "supercharging-large-language-models-using-kg-rag-framework",
+    "route": "/news/supercharging-large-language-models-using-kg-rag-framework",
+    "legacy": "/node/1996",
+    "title": "Supercharging Large Language Models using KG-RAG framework",
+    "date": "2024-09-22",
+    "dateDisplay": "September 22, 2024",
+    "author": null,
+    "image": "/images/news/fig5.jpg",
+    "imageAlt": "",
+    "summary": "Supercharging AI for Biomedical Breakthroughs: Our lab's innovative KG-RAG framework combines knowledge graphs with Large Language Models, boosting AI performance by 71% on complex biomedical questions.",
+    "html": "<img alt=\"\" height=\"351\" src=\"/images/news/fig5.jpg\" width=\"480\"/>\n<p><i>Supercharging AI for Biomedical Breakthroughs: Our lab's innovative KG-RAG framework combines knowledge graphs with Large Language Models, boosting AI performance by 71% on complex biomedical questions. Recently accepted in Bioinformatics journal, this groundbreaking approach integrates UCSF's SPOKE biomedical knowledge graph with state-of-the-art AI, democratizing access to vast biomedical knowledge. By providing researchers with more accurate, credible, and transparent answers, KG-RAG paves the way for accelerated discoveries and transformative advancements across the biomedical landscape.</i><br/>\n<i>Note: KG-RAG is being integrated into UCSF's Versa generative AI suite, enabling UCSF researchers to leverage this cutting-edge technology in their work.</i></p>\n<p><i>Read the <a href=\"https://doi.org/10.1093/bioinformatics/btae560\">paper</a>!</i><br/>\n<i>Check out the code for this paper yourself at our <a href=\"https://github.com/BaranziniLab/KG_RAG\">Github repository</a>!</i></p>",
+    "links": [
+      {
+        "label": "Read the paper!",
+        "href": "https://doi.org/10.1093/bioinformatics/btae560"
+      },
+      {
+        "label": "Github repository",
+        "href": "https://github.com/BaranziniLab/KG_RAG"
+      }
+    ],
+    "imageInBody": true
+  },
+  {
+    "slug": "national-multiple-sclerosis-society-awards-dr-sergio-baranzini-the-barancik",
+    "route": "/news/national-multiple-sclerosis-society-awards-dr-sergio-baranzini-the-barancik",
+    "legacy": "/node/1906",
+    "title": "National Multiple Sclerosis Society Awards Dr. Sergio Baranzini the Barancik Prize for Innovation in MS Research",
+    "date": "2024-02-01",
+    "dateDisplay": "February 01, 2024",
+    "author": null,
+    "image": "/images/news/baranzini.jpg",
+    "imageAlt": "",
+    "summary": "Sergio E. Baranzini, PhD, a geneticist, neuroimmunologist and data scientist at the University of California, San Francisco, is the winner of this year’s Barancik Prize for Innovation in MS Research",
+    "html": "<img alt=\"\" height=\"199\" src=\"/images/news/baranzini.jpg\" width=\"200\"/>\n<p>We are honored at the following annoucement:</p>\n<p>\"Sergio E. Baranzini, PhD, a geneticist, neuroimmunologist and data scientist at the University of California, San Francisco, is the winner of this year’s Barancik Prize for Innovation in MS Research\" You can read more about this at the official annoucement <a href=\"https://www.nationalmssociety.org/About-the-Society/News/National-Multiple-Sclerosis-Society-Awards-Dr-Serg\">here</a>.</p>\n<p>All of us want here in the laboratory and at the division want to congratulate Dr. Baranzini for this important recognition!</p>\n<p><strong>Dr. Ari Green, the chief of the neuroimmunology and glial biology division here at UCSF, had this to say about Dr. Baranzini's award:</strong></p>\n<p>\"\"\"</p>\n<p>I am delighted to announce that our own Sergio Baranzini has been awarded the <a href=\"https://www.nationalmssociety.org/About-the-Society/News/National-Multiple-Sclerosis-Society-Awards-Dr-Serg\"><b>2024 Barancik Prize for Innovation in MS</b></a> from the <em>National Multiple Sclerosis Society</em>. This is the highest prize awarded by the NMSS for creativity and innovation in our field and is remarkable testament to his contributions. Sergio is being recognized for his pioneering efforts related to Omics and Big Data and utilizing international collaborations and groundbreaking approaches \"to help us understand complex mechanisms that cause MS and to develop more precise approaches to stop the disease and end it by prevention.\"<br/>\n<br/>\nAs mentioned by the National Multiple Sclerosis Society, “Professor Baranzini has the vision and creatively to apply the power of global collaborations ... to tackle complex questions surrounding multiple sclerosis.<br/>\n<br/>\nSergio's success reflects not only his individual accomplishments but also the exceptional impact he continues to have on his trainees, lab members and on our entire division. His commitment to excellence and his pursuit of meaningful contributions has not only set a high standard within our division but has brought well-deserved recognition. It is inspiring for all of us to witness his passion and talent being acknowledged with this prestigious prize.</p>\n<p>\"\"\"</p>",
+    "links": [
+      {
+        "label": "2024 Barancik Prize for Innovation in MS",
+        "href": "https://www.nationalmssociety.org/About-the-Society/News/National-Multiple-Sclerosis-Society-Awards-Dr-Serg"
+      }
+    ],
+    "imageInBody": true
+  },
+  {
+    "slug": "read-our-new-nature-paper-implicating-cns-resilience-in-the",
+    "route": "/news/read-our-new-nature-paper-implicating-cns-resilience-in-the",
+    "legacy": "/node/1891",
+    "title": "Read our new nature paper implicating CNS resilience in the first significant genetic marker for MS severity",
+    "date": "2023-12-12",
+    "dateDisplay": "December 12, 2023",
+    "author": "Sergio Baranzini",
+    "image": "/images/news/41586-2023-6250-fig2-html.png",
+    "imageAlt": "",
+    "summary": "We are so excited to have released our paper in Nature earlier this year as part of the International Multiple Sclerosis Genetics Consortium.\n\nWe are reporting the first significant risk allele for MS severity:",
+    "html": "<p>We are so excited to have released <a href=\"https://www.nature.com/articles/s41586-023-06250-x\">our paper in Nature earlier this year</a> as part of the International Multiple Sclerosis Genetics Consortium.</p>\n<p>We are reporting the first significant risk allele for MS severity:</p>\n<img alt=\"\" height=\"613\" src=\"/images/news/41586-2023-6250-fig2-html.png\" width=\"800\"/>\n<p>We are further honored to be part of this important project and for all the exciting press around this paper!</p>\n<p>We want to thank the following folks, and the many others not listed here, who have published articles about this paper:</p>\n<p><a href=\"https://www.genengnews.com/topics/translational-medicine/genetic-marker-for-severity-progression-of-multiple-sclerosis-identified/\">Gen News on June 28th, 2023</a></p>\n<p><a href=\"https://menzies.utas.edu.au/news-and-events/media-releases/2023/researchers-identify-genetic-marker-for-multiple-sclerosis-severity\">Menzies Institute for Medical Research</a></p>\n<p><a href=\"https://medicalxpress.com/news/2023-06-scientists-genetic-marker-ms-severity.html\">Medical Xpress June 28th, 2023</a></p>\n<p><a href=\"https://www.youtube.com/watch?v=zKuMDmMPMso\">Al Jazeera English June 28th, 2023</a></p>\n<p>We are excited to continue working on unraveling the genetics of MS severity.</p>",
+    "links": [
+      {
+        "label": "our paper in Nature earlier this year",
+        "href": "https://www.nature.com/articles/s41586-023-06250-x"
+      },
+      {
+        "label": "Gen News on June 28th, 2023",
+        "href": "https://www.genengnews.com/topics/translational-medicine/genetic-marker-for-severity-progression-of-multiple-sclerosis-identified/"
+      },
+      {
+        "label": "Menzies Institute for Medical Research",
+        "href": "https://menzies.utas.edu.au/news-and-events/media-releases/2023/researchers-identify-genetic-marker-for-multiple-sclerosis-severity"
+      },
+      {
+        "label": "Medical Xpress June 28th, 2023",
+        "href": "https://medicalxpress.com/news/2023-06-scientists-genetic-marker-ms-severity.html"
+      },
+      {
+        "label": "Al Jazeera English June 28th, 2023",
+        "href": "https://www.youtube.com/watch?v=zKuMDmMPMso"
+      }
+    ],
+    "imageInBody": true
+  },
+  {
+    "slug": "karthik-s-paper-on-embedding-knowledge-graphs-to-enhance-large",
+    "route": "/news/karthik-s-paper-on-embedding-knowledge-graphs-to-enhance-large",
+    "legacy": "/node/1886",
+    "title": "Karthik's paper on embedding knowledge graphs to enhance large language models was just published on arXiv!",
+    "date": "2023-12-12",
+    "dateDisplay": "December 12, 2023",
+    "author": "Karthik Soman",
+    "image": "/images/news/figure5-v2.png",
+    "imageAlt": "",
+    "summary": "We just released a preprint where Dr. Soman proposes a task agnostic framework that combines the explicit knowledge of a Knowledge Graph (KG) with the implicit knowledge of a Large Language Model (LLM). Explore it for yourself on Github and read more about it on arXiv!",
+    "html": "<img alt=\"\" height=\"358\" src=\"/images/news/figure5-v2-1.jpg\" width=\"480\"/>\n<p>We just released a preprint where Dr. Soman proposes a task agnostic framework that combines the explicit knowledge of a Knowledge Graph (KG) with the implicit knowledge of a Large Language Model (LLM).</p>\n<p>In this paper, we utilize a massive biomedical KG called <a href=\"https://spoke.ucsf.edu/\">SPOKE</a> as the provider for the biomedical context. SPOKE has incorporated over 40 biomedical knowledge repositories from diverse domains, each focusing on biomedical concept like genes, proteins, drugs, compounds, diseases, and their established connections. SPOKE consists of more than 27 million nodes of 21 different types and 53 million edges of 55 types [<a href=\"https://doi.org/10.1093/bioinformatics/btad080\">Ref</a>].</p>\n<p>The main feature of KG-RAG is that it extracts \"prompt-aware context\" from SPOKE KG, which is defined as:</p>\n<p><strong>the minimal context sufficient enough to respond to the user prompt.</strong></p>\n<p>Hence, this framework empowers a general-purpose LLM by incorporating an optimized domain-specific 'prompt-aware context' from a biomedical KG.</p>\n<p>Try it yourself! We just released it on <a href=\"https://github.com/BaranziniLab/KG_RAG\">Github</a>.</p>\n<p>We also want to thank Anthony Alcaraz for writing about our work <a href=\"https://ai.plainenglish.io/optimizing-knowledge-graph-augmented-retrieval-for-accurate-language-models-e4106bf335e8\">here</a>!</p>",
+    "links": [
+      {
+        "label": "SPOKE",
+        "href": "https://spoke.ucsf.edu/"
+      },
+      {
+        "label": "Github",
+        "href": "https://github.com/BaranziniLab/KG_RAG"
+      },
+      {
+        "label": "We also want to thank Anthony Alcaraz for writing about our work here!",
+        "href": "https://ai.plainenglish.io/optimizing-knowledge-graph-augmented-retrieval-for-accurate-language-models-e4106bf335e8"
+      }
+    ],
+    "imageInBody": false
+  },
+  {
+    "slug": "charlotte-s-paper-embedding-on-emr-in-knowledge-networks-for",
+    "route": "/news/charlotte-s-paper-embedding-on-emr-in-knowledge-networks-for",
+    "legacy": "/node/1771",
+    "title": "Charlotte's paper embedding on EMR in knowledge networks for early MS diagnosis was accepted to Oxford Academic!",
+    "date": "2022-01-30",
+    "dateDisplay": "January 30, 2022",
+    "author": "Charlotte Nelson",
+    "image": "/images/news/charlottepaper.jpeg",
+    "imageAlt": "",
+    "summary": "PhD Candidate Charlotte Nelson just submitted a paper which has been accepted and published to Oxford Academic! You can read her wonderful paper here: https://pubmed.ncbi.nlm.nih.gov/34915552/\n\nCongrats!",
+    "html": "<p>PhD candidate Charlotte Nelson just had a paper accepted by Oxford Academic! She was able to incorporate clnical EMR data within SPOKE for nearly six thousand patients! From her embeddings, Charlotte built a model to predict disease status and found the SPOKEsigs were able to outperform EMR alone in predicting disease status. A particularly exciting claim in her paper: \"We provide a clinical use case for detecting MS up to 5 years prior to their documented diagnosis in the clinic and illustrate the biological features that distinguish the prodromal MS state.\"</p>\n<p>Congrats to Charlotte! You can read her paper in full here: <a href=\"https://pubmed.ncbi.nlm.nih.gov/34915552/\">https://pubmed.ncbi.nlm.nih.gov/34915552/</a></p>",
+    "links": [
+      {
+        "label": "You can read her paper in full here",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/34915552/"
+      }
+    ],
+    "imageInBody": false
+  },
+  {
+    "slug": "adil-harround-was-recognized-as-best-young-presenter-at-actrims",
+    "route": "/news/adil-harround-was-recognized-as-best-young-presenter-at-actrims",
+    "legacy": "/node/1651",
+    "title": "Adil Harround was recognized as best young presenter at ACTRIMS-ECTRIMS 2020!",
+    "date": "2020-09-28",
+    "dateDisplay": "September 28, 2020",
+    "author": null,
+    "image": "/images/news/img-9568-0.png",
+    "imageAlt": "",
+    "summary": "Adil Harround presented on his work in the Baranzini Lab at the 2020 Virtual ACTRIMS/ECTRRIMS conference. He presented an oral presentation on the how a vitamin D, obesity, and other proteins contribute multiple sclerosis risk. He was among the two young investigators recognized for having the best…",
+    "html": "<p>Adil Harround presented on his work in the Baranzini Lab at the 2020 Virtual ACTRIMS/ECTRRIMS conference. He presented an oral presentation on the how a vitamin D, obesity, and other proteins contribute multiple sclerosis risk. His presentation was titled: \"understanding the relative contribution of obesity, vitamin D, leptin, and adiponectin to MS risk: a Mendelian radmonization mediatation analysis\". He was among the two young investigators recognized for having the best oral presentation. Congratulations to Adil!</p>\n<p>You can see more about the coference here: <a href=\"https://msvirtual2020.org\">https://msvirtual2020.org</a></p>",
+    "links": [
+      {
+        "label": "You can see more about the coference here",
+        "href": "https://msvirtual2020.org"
+      }
+    ],
+    "imageInBody": false
+  },
+  {
+    "slug": "baranzini-lab-s-spoke-project-wins-nsf-2019-cohort-track",
+    "route": "/news/baranzini-lab-s-spoke-project-wins-nsf-2019-cohort-track",
+    "legacy": "/node/1641",
+    "title": "Baranzini Lab's SPOKE Project wins NSF 2019 Cohort Track A Phase II Award!",
+    "date": "2020-09-24",
+    "dateDisplay": "September 24, 2020",
+    "author": "Amit Akula",
+    "image": "/images/news/nsfphase2.jpg",
+    "imageAlt": "",
+    "summary": "The NSF announced the recipients of a $5M award over 2 years for the development of knowledge networks and our SPOKE team is among the winners!",
+    "html": "<p>NSF created the Convergence Accelerator program as a cornerstone for efforts to address national-scale societal challenges, integrating multidisciplinary research and innovation processes to transition research and discovery toward impactful solutions.</p>\n<p>The teams will develop solutions in three topic areas to include <a href=\"https://www.nsf.gov/news/special_reports/announcements/091019.jsp\">Open Knowledge Networks, AI and Future Jobs, and National Talent Ecosystem.</a></p>\n<p>Over the next 24 months, these teams who are entering phase two of their research will continue to apply Convergence Accelerator fundamentals to include leveraging innovation processes and integrating multidisciplinary research and cross-cutting partnerships to develop solution prototypes and to build a sustainability model to continue impact beyond NSF support.</p>\n<p>The Baranzini Lab is thrilled to annouce that our SPOKE team was selected to be part of this cohort. We look forward to further develop this project and to expand it's impact using this award.</p>\n<p>NSF Website: <a href=\"https://www.nsf.gov/news/special_reports/announcements/090320.jsp\" title=\"https://www.nsf.gov/news/special_reports/announcements/090320.jsp\">https://www.nsf.gov/news/special_reports/announcements/090320.jsp</a></p>\n<p>LinkedIn Post: <a href=\"https://www.linkedin.com/posts/national-science-foundation_the-national-science-foundation-nsf-is-activity-6707399363796201472-Iu7L\">https://www.linkedin.com/posts/national-science-foundation_the-national-science-foundation-nsf-is-activity-6707399363796201472-Iu7L</a></p>",
+    "links": [
+      {
+        "label": "Open Knowledge Networks, AI and Future Jobs, and National Talent Ecosystem.",
+        "href": "https://www.nsf.gov/news/special_reports/announcements/091019.jsp"
+      },
+      {
+        "label": "NSF Website",
+        "href": "https://www.nsf.gov/news/special_reports/announcements/090320.jsp"
+      },
+      {
+        "label": "LinkedIn Post",
+        "href": "https://www.linkedin.com/posts/national-science-foundation_the-national-science-foundation-nsf-is-activity-6707399363796201472-Iu7L"
+      }
+    ],
+    "imageInBody": false
+  },
+  {
+    "slug": "just-released-spoke-explorer-is-up",
+    "route": "/news/just-released-spoke-explorer-is-up",
+    "legacy": "/node/1581",
+    "title": "Just Released: SPOKE Explorer is up!",
+    "date": "2020-04-15",
+    "dateDisplay": "April 15, 2020",
+    "author": null,
+    "image": null,
+    "imageAlt": "",
+    "summary": "The Scalable Precision-medicine Oriented Knowledge Engine (SPOKE) is a comprehensive biomedical knowledge graph connecting a wealth of information from basic molecular research, clinical insights, and many other databases.",
+    "html": "<p>The Scalable Precision-medicine Oriented Knowledge Engine (SPOKE) is a comprehensive biomedical knowledge graph connecting a wealth of information from basic molecular research, clinical insights, and many other databases. The <a href=\"https://spoke.rbvi.ucsf.edu/\">SPOKE Neighborhood Explorer tool</a> allows anyone to interact with the knowledge graph in a hypothesis-driven manner and browse connections between genes, drugs, diseases and more. Recently, the SPOKE team added Sars-CoV-2 data from the <a href=\"https://www.biorxiv.org/content/10.1101/2020.03.22.002386v2.full\">Krogan Lab's work</a> examining the viral proteins. Pre-loaded queries in the Neighborhood Explorer let you explore the viral-human protein interactions and how they are connected to other data elements within SPOKE. Their team is using <a href=\"https://spoke.ucsf.edu/\">SPOKE</a> to inform candidates for drug repurposing, and also in combination with EHRs to identify pre-existing conditions that can put people at higher risk of hospitalization</p>",
+    "links": [
+      {
+        "label": "SPOKE Neighborhood Explorer tool",
+        "href": "https://spoke.rbvi.ucsf.edu/"
+      },
+      {
+        "label": "Krogan Lab's work",
+        "href": "https://www.biorxiv.org/content/10.1101/2020.03.22.002386v2.full"
+      },
+      {
+        "label": "SPOKE",
+        "href": "https://spoke.ucsf.edu/"
+      }
+    ],
+    "imageInBody": false
+  },
+  {
+    "slug": "xiaoyuan-s-paper-was-accepted-in-multiple-sclerosis-journal",
+    "route": "/news/xiaoyuan-s-paper-was-accepted-in-multiple-sclerosis-journal",
+    "legacy": "/node/1576",
+    "title": "Xiaoyuan's paper was accepted in Multiple Sclerosis journal!",
+    "date": "2020-04-15",
+    "dateDisplay": "April 15, 2020",
+    "author": null,
+    "image": null,
+    "imageAlt": "",
+    "summary": "iMSMS paper accepted in Multiple Sclerosis journal",
+    "html": "<p>Xiaoyuan's iMSMS paper on MS microbiome was accepted in Multiple Sclerosis journal!</p>",
+    "links": [],
+    "imageInBody": false
+  },
+  {
+    "slug": "congratulations-adil",
+    "route": "/news/congratulations-adil",
+    "legacy": "/node/1541",
+    "title": "Congratulations Adil!",
+    "date": "2020-02-07",
+    "dateDisplay": "February 07, 2020",
+    "author": null,
+    "image": null,
+    "imageAlt": "",
+    "summary": "Adil received National MS Society-American Brain Foundation Clinician Scientist Development Award\n\nAdil also received Francis McNaughton Memorial Prize for Clinical Research, Canadian Neurological Society\n\nAdil won Best Young Investigator Oral Presentation, ACTRIMS Forum 2",
+    "html": "<p>Adil received <i>National MS Society-American Brain Foundation Clinician Scientist Development Award </i></p>\n<p>Adil also received Francis McNaughton Memorial Prize for Clinical Research, Canadian Neurological Society</p>\n<p>Adil won Best Young Investigator Oral Presentation, ACTRIMS Forum 2</p>",
+    "links": [],
+    "imageInBody": false
+  },
+  {
+    "slug": "congratulations-xiaoyuan",
+    "route": "/news/congratulations-xiaoyuan",
+    "legacy": "/node/1536",
+    "title": "Congratulations Xiaoyuan!",
+    "date": "2020-02-07",
+    "dateDisplay": "February 07, 2020",
+    "author": null,
+    "image": null,
+    "imageAlt": "",
+    "summary": "Xiaoyuan was selected to participate in the ACTRIMS Young Scientist Summit.\n\nXiaoyuan also got ECTRIMS Travel Grants to present her research on microbiome in MS",
+    "html": "<p>Xiaoyuan was selected to participate in the ACTRIMS Young Scientist Summit.</p>\n<p>Xiaoyuan also got ECTRIMS Travel Grants to present her research on microbiome in MS</p>",
+    "links": [],
+    "imageInBody": false
+  },
+  {
+    "slug": "spoke-project-won-nsf-convergence-accelerator-award",
+    "route": "/news/spoke-project-won-nsf-convergence-accelerator-award",
+    "legacy": "/node/1471",
+    "title": "SPOKE Project Won NSF Convergence Accelerator Award",
+    "date": "2019-10-21",
+    "dateDisplay": "October 21, 2019",
+    "author": null,
+    "image": "/images/news/convergence-accelerator-banner-v07.jpg",
+    "imageAlt": "",
+    "summary": "NSF’s Convergence Accelerator effort is a new capability within NSF to accelerate use-inspired, convergence research in areas of national importance via partnerships between academic and non-academic stakeholders. The C-Accel effort provides a home for this research and advances ideas from concept…",
+    "html": "<p>NSF’s Convergence Accelerator effort is a new capability within NSF to accelerate use-inspired, convergence research in areas of national importance via partnerships between academic and non-academic stakeholders. The C-Accel effort provides a home for this research and advances ideas from concept to deliverables.</p>\n<p><a href=\"https://www.nsf.gov/od/oia/convergence-accelerator/index.jsp\">\n<img alt=\"\" height=\"174\" src=\"/images/news/convergence-accelerator-banner-v07.jpg\" width=\"480\"/>\n</a></p>",
+    "links": [],
+    "imageInBody": true
+  },
+  {
+    "slug": "research-highlights",
+    "route": "/news/research-highlights",
+    "legacy": "/node/1406",
+    "title": "Research Highlights",
+    "date": "2019-07-15",
+    "dateDisplay": "July 15, 2019",
+    "author": null,
+    "image": "/images/news/41467-2019-9773-fig1-html-0.png",
+    "imageAlt": "",
+    "summary": "Our cell-specific pathways paper published in Nature Communications was featured in Editor's highlights",
+    "html": "<p><a href=\"http://www.nature.com/collections/bhkhbxstgj/content/michelle-trenkmann\">Our cell-specific pathways paper published in Nature Communications was featured in Editor's highlights</a></p>",
+    "links": [
+      {
+        "label": "Our cell-specific pathways paper published in Nature Communications was featured in Editor's highlights",
+        "href": "http://www.nature.com/collections/bhkhbxstgj/content/michelle-trenkmann"
+      }
+    ],
+    "imageInBody": false
+  }
+]

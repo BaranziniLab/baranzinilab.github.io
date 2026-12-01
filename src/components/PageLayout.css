@@ -1,0 +1,155 @@
+.page-layout {
+  padding-bottom: var(--section-gap);
+}
+
+/* ── Header: breadcrumbs, kicker, H1, lead ───────────── */
+.page-layout__header {
+  padding-top: var(--space-5);
+}
+
+.page-layout__heading {
+  margin-top: var(--space-6);
+}
+
+.page-layout__kicker {
+  margin-bottom: var(--space-3);
+}
+
+.page-layout__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.page-layout__title {
+  min-width: 0;
+  max-width: 22ch;
+  flex: 1 1 auto;
+  color: var(--navy);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-tight);
+  text-wrap: balance;
+}
+
+.page-layout--full .page-layout__title {
+  max-width: 28ch;
+}
+
+.page-layout__title-soft {
+  display: block;
+  color: var(--soft);
+}
+
+.page-layout__header-aside {
+  flex: none;
+}
+
+.page-layout__lead {
+  max-width: 760px;
+  margin-top: var(--space-4);
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 30px;
+  text-wrap: pretty;
+}
+
+.page-layout__lead p {
+  margin: 0;
+}
+
+.page-layout__lead p + p {
+  margin-top: 0.6em;
+}
+
+/* Section pages as chips: only when the sidebar has moved under the content. */
+.page-layout__subnav {
+  display: none;
+  margin-top: var(--space-5);
+}
+
+/* ── Hero ────────────────────────────────────────────── */
+.page-layout__hero {
+  margin-top: var(--space-6);
+}
+
+/* ── Body: main + sidebar ────────────────────────────── */
+.page-layout__body {
+  margin-top: var(--space-7);
+}
+
+.page-layout--sidebar .page-layout__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-w);
+  gap: var(--space-7) var(--column-gap);
+  align-items: start;
+}
+
+.page-layout__main {
+  min-width: 0;
+}
+
+.page-layout__aside {
+  min-width: 0;
+}
+
+@media (max-width: 1240px) {
+  .page-layout--sidebar .page-layout__body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .page-layout__subnav {
+    display: flex;
+  }
+
+  .page-layout--sidebar .page-layout__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-gap);
+  }
+
+  /* The chips above already show the section pages. */
+  .page-layout__aside .section-nav {
+    display: none;
+  }
+
+  .page-layout__aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+
+  .page-layout__aside > .sidebar-block + .sidebar-block {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-layout__header {
+    padding-top: var(--space-4);
+  }
+
+  .page-layout__heading {
+    margin-top: var(--space-5);
+  }
+
+  .page-layout__lead {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .page-layout__body {
+    margin-top: var(--space-6);
+  }
+
+  .page-layout__aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

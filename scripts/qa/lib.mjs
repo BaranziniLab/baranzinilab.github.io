@@ -1,0 +1,159 @@
+// Shared helpers for the QA scripts (screenshot.mjs, check-layout.mjs, shell-states.mjs).
+// Uses the system Chrome through Playwright (channel: 'chrome'); no browser download needed.
+import { readFileSync, mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+export const HERE = dirname(fileURLToPath(import.meta.url));
+
+/** --key value / --key=value / --flag parsing. Repeated keys collect into arrays. */
+export function parseArgs(argv = process.argv.slice(2)) {
+  const out = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith('--')) {
+      out._.push(a);
+      continue;
+    }
+    let [k, v] = a.slice(2).split(/=(.*)/s);
+    if (v === undefined) {
+      const next = argv[i + 1];
+      if (next !== undefined && !next.startsWith('--')) {
+        v = next;
+        i++;
+      } else v = true;
+    }
+    if (out[k] !== undefined) out[k] = [].concat(out[k], v);
+    else out[k] = v;
+  }
+  return out;
+}
+
+export function loadRouteFile() {
+  return JSON.parse(readFileSync(resolve(HERE, 'routes.json'), 'utf8'));
+}
+
+/** Routes from --routes a,b,c or --all (routes.json static + dynamic samples + extra). */
+export function resolveRoutes(args) {
+  if (args.all) {
+    const file = loadRouteFile();
+    const dynamic = Object.values(file.dynamic || {}).flat();
+    return [...new Set([...(file.static || []), ...dynamic, ...(file.extra || [])])];
+  }
+  const list = [].concat(args.routes || '/').flatMap((r) => String(r).split(','));
+  return list.map((r) => r.trim()).filter(Boolean);
+}
+
+export function resolveWidths(args, fallback = '1440,1024,768,390') {
+  return String(args.widths || fallback)
+    .split(',')
+    .map((w) => parseInt(w, 10))
+    .filter((w) => w > 0);
+}
+
+/** "/" -> "home", "/research/genetics" -> "research-genetics", "/search?q=x" -> "search-q-x". */
+export function routeSlug(route) {
+  if (route === '/' || route === '') return 'home';
+  return (
+    route
+      .replace(/^\/+|\/+$/g, '')
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80) || 'home'
+  );
+}
+
+export function ensureDir(dir) {
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+export async function launch() {
+  try {
+    return await chromium.launch({ channel: 'chrome' });
+  } catch (err) {
+    console.error('Could not launch the system Chrome (channel "chrome"). Is Google Chrome installed?');
+    throw err;
+  }
+}
+
+/** A context with reduced motion (reveals render at rest) and no device scale surprises. */
+export async function newContext(browser, width, height = 900) {
+  return browser.newContext({
+    viewport: { width, height },
+    deviceScaleFactor: 1,
+    reducedMotion: 'reduce',
+    isMobile: false,
+    hasTouch: false,
+  });
+}
+
+/**
+ * Navigate and wait until the page is visually complete: network idle, fonts loaded,
+ * lazy images forced to load and decoded.
+ */
+export async function gotoAndSettle(page, url, { timeout = 45000 } = {}) {
+  let response = null;
+  try {
+    response = await page.goto(url, { waitUntil: 'networkidle', timeout });
+  } catch (err) {
+    console.error(`  ! navigation to ${url}: ${err.message.split('\n')[0]}`);
+  }
+  await settle(page);
+  return response;
+}
+
+export async function settle(page, { timeout = 20000 } = {}) {
+  try {
+    await page.evaluate(async (ms) => {
+      const deadline = Date.now() + ms;
+      await document.fonts.ready;
+      // Lazy images below the fold would never load in a full-page capture: load them now.
+      document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+        img.loading = 'eager';
+      });
+      const pending = () => [...document.images].filter((img) => !img.complete);
+      while (pending().length && Date.now() < deadline) {
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      await Promise.all(
+        [...document.images].filter((i) => i.complete && i.naturalWidth > 0).map((i) => i.decode().catch(() => {})),
+      );
+    }, timeout);
+  } catch {
+    /* page navigated or closed */
+  }
+  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(150);
+}
+
+/** Interactions the screenshot script can perform before capturing (see DESIGN.md). */
+export async function performAction(page, action) {
+  if (!action) return;
+  const [name, arg] = String(action).split(/:(.*)/s);
+  if (name === 'menu') {
+    await page.click('.site-header__menu-btn');
+    await page.waitForTimeout(450);
+  } else if (name === 'dropdown') {
+    const label = arg || 'About Us';
+    const trigger = page.locator('.main-nav__trigger', { hasText: label }).first();
+    await trigger.click();
+    await page.waitForTimeout(350);
+  } else if (name === 'hover') {
+    const label = arg || 'About Us';
+    await page.locator('.main-nav__trigger', { hasText: label }).first().hover();
+    await page.waitForTimeout(350);
+  } else if (name === 'scroll') {
+    const y = parseInt(arg || '600', 10);
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(450);
+  } else if (name === 'focus') {
+    // Tab N times to show the focus ring: focus:5
+    const n = parseInt(arg || '1', 10);
+    for (let i = 0; i < n; i++) await page.keyboard.press('Tab');
+    await page.waitForTimeout(200);
+  } else {
+    throw new Error(`Unknown --action "${action}". Use menu | dropdown:<Label> | hover:<Label> | scroll:<px> | focus:<n>`);
+  }
+}

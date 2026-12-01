@@ -1,0 +1,136 @@
+import { useLocation } from 'react-router';
+import { sectionForPath, sectionByKey, currentChild, normalizePath } from '../lib/site.js';
+import { useDocumentTitle } from '../lib/useDocumentTitle.js';
+import { Breadcrumbs } from './Breadcrumbs.jsx';
+import { Kicker } from './Kicker.jsx';
+import { Chip, ChipRow } from './Chip.jsx';
+import { DefaultSidebar } from './SidebarBlocks.jsx';
+import './PageLayout.css';
+
+function textOf(node) {
+  if (node == null || node === false) return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (node.props) return textOf(node.props.children);
+  return '';
+}
+
+/** Home › Section › (section page) › Title, without duplicates. */
+function autoCrumbs(pathname, section, title) {
+  const crumbs = [{ label: 'Home', to: '/' }];
+  const path = normalizePath(pathname);
+  if (section) {
+    if (normalizePath(section.href) !== path) crumbs.push({ label: section.label, to: section.href });
+    const child = currentChild(section, pathname);
+    if (child && normalizePath(child.href) !== path && normalizePath(child.href) !== normalizePath(section.href)) {
+      crumbs.push({ label: child.label, to: child.href });
+    }
+  }
+  crumbs.push({ label: textOf(title) || 'Page' });
+  return crumbs;
+}
+
+/**
+ * The inner-page template: breadcrumbs, kicker, H1 (optionally two-tone), lead, optional hero,
+ * then a main column (~2/3) and a sidebar (~1/3). Below 1024px the sidebar moves under the
+ * content and the section's pages become a chip row under the title.
+ *
+ * <PageLayout title="Genetics" lead="…">…</PageLayout>
+ * <PageLayout title="Lab Team" sidebarBefore={<LatestNewsBlock items={…} />}>…</PageLayout>
+ * <PageLayout title="Publications" sidebar={false}>…</PageLayout>          full width
+ * <PageLayout title="About Us" hero={<Img src=… alt=… ratio="21/9" eager />}>…</PageLayout>
+ *
+ * Props
+ *   title         H1 (string or node). Also the document title unless docTitle is given.
+ *   titleMuted    optional second line of the H1 in the muted ink (the two-tone headline)
+ *   docTitle      string for <title> when the H1 is a node or should differ
+ *   kicker        eyebrow above the H1; defaults to the section name (hidden when equal to the title);
+ *                 pass false to hide, or any string/node
+ *   lead          intro paragraph under the H1 (string or node)
+ *   breadcrumbs   array of { label, to } to override the automatic trail; false hides it
+ *   section       section key override ('about' | 'people' | 'research' | 'collaborators' | 'resources' | 'news-events')
+ *   hero          node rendered full-measure between the header and the columns (e.g. <Img eager …/>)
+ *   headerAside   node at the right of the H1 row (e.g. a Button); wraps under it on phones
+ *   sidebar       true (default sidebar) | false (full width) | node (replaces the sidebar)
+ *   sidebarBefore node(s) inserted after the section nav, before "Support Our Work"
+ *   sidebarAfter  node(s) appended after "Join Our Team"
+ *   subnav        false hides the chip row of section pages shown below 1024px
+ *   className     extra class on the root (use your page's block name, e.g. "team-page")
+ */
+export function PageLayout({
+  title,
+  titleMuted,
+  docTitle,
+  kicker,
+  lead,
+  breadcrumbs,
+  section: sectionKey,
+  hero,
+  headerAside,
+  sidebar = true,
+  sidebarBefore,
+  sidebarAfter,
+  subnav = true,
+  className = '',
+  children,
+}) {
+  const { pathname } = useLocation();
+  const section = sectionKey ? sectionByKey(sectionKey) : sectionForPath(pathname);
+  const titleText = textOf(title);
+  useDocumentTitle(docTitle ?? titleText);
+
+  const crumbs = breadcrumbs === false ? null : breadcrumbs || autoCrumbs(pathname, section, title);
+  const kickerContent =
+    kicker === false ? null : kicker ?? (section && section.label.toLowerCase() !== titleText.toLowerCase() ? section.label : null);
+
+  const hasSidebar = sidebar !== false;
+  const sidebarContent = sidebar === true ? <DefaultSidebar before={sidebarBefore} after={sidebarAfter} /> : sidebar;
+  const current = currentChild(section, pathname);
+  const showChips = hasSidebar && subnav && section?.children?.length > 1;
+
+  return (
+    <div className={`page-layout${hasSidebar ? ' page-layout--sidebar' : ' page-layout--full'}${className ? ` ${className}` : ''}`}>
+      <div className="wrap page-layout__header">
+        {crumbs ? <Breadcrumbs items={crumbs} /> : null}
+        <div className="page-layout__heading">
+          {kickerContent ? <Kicker className="page-layout__kicker">{kickerContent}</Kicker> : null}
+          <div className="page-layout__title-row">
+            <h1 className="page-layout__title">
+              {title}
+              {titleMuted ? (
+                <>
+                  {' '}
+                  <span className="page-layout__title-soft">{titleMuted}</span>
+                </>
+              ) : null}
+            </h1>
+            {headerAside ? <div className="page-layout__header-aside">{headerAside}</div> : null}
+          </div>
+          {lead ? <div className="page-layout__lead">{typeof lead === 'string' ? <p>{lead}</p> : lead}</div> : null}
+        </div>
+        {showChips ? (
+          <ChipRow className="page-layout__subnav" label={`${section.label} pages`}>
+            {section.children.map((child) => (
+              <Chip key={child.href} to={child.href} active={current === child}>
+                {child.label}
+              </Chip>
+            ))}
+          </ChipRow>
+        ) : null}
+      </div>
+
+      {hero ? <div className="wrap page-layout__hero">{hero}</div> : null}
+
+      <div className="wrap page-layout__body">
+        <div className="page-layout__main">{children}</div>
+        {hasSidebar ? (
+          <aside className="page-layout__aside" aria-label="More from the lab">
+            {sidebarContent}
+          </aside>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export default PageLayout;

@@ -1,0 +1,52 @@
+{
+  "slides": [
+    {
+      "title": "Welcome!",
+      "text": "Welcome to the Baranzini Lab at UCSF where we explore the genetics and molecular mechanisms underlying complex diseases.",
+      "link": null,
+      "image": "/images/home/baranzini-home6.jpg",
+      "imageAlt": ""
+    },
+    {
+      "title": "Our Latest Research in Genetics",
+      "text": "Locus for severity implicates CNS resilience in progression of multiple sclerosis",
+      "link": {
+        "label": "Read the nature paper!",
+        "href": "/news/read-our-new-nature-paper-implicating-cns-resilience-in-the"
+      },
+      "image": "/images/home/41586-2023-6250-fig2-html-0.png",
+      "imageAlt": ""
+    },
+    {
+      "title": "Our Latest Research in Immunology",
+      "text": "Gut microbiome reveal associations with disease rise",
+      "link": {
+        "label": "Cell",
+        "href": "https://www.cell.com/cell/pdf/S0092-8674(22)01115-1.pdf"
+      },
+      "image": "/images/home/screen-shot-2023-12-12-at-12-42-28-am.png",
+      "imageAlt": ""
+    },
+    {
+      "title": "SPOKE explorer",
+      "text": "The Scalable Precision-medicine Oriented Knowledge Engine (SPOKE) is a comprehensive biomedical knowledge graph connecting a wealth of information from basic molecular research, clinical insights, and many other databases",
+      "link": {
+        "label": "SPOKE Explorer is up!",
+        "href": "https://spoke.rbvi.ucsf.edu"
+      },
+      "image": "/images/home/image001.png",
+      "imageAlt": ""
+    }
+  ],
+  "intro": {
+    "headline": "The Baranzini Lab is interested in the genetics and molecular mechanisms underlying complex diseases.",
+    "html": "<p>In particular, we use a combination of wet and dry lab approaches to investigate the disease multiple sclerosis, an autoimmune disorder of the central nervous system. Work in our lab involves human genetics, immunology, molecular biology, bioinformatics and systems biology approaches.</p><p>We are also the creators of SPOKE, an open knowledge network that aims at integrating all publicly available biomedical information into a giant graph. Among other uses, SPOKE is being developed to aid in drug repurposing, precision medicine approaches, and molecular pharmacology.</p>"
+  },
+  "figure": {
+    "src": "/images/home/baranzini.jpg",
+    "alt": "Baranzini Lab",
+    "width": 900,
+    "height": 677
+  },
+  "newsCount": 4
+}
