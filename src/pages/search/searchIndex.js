@@ -100,6 +100,47 @@ function metaFor(type, node, route) {
   }
 }
 
+/**
+ * /resources keeps its tools inside its page record (pages.json["/resources"].resources): SPOKE as
+ * `featured`, then groups with a `page` number. Each tool becomes its own result, linked to its
+ * anchor on the page that shows it ("/resources#gptr", "/resources?page=2#pinbpa").
+ */
+function resourceRecords(pagesData) {
+  const res = pagesData?.['/resources']?.resources;
+  if (!res) return [];
+  const out = [];
+  const add = (item, pageNo, groupTitle) => {
+    if (!item?.key || !item.name) return;
+    const title = String(item.name).trim();
+    const route = `/resources${pageNo > 1 ? `?page=${pageNo}` : ''}#${item.key}`;
+    // "Full name. Description." so the snippet reads as two sentences, not one run-on line.
+    const fullName = item.fullName ? String(item.fullName).trim().replace(/([^.!?])$/, '$1.') : '';
+    const text = [fullName, flat(item.html), item.since ? `Since ${item.since}.` : '']
+      .filter(Boolean)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, MAX_TEXT);
+    out.push({
+      type: 'pages',
+      title,
+      route,
+      text,
+      meta: ['Resources', groupTitle].filter(Boolean).join(' · '),
+      image: null,
+      imagePosition: null,
+      date: item.since || '',
+      foldTitle: fold(title),
+      foldText: fold(text),
+    });
+  };
+  if (res.featured) add(res.featured, 1, '');
+  for (const group of res.groups || []) {
+    for (const item of group.items || []) add(item, group.page || 1, group.title);
+  }
+  return out;
+}
+
 function build() {
   const records = [];
   const seen = new Set();
@@ -139,6 +180,8 @@ function build() {
       });
     }
   }
+
+  resourceRecords(byFile('pages.json')).forEach(push);
 
   // The site's own pages from the nav, so "contact" or "alumni" always finds something.
   for (const item of site.nav) {

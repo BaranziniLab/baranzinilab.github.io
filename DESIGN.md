@@ -194,7 +194,7 @@ to "<title> | Baranzini Lab". A string title wraps after slashes in the H1 and t
 - **Spacing:** the content starts 48px under the last header element (lead, chip row or hero), 32px at
   ≤ 640px, the same rhythm as the body under the header with `sidebarStart="content"`.
 - **Hero:** main-column width (828px at 1440, ~570px at 1024), so use a ratio that holds up in a
-  column, not a banner: `2/1` (/research, /resources), `16/9` (/collaborators), with `ratioSm="3/2"` on
+  column, not a banner: `2/1` (/research), `16/9` (/collaborators), with `ratioSm="3/2"` on
   phones. A full-measure `21/8` banner belongs only to the `sidebarStart="content"` opt-out.
 - **Below 1024px** the layout is one column: heading, chip row, hero, content, then the sidebar's
   remaining blocks (the section nav is replaced by the chip row), so both modes stack identically there.
@@ -459,6 +459,36 @@ sidebar link lists already apply it.
 - Don't set fixed heights on text containers or `overflow: hidden` on text without `text-overflow`.
 - Don't use `position: absolute` for layout of text.
 - Don't import data files from `components/` (only `site.json` and `legacy-redirects.json` are used there).
+
+### Page pattern: Resources (`/resources`, `/resources?page=2`)
+Data: `pages['/resources'].resources` = `{ featured, groups: [{ key, title, page, intro?, items }] }`; each item
+`{ key, name, fullName, since, html, image: { src, alt, width, height, kind: 'logo' | 'figure' }, links }`.
+- **Two pages in one route.** `?page=1` (default) = intro as the lead, the featured card (SPOKE), a
+  `SectionHeader` ("Software") and the page-1 group; `?page=2` = H1 "Earlier resources" (kicker
+  "Resources", crumbs Home › Resources › Earlier resources, title "Earlier resources | Baranzini Lab"), the
+  group's `intro` as the lead, its rows. The page number is clamped. Both end with a whole-card link to the
+  other page ("Earlier resources (PINBPA, …) →" / "← Current software (…)") and the shared `Pagination`.
+- **Featured:** one `Card` (padding lg; md ≤ 640px, sm ≤ 400px so the primary label is never cut):
+  kicker, h2 name, full name, the image at its own ratio (`rounded="element"`, eager), Prose, links as
+  buttons (first primary with ↗, the rest secondary; sm on phones).
+- **Tool rows:** hairline-separated `<li id={key}>` (the anchor; `scroll-margin-top`), grid
+  `tile | name, full name, "Since 2025" (omitted when null) / Prose + links`. Links: first `secondary`,
+  the rest `ghost`, all `sm`; Button adds ↗ to external ones.
+- **The tile, one format for every entry on both pages:** a `--fill` rounded square, 104px (88px at
+  1024–1240, 64px ≤ 640px), the same for logos (page 1) and figures (page 2). The image is contained in
+  it at an equal visual area (`imageBox()`: a square image 68% of the tile; a wide one up to 78% wide, a
+  tall one up to 74% high, so every tile keeps at least an 11% inset), never stretched or cropped, with
+  `mix-blend-mode: darken` so a logo's off-white plate (Biorouter, MedCP) or a figure's white ground
+  (PINBPA, iCTNet, DKS) takes the tile's fill.
+- **The featured image** is `/images/resources/spoke-explorer.png`: the Explorer screenshot from the
+  home page (`/images/home/image001.png`) cut to its network panel at full resolution, because the
+  original's toolbar is clipped at the right edge ("Leg…") and has a white seam above the panel. Do not
+  swap the uncut file back in.
+- **Anchors:** `#spoke`, `#biorouter` … `#dks`. The page scrolls to the hash after it renders (first load
+  and after the lazy chunk arrives) and, after a followed link, focuses that row (no ring). Switching
+  pages without a hash scrolls `#main` into view and moves focus to it if the clicked link went away.
+- **Search:** `searchIndex.js` adds one "Pages" record per tool (title = name, text = full name +
+  description, meta "Resources · <group>"), linked to `/resources#<key>` or `/resources?page=2#<key>`.
 
 ## 7. QA (`scripts/qa`, Playwright with the system Chrome; no browser download)
 

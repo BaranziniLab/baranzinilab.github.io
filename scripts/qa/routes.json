@@ -13,6 +13,7 @@
     "/research/data-science",
     "/collaborators",
     "/resources",
+    "/resources?page=2",
     "/publications",
     "/news",
     "/search?q=spoke"

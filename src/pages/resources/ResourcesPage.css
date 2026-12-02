@@ -1,122 +1,298 @@
-/* Resources: an intro, then one hairline-separated row per tool
-   (title, figure, full description, download link). */
+/* Resources: SPOKE as one featured card, then one hairline row per tool. Every row on both pages
+   has the same square tile at the left (its logo or figure contained on the fill plate), then the
+   name, the full name, the year, the description and the links. Page 2 (?page=2) uses the same rows. */
 
 .resources-page__intro {
-  max-width: var(--measure-prose);
+  margin-bottom: var(--space-7);
 }
 
-.resources-page__tools {
-  container-type: inline-size;
-  list-style: none;
-  margin: var(--space-7) 0 0;
-  padding: 0;
+/* ── Featured (SPOKE) ─────────────────────────────────── */
+.resources-page__featured {
+  scroll-margin-top: var(--scroll-offset);
 }
 
-/* Each tool opens on a hairline with a short teal segment, like a SectionHeader rule. */
-.resources-page__tool {
-  position: relative;
-  padding: var(--space-5) 0 var(--space-8);
-  border-top: 1px solid var(--line);
+.resources-page__featured:focus {
+  outline: none;
 }
 
-.resources-page__tool::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 40px;
-  height: 2px;
-  background: var(--teal);
+.resources-page__featured-kicker {
+  margin-bottom: var(--space-3);
 }
 
-.resources-page__tool:last-child {
-  padding-bottom: 0;
-}
-
-.resources-page__tool-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    'title'
-    'body';
-  row-gap: var(--space-5);
-}
-
-.resources-page__tool--media .resources-page__tool-inner {
-  grid-template-areas:
-    'title'
-    'media'
-    'body';
-}
-
-.resources-page__tool-title {
-  grid-area: title;
+.resources-page__featured-name {
   color: var(--navy);
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--tr-tight);
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+}
+
+.resources-page__featured-full {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.resources-page__featured-img {
+  margin-top: var(--space-5);
+}
+
+.resources-page__featured-prose {
+  margin-top: var(--space-5);
+}
+
+/* ── Groups and rows ──────────────────────────────────── */
+.resources-page__group {
+  margin-top: var(--section-gap);
+}
+
+.resources-page__group:first-child {
+  margin-top: 0;
+}
+
+.resources-page__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page 2 has no section header above its list: the list opens on a hairline. */
+.resources-page__group--plain .resources-page__list {
+  border-top: 1px solid var(--line);
+}
+
+.resources-page__item {
+  --tile: 104px;
+  display: grid;
+  grid-template-columns: var(--tile) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'tile head'
+    'tile body';
+  column-gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
   scroll-margin-top: var(--scroll-offset);
 }
 
-.resources-page__tool-media {
-  grid-area: media;
+/* The SectionHeader's rule already opens the list. */
+.resources-page__list > .resources-page__item:first-child {
+  padding-top: 0;
+}
+
+.resources-page__group--plain .resources-page__list > .resources-page__item:first-child {
+  padding-top: var(--space-6);
+}
+
+/* A row is a link target (#biorouter): focused after a followed link, without a ring. */
+.resources-page__item:focus {
+  outline: none;
+}
+
+.resources-page__tile {
+  grid-area: tile;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tile);
+  height: var(--tile);
+  background: var(--fill);
+  border-radius: var(--r-container);
+}
+
+/* The image's box is sized from its proportions in the JSX (style width, imageBox); it is never
+   stretched or cropped. */
+.resources-page__tile-img {
+  flex: none;
+}
+
+/* darken keeps whichever is darker, the image or the plate: a logo's own off-white ground
+   (Biorouter's, MedCP's) and a figure's white ground (PINBPA, iCTNet, DKS) take the tile's fill,
+   and everything drawn on them keeps its own colours. */
+.resources-page__tile-pic {
+  mix-blend-mode: darken;
+}
+
+.resources-page__head {
+  grid-area: head;
   min-width: 0;
-  max-width: 360px;
 }
 
-/* A logo (bolt4jr's Neo4j wordmark) is a mark, not a figure: it stays small in either layout. */
-.resources-page__tool-media.resources-page__tool-media--logo {
-  max-width: 220px;
+.resources-page__name {
+  color: var(--navy);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 
-/* A square mark (the tkoi logo) stays at the original page's 177px. */
-.resources-page__tool-media.resources-page__tool-media--square {
-  max-width: 177px;
+.resources-page__full {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  text-wrap: pretty;
 }
 
-.resources-page__tool-body {
+.resources-page__since {
+  margin: var(--space-1) 0 0;
+  color: var(--subtle);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+.resources-page__body {
   grid-area: body;
   min-width: 0;
+  margin-top: var(--space-4);
 }
 
-.resources-page__tool-prose {
-  max-width: var(--measure-prose);
-}
-
-.resources-page__tool-action {
+/* ── Links ────────────────────────────────────────────── */
+.resources-page__links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resources-page__links > li {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.resources-page__links--featured {
   gap: var(--space-3);
   margin-top: var(--space-5);
 }
 
-/* Wide enough for text and figure side by side: the figure sits at the right of the
-   description, as on the original page. */
-@container (min-width: 620px) {
-  .resources-page__tool--media .resources-page__tool-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
-    grid-template-areas:
-      'title title'
-      'body media';
-    column-gap: var(--space-6);
-  }
+/* ── The other page, above the pagination ─────────────── */
+.resources-page__pager {
+  margin-top: var(--space-7);
+}
 
-  .resources-page__tool-media {
-    max-width: none;
-    padding-top: 4px;
+.resources-page__next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.resources-page__next-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.resources-page__next-title {
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+}
+
+.resources-page__next-names {
+  color: var(--subtle);
+  font-size: var(--fs-md);
+  line-height: var(--lh-h3);
+}
+
+.resources-page__next-text {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+  text-wrap: pretty;
+}
+
+.resources-page__next-icon {
+  flex: none;
+  color: var(--teal-dark);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.resources-page__next:hover .resources-page__next-icon {
+  transform: translateX(3px);
+}
+
+.resources-page__next--back:hover .resources-page__next-icon {
+  transform: translateX(-3px);
+}
+
+/* 1024–1240: the main column beside the 300px sidebar is ~570px; smaller tiles keep the text's
+   measure comfortable. */
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .resources-page__item {
+    --tile: 88px;
+    column-gap: var(--space-5);
   }
 }
 
+/* ── Phones: the tile sits beside the name, the text runs full width under both ── */
 @media (max-width: 640px) {
-  .resources-page__tool {
-    padding-bottom: var(--space-7);
-  }
-
-  .resources-page__tool-title {
+  .resources-page__featured-name {
     font-size: 20px;
     line-height: 28px;
+  }
+
+  .resources-page__featured-full {
+    font-size: var(--fs-md);
+    line-height: var(--lh-md);
+  }
+
+  .resources-page__featured-img,
+  .resources-page__featured-prose,
+  .resources-page__links--featured {
+    margin-top: var(--space-4);
+  }
+
+  .resources-page__item {
+    --tile: 64px;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      'tile head'
+      'body body';
+    align-items: center;
+    column-gap: var(--space-4);
+    padding: var(--space-5) 0;
+  }
+
+  .resources-page__group--plain .resources-page__list > .resources-page__item:first-child {
+    padding-top: var(--space-5);
+  }
+
+  .resources-page__tile {
+    border-radius: var(--r-element);
+  }
+
+  .resources-page__name {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+
+  .resources-page__full {
+    font-size: var(--fs-sm);
+    line-height: var(--lh-sm);
+  }
+
+  .resources-page__since {
+    margin-top: 2px;
+  }
+
+  .resources-page__links {
+    gap: var(--space-2) var(--space-4);
+  }
+
+  /* The names get their own line instead of breaking inside the parentheses. */
+  .resources-page__next-names {
+    display: block;
+    margin-top: 2px;
+    line-height: var(--lh-md);
   }
 }

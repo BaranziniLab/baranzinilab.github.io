@@ -13,7 +13,7 @@
     ],
     "heroImage": null,
     "lead": "The Baranzini Lab research work crosses several disciplines—genetics, immunology, and data science. Our robust connections support the deep foundation of our work.",
-    "html": "<p>Sergio E. Baranzini is the Heidrich Friends and Family Endowed Chair in Neurology at UCSF.</p>\n<p>The Baranzini lab is a member of:</p>\n<ul>\n<li><a href=\"https://weill.ucsf.edu\">Weill Institute for Neuroscience</a></li>\n<li><a href=\"http://neurology.ucsf.edu/\">UCSF Department of Neurology</a></li>\n<li><a href=\"https://medschool.ucsf.edu\">UCSF School of Medicine</a></li>\n<li><a href=\"https://humangenetics.ucsf.edu\">Institute for Human Genetics (IHG)</a></li>\n<li><a href=\"https://ipqb.ucsf.edu\">Integrative Program in Quantitative Biology (iPQB)</a></li>\n<li><a href=\"https://qb3.org\">California Institute for Quantitative Biosciences (QB3)</a></li>\n<li><a href=\"http://bakarinstitute.ucsf.edu\">Bakar Computational Health Sciences Institute (BCHSI)</a></li>\n<li><a href=\"https://msgenes.ucsf.edu/\">UCSF MS Genetics Research Laboratory</a></li>\n<li><a href=\"http://msepicstudy.com/\">UCSF EPIC Study</a></li>\n<li><a href=\"https://bioinformatics.ucsf.edu/\">PhD Program in Bioinformatics</a></li>\n</ul>"
+    "html": "<p>Sergio E. Baranzini is the Heidrich Friends and Family Endowed Chair in Neurology at UCSF.</p>\n<p>The Baranzini lab is a member of:</p>\n<ul>\n<li><a href=\"https://weill.ucsf.edu\">Weill Institute for Neuroscience</a></li>\n<li><a href=\"http://neurology.ucsf.edu/\">UCSF Department of Neurology</a></li>\n<li><a href=\"https://medschool.ucsf.edu\">UCSF School of Medicine</a></li>\n<li><a href=\"https://humangenetics.ucsf.edu\">Institute for Human Genetics (IHG)</a></li>\n<li><a href=\"https://ipqb.ucsf.edu\">Integrative Program in Quantitative Biology (iPQB)</a></li>\n<li><a href=\"https://qb3.org\">California Institute for Quantitative Biosciences (QB3)</a></li>\n<li><a href=\"http://bakarinstitute.ucsf.edu\">Bakar Computational Health Sciences Institute (BCHSI)</a></li>\n<li><a href=\"https://msgenes.ucsf.edu/\">UCSF MS Genetics Research Laboratory</a></li>\n<li><a href=\"https://web.archive.org/web/20190606215724/http://msepicstudy.com/\">UCSF EPIC Study</a></li>\n<li><a href=\"https://web.archive.org/web/20221207165819/https://bioinformatics.ucsf.edu/\">PhD Program in Bioinformatics</a></li>\n</ul>"
   },
   "/lab-photos": {
     "title": "We work hard… but also have lots of fun!",
@@ -126,7 +126,7 @@
     ],
     "heroImage": null,
     "lead": "Mounting evidence suggests that gut commensal bacteria play an important role in shaping immune responses in mice and humans.",
-    "html": "<p>We are investigating whether people with MS harbor a different kind of gut bacteria than healthy individuals.</p>\n<p>Our work involves identifying and characterizing gut bacterial communities by sequencing DNA from stool in large populations patients, testing the effect of specific bacteria on immune cells and evaluating the consequence of transplanting human microbiota into germ-free mice. Some of our projects include:</p>\n<h2><a href=\"http://imsms.org/\">International MS Microbiome Study (iMSMS)</a></h2>\n<p>We lead the international MS microbiome study, the largest global effort to map the gut microbiota in MS. The iMSMS uses a meticulous study design, in which cases and controls are from the same household (typically spouses or housemates). This design guarantees minimizing large sources of variance in the microbiome such as diet, geographical location and age. The iMSMS currently recruits patients in the United States, Europe and South America.</p>\n<figure><img width=\"800\" height=\"973\" alt=\"iMSMS\" src=\"/images/pages/imsms-design.jpg\"/></figure>\n<h2>Cross-talk Between Gut Bacteria and Immune Cells</h2>\n<p>We hypothesize that bacteria more prevalent in MS will have apro-inflammatory role and bacteria more prevalent in healthy controls will have an immune-regulatory role. We are also interested in the role of IgA-producing cells in regulating gut microbiota and their potential influence in brain inflammation. Another lead we are following relates to the potential molecular mimicry between bacterial and CNS antigens</p>\n<figure><img width=\"1200\" height=\"844\" alt=\"Microbiome\" src=\"/images/pages/microbiome-projects.jpg\"/>\n<figcaption>The gut-brain axis is a bi-directional link between the central nervous system (CNS) and the enteric nervous system. It involves direct and indirect pathways between cognitive and emotional centers in the brain with peripheral intestinal functions. Specifically, our lab studies the role of immunoglobulin (Ig) A (project 1) and molecular mimicry (project 2) in multiple sclerosis.</figcaption></figure>\n<h2>Clinical Trial with Fecal Microbiota Transplantation (FMT)</h2>\n<p>We are conducting MS-Biome, the first phase-1 clinical trial using FMT in relapsing MS patients. Primary endpoints are safety, tolerability and donor microbiome engraftment. Secondary endpoints include evaluation of whether FMT of donor stool can induce a shift from pro-inflammatory to immunomodulatory T cell profiles, changes in humoral function and influence clinical and radiological endpoints.</p>\n<h2>Clinical Coordinator Team</h2>\n<p><a href=\"/alumni/crystal-luong\">Crystal Luong</a> (iMSMS Study Coordinator)</p>\n<p>Crystal runs most of the Baranzini Lab’s clinical operations, which include recruiting and consenting patients for the iMSMS and the microbiome components of EPIC and ORIGINS studies; managing data collection; and working with the lab to ensure proper sample acquisition. Crystal works with MS centers around the world to bring them on board as collaborating sites within the International Multiple Sclerosis Microbiome Study (iMSMS). Sam is the coordinator of the MS-Biome study.</p>\n<h2>Germ-free Mouse Facility</h2>\n<p>Mehrzad Modabber (Manager)</p>\n<p>The Sandler Gnotobiotic Animal Facility (SGAF) is equipped with a state-of the-art Tecniplast IsoCage P—Bioexclusion system. This system is specifically designed for studies using germ-free, gnotobiotic or immunocompromised mice. Each cage is its own isolator, is airtight and contains a HEPA filter with high positive pressure for ideal bioexclusion. The facility has been in service since 2017. During this time, we have successfully bred and maintained C57BL/6 and 2D2 transgenic mouse lines. We gradually continue to add and derive new strains GF to supply incoming research projects.</p>\n<figure><img width=\"540\" height=\"720\" alt=\"\" src=\"/images/pages/josephmerzhad.jpeg\"/>\n<figcaption>Gnotobiotic mouse facility at Baranzini lab.</figcaption></figure>"
+    "html": "<p>We are investigating whether people with MS harbor a different kind of gut bacteria than healthy individuals.</p>\n<p>Our work involves identifying and characterizing gut bacterial communities by sequencing DNA from stool in large populations patients, testing the effect of specific bacteria on immune cells and evaluating the consequence of transplanting human microbiota into germ-free mice. Some of our projects include:</p>\n<h2><a href=\"https://imsms.org/?page_id=21\">International MS Microbiome Study (iMSMS)</a></h2>\n<p>We lead the international MS microbiome study, the largest global effort to map the gut microbiota in MS. The iMSMS uses a meticulous study design, in which cases and controls are from the same household (typically spouses or housemates). This design guarantees minimizing large sources of variance in the microbiome such as diet, geographical location and age. The iMSMS currently recruits patients in the United States, Europe and South America.</p>\n<figure><img width=\"800\" height=\"973\" alt=\"iMSMS\" src=\"/images/pages/imsms-design.jpg\"/></figure>\n<h2>Cross-talk Between Gut Bacteria and Immune Cells</h2>\n<p>We hypothesize that bacteria more prevalent in MS will have apro-inflammatory role and bacteria more prevalent in healthy controls will have an immune-regulatory role. We are also interested in the role of IgA-producing cells in regulating gut microbiota and their potential influence in brain inflammation. Another lead we are following relates to the potential molecular mimicry between bacterial and CNS antigens</p>\n<figure><img width=\"1200\" height=\"844\" alt=\"Microbiome\" src=\"/images/pages/microbiome-projects.jpg\"/>\n<figcaption>The gut-brain axis is a bi-directional link between the central nervous system (CNS) and the enteric nervous system. It involves direct and indirect pathways between cognitive and emotional centers in the brain with peripheral intestinal functions. Specifically, our lab studies the role of immunoglobulin (Ig) A (project 1) and molecular mimicry (project 2) in multiple sclerosis.</figcaption></figure>\n<h2>Clinical Trial with Fecal Microbiota Transplantation (FMT)</h2>\n<p>We are conducting MS-Biome, the first phase-1 clinical trial using FMT in relapsing MS patients. Primary endpoints are safety, tolerability and donor microbiome engraftment. Secondary endpoints include evaluation of whether FMT of donor stool can induce a shift from pro-inflammatory to immunomodulatory T cell profiles, changes in humoral function and influence clinical and radiological endpoints.</p>\n<h2>Clinical Coordinator Team</h2>\n<p><a href=\"/alumni/crystal-luong\">Crystal Luong</a> (iMSMS Study Coordinator)</p>\n<p>Crystal runs most of the Baranzini Lab’s clinical operations, which include recruiting and consenting patients for the iMSMS and the microbiome components of EPIC and ORIGINS studies; managing data collection; and working with the lab to ensure proper sample acquisition. Crystal works with MS centers around the world to bring them on board as collaborating sites within the International Multiple Sclerosis Microbiome Study (iMSMS). Sam is the coordinator of the MS-Biome study.</p>\n<h2>Germ-free Mouse Facility</h2>\n<p>Mehrzad Modabber (Manager)</p>\n<p>The Sandler Gnotobiotic Animal Facility (SGAF) is equipped with a state-of the-art Tecniplast IsoCage P—Bioexclusion system. This system is specifically designed for studies using germ-free, gnotobiotic or immunocompromised mice. Each cage is its own isolator, is airtight and contains a HEPA filter with high positive pressure for ideal bioexclusion. The facility has been in service since 2017. During this time, we have successfully bred and maintained C57BL/6 and 2D2 transgenic mouse lines. We gradually continue to add and derive new strains GF to supply incoming research projects.</p>\n<figure><img width=\"540\" height=\"720\" alt=\"\" src=\"/images/pages/josephmerzhad.jpeg\"/>\n<figcaption>Gnotobiotic mouse facility at Baranzini lab.</figcaption></figure>"
   },
   "/research/data-science": {
     "title": "Data Science",
@@ -146,7 +146,7 @@
     ],
     "heroImage": null,
     "lead": null,
-    "html": "<p>Up to exabytes of data are potentially available from public sources but the biomedical sciences remain largely siloed into well-demarcated strata. In fact, the hierarchical organization of biological complexity can be represented as a multi-layered chart, in which each layer represents a domain of knowledge.</p><p>Unfortunately, little if any integration is realized across disciplines either experimentally, analytically or conceptually. We argue that integration of information from seemingly disparate disciplines such as genetics, pharmacology, physiology, and cellular biology can facilitate the inference of logical, and biologically plausible novel relationships. Indeed, if enough information is connected via biologically relevant paths into a giant graph, new knowledge will be produced as an emergent property of such an ensemble.</p><figure><img width=\"1200\" height=\"900\" alt=\"Biological Complexity\" src=\"/images/pages/biological-complexity.jpg\"/>\n<figcaption>Data integration across disciplines in the biomedical sciences. SPOKE integrates data from more than 20 publicly available databases containing information ranging from molecular (sub-cellular) to organismal (multi-cellular) knowledge.</figcaption></figure>\n<p>While integration and mining of large public datasets could prove a powerful approach to novel discoveries, these databases are often built using different architectures and standards, which hampers their straightforward integration</p><p>To tackle this problem, we created a scalable precision medicine open knowledge engine (SPOKE)—a giant heterogeneous graph currently boasting more than 3 million nodes and 5 million edges. SPOKE can be utilized to prioritize new uses for existing drugs (drug repurposing), to predict molecular targets of compounds and to create individualized patient profiles from electronic health records, among other applications. Current SPOKE projects at the Baranzini lab include:</p><h2>Drug Repurposing for Progressive MS</h2><p>Our lab is a partner in the BRAVEinMS consortium, a Progressive MS Alliance (PMSA)-sponsored collaboration with the goal of developing an effective therapeutic for progressive forms of MS using a drug repurposing approach.</p><p>Embedding of electronic health records (EHR) for precision medicine: We are developing approaches to integrate individual-specific medical information (from EHR) with population-specific knowledge (from SPOKE). The result of these approaches is a detailed “health barcode”, a map of the most biologically relevant variables within SPOKE for a particular patient, at a particular point in time. These barcodes can be utilized to group patients with similar characteristics, predict responders to therapeutic drugs, predict outcomes, understand mechanism of action of therapeutic drugs and more.</p><h2>Scalable Precision Medicine Open Knowledge Engine</h2><h4><strong>We are proud to commemerate nearly a decade of work on this project!</strong></h4><p>In 2015, we <a href=\"https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004259\">proposed a method to identify disease associated genes from edge prediction in hetergenous graphs</a> that stored relational information between 18 different node types (including genes, diseases, tissues, pathophyiologices, etc.). Since that work, SPOKE has been dramatically expanded and utlized to study a wide variety of topics ranging from extraterrestrial diseases in <a href=\"https://www.mdpi.com/2075-1729/11/1/42\">spaceflown mice</a> to <a href=\"/publications/early-detection-of-parkinson-s-disease-through-enriching-the-electronic-health-record\">early detection of Parkinson's disease</a>.</p><p>We are excited to continue actively developing this project. Some of the many recent expansions of SPOKE include:</p><ul><li>We are actively increasing the number of databases that it relies on and hope to add many new node types ranging from Foods to Protein Structures</li><li>We are extending the technical representations of graph</li></ul><p>We continue towards our goal of developing a tool which can understand <a href=\"/publications/a-biomedical-open-knowledge-network-harnesses-the-power-of-ai-to-understand\">deep human biology</a></p>\n<figure><img width=\"693\" height=\"374\" alt=\"\" src=\"/images/pages/screen-shot-2023-08-31-at-5-43-30-am.png\"/></figure>\n<h4><strong>Try it yourself: SPOKE Explorer</strong></h4><p>The Scalable Precision-medicine Oriented Knowledge Engine (SPOKE) is a comprehensive biomedical knowledge graph connecting a wealth of information from basic molecular research, clinical insights, and many other databases. The <a href=\"http://r20.rs6.net/tn.jsp?f=001eF9X8J49MkrJPEoJLUPnDMeJkvrc2WR6seix6UjD__jbcJgcFtJ5EIqCpaq4kTHsHt4-kScmkfxoIFr_0Kyi1U2dtG98kKrt0dfcrttuIZeER_0njEuPPC9ZylDCmc1GLSJe3LH3KyNzH3HWZ9HoFg==&amp;c=QR6K5kyC1DQFz4qmwrJmowYFVrSTw5Z5-Yz-po_gW6RBR6H85hHQCA==&amp;ch=Q_UU6TpH3CCKuCspsHcDRQuKgQXl98XFgw0eKPJb2N8lCXs5ermDTQ==\">SPOKE Neighborhood Explorer tool</a> allows anyone to interact with the knowledge graph in a hypothesis-driven manner and browse connections between genes, drugs, diseases and more. Recently, the SPOKE team added Sars-CoV-2 data from the <a href=\"http://r20.rs6.net/tn.jsp?f=001eF9X8J49MkrJPEoJLUPnDMeJkvrc2WR6seix6UjD__jbcJgcFtJ5EIqCpaq4kTHsqf6WWVW07rPUm0FCB30PjY0fO-Gnv0282ijvJ2MY-Zh28Ojy-uMZmNo6jd7m0rQONwmI00LgwBGANoMek3CFm6CnMXOdfq7cFj1aynpLpVb2CHzZW5mieaHkp8ER1lCYADSSozwQ-5A=&amp;c=QR6K5kyC1DQFz4qmwrJmowYFVrSTw5Z5-Yz-po_gW6RBR6H85hHQCA==&amp;ch=Q_UU6TpH3CCKuCspsHcDRQuKgQXl98XFgw0eKPJb2N8lCXs5ermDTQ==\">Krogan Lab's work</a> examining the viral proteins. Pre-loaded queries in the Neighborhood Explorer let you explore the viral-human protein interactions and how they are connected to other data elements within SPOKE. Their team is using <a href=\"http://r20.rs6.net/tn.jsp?f=001eF9X8J49MkrJPEoJLUPnDMeJkvrc2WR6seix6UjD__jbcJgcFtJ5EIqCpaq4kTHsLSGwdivJ9KoVktpm1mtT8MssP64x2wd2xZDNfW2eVCVZcOCD-n7ot0RqExnUu6GerQsoXNhVLeZCsSqPN8bxSA==&amp;c=QR6K5kyC1DQFz4qmwrJmowYFVrSTw5Z5-Yz-po_gW6RBR6H85hHQCA==&amp;ch=Q_UU6TpH3CCKuCspsHcDRQuKgQXl98XFgw0eKPJb2N8lCXs5ermDTQ==\">SPOKE</a> to inform candidates for drug repurposing, and also in combination with EHRs to identify pre-existing conditions that can put people at higher risk of hospitalization</p><p>We are constantly adding more databases to <a href=\"https://spoke.ucsf.edu/\">SPOKE</a> in order to enhance and its usefulness and broaden the scope of problems that could be tackled.</p><p>Additional SPOKE projects are underway at the <a href=\"https://www.keiserlab.org/\">Keiser</a> (UCSF), <a href=\"https://isbscience.org/bio/sui-huang-md-phd/\">Sui Huang</a> (Institute for Systems Biology), <a href=\"https://people.llnl.gov/sundaram1\">Shivshankar Sundaram</a> (LLNL) and <a href=\"https://www.ornl.gov/staff-profile/ramakrishnan-kannan\">Ramajrishnan Kannan</a> (ORNL) labs.</p>\n<figure><img width=\"800\" height=\"620\" alt=\"Spoke\" src=\"/images/pages/spoke-0.jpg\"/></figure>\n<p>Read more by reviewing our recent publications on SPOKE below:</p><ul><li><a href=\"/publications/the-scalable-precision-medicine-open-knowledge-engine-spoke-a-massive-knowledge-graph\">The scalable precision medicine open knowledge engine (SPOKE): A massive knowledge graph of biomedical information</a></li><li><a href=\"/publications/time-aware-embeddings-of-clinical-data-using-a-knowledge-graph\">Time-aware Embeddings of Clinical Data using a Knowledge Graph.</a></li><li><a href=\"/publications/a-biomedical-open-knowledge-network-harnesses-the-power-of-ai-to-understand\">A biomedical open knowledge network harnesses the power of AI to understand deep human biology.</a></li><li><a href=\"/publications/embedding-electronic-health-records-onto-a-knowledge-network-recognizes-prodromal-features-of\">Embedding electronic health records onto a knowledge network recognizes prodromal features of multiple sclerosis and predicts diagnosis.</a></li></ul>"
+    "html": "<p>Up to exabytes of data are potentially available from public sources but the biomedical sciences remain largely siloed into well-demarcated strata. In fact, the hierarchical organization of biological complexity can be represented as a multi-layered chart, in which each layer represents a domain of knowledge.</p><p>Unfortunately, little if any integration is realized across disciplines either experimentally, analytically or conceptually. We argue that integration of information from seemingly disparate disciplines such as genetics, pharmacology, physiology, and cellular biology can facilitate the inference of logical, and biologically plausible novel relationships. Indeed, if enough information is connected via biologically relevant paths into a giant graph, new knowledge will be produced as an emergent property of such an ensemble.</p><figure><img width=\"1200\" height=\"900\" alt=\"Biological Complexity\" src=\"/images/pages/biological-complexity.jpg\"/>\n<figcaption>Data integration across disciplines in the biomedical sciences. SPOKE integrates data from more than 20 publicly available databases containing information ranging from molecular (sub-cellular) to organismal (multi-cellular) knowledge.</figcaption></figure>\n<p>While integration and mining of large public datasets could prove a powerful approach to novel discoveries, these databases are often built using different architectures and standards, which hampers their straightforward integration</p><p>To tackle this problem, we created a scalable precision medicine open knowledge engine (SPOKE)—a giant heterogeneous graph currently boasting more than 3 million nodes and 5 million edges. SPOKE can be utilized to prioritize new uses for existing drugs (drug repurposing), to predict molecular targets of compounds and to create individualized patient profiles from electronic health records, among other applications. Current SPOKE projects at the Baranzini lab include:</p><h2>Drug Repurposing for Progressive MS</h2><p>Our lab is a partner in the BRAVEinMS consortium, a Progressive MS Alliance (PMSA)-sponsored collaboration with the goal of developing an effective therapeutic for progressive forms of MS using a drug repurposing approach.</p><p>Embedding of electronic health records (EHR) for precision medicine: We are developing approaches to integrate individual-specific medical information (from EHR) with population-specific knowledge (from SPOKE). The result of these approaches is a detailed “health barcode”, a map of the most biologically relevant variables within SPOKE for a particular patient, at a particular point in time. These barcodes can be utilized to group patients with similar characteristics, predict responders to therapeutic drugs, predict outcomes, understand mechanism of action of therapeutic drugs and more.</p><h2>Scalable Precision Medicine Open Knowledge Engine</h2><h4><strong>We are proud to commemerate nearly a decade of work on this project!</strong></h4><p>In 2015, we <a href=\"https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004259\">proposed a method to identify disease associated genes from edge prediction in hetergenous graphs</a> that stored relational information between 18 different node types (including genes, diseases, tissues, pathophyiologices, etc.). Since that work, SPOKE has been dramatically expanded and utlized to study a wide variety of topics ranging from extraterrestrial diseases in <a href=\"https://www.mdpi.com/2075-1729/11/1/42\">spaceflown mice</a> to <a href=\"/publications/early-detection-of-parkinson-s-disease-through-enriching-the-electronic-health-record\">early detection of Parkinson's disease</a>.</p><p>We are excited to continue actively developing this project. Some of the many recent expansions of SPOKE include:</p><ul><li>We are actively increasing the number of databases that it relies on and hope to add many new node types ranging from Foods to Protein Structures</li><li>We are extending the technical representations of graph</li></ul><p>We continue towards our goal of developing a tool which can understand <a href=\"/publications/a-biomedical-open-knowledge-network-harnesses-the-power-of-ai-to-understand\">deep human biology</a></p>\n<figure><img width=\"693\" height=\"374\" alt=\"\" src=\"/images/pages/screen-shot-2023-08-31-at-5-43-30-am.png\"/></figure>\n<h4><strong>Try it yourself: SPOKE Explorer</strong></h4><p>The Scalable Precision-medicine Oriented Knowledge Engine (SPOKE) is a comprehensive biomedical knowledge graph connecting a wealth of information from basic molecular research, clinical insights, and many other databases. The <a href=\"http://r20.rs6.net/tn.jsp?f=001eF9X8J49MkrJPEoJLUPnDMeJkvrc2WR6seix6UjD__jbcJgcFtJ5EIqCpaq4kTHsHt4-kScmkfxoIFr_0Kyi1U2dtG98kKrt0dfcrttuIZeER_0njEuPPC9ZylDCmc1GLSJe3LH3KyNzH3HWZ9HoFg==&amp;c=QR6K5kyC1DQFz4qmwrJmowYFVrSTw5Z5-Yz-po_gW6RBR6H85hHQCA==&amp;ch=Q_UU6TpH3CCKuCspsHcDRQuKgQXl98XFgw0eKPJb2N8lCXs5ermDTQ==\">SPOKE Neighborhood Explorer tool</a> allows anyone to interact with the knowledge graph in a hypothesis-driven manner and browse connections between genes, drugs, diseases and more. Recently, the SPOKE team added Sars-CoV-2 data from the <a href=\"http://r20.rs6.net/tn.jsp?f=001eF9X8J49MkrJPEoJLUPnDMeJkvrc2WR6seix6UjD__jbcJgcFtJ5EIqCpaq4kTHsqf6WWVW07rPUm0FCB30PjY0fO-Gnv0282ijvJ2MY-Zh28Ojy-uMZmNo6jd7m0rQONwmI00LgwBGANoMek3CFm6CnMXOdfq7cFj1aynpLpVb2CHzZW5mieaHkp8ER1lCYADSSozwQ-5A=&amp;c=QR6K5kyC1DQFz4qmwrJmowYFVrSTw5Z5-Yz-po_gW6RBR6H85hHQCA==&amp;ch=Q_UU6TpH3CCKuCspsHcDRQuKgQXl98XFgw0eKPJb2N8lCXs5ermDTQ==\">Krogan Lab's work</a> examining the viral proteins. Pre-loaded queries in the Neighborhood Explorer let you explore the viral-human protein interactions and how they are connected to other data elements within SPOKE. Their team is using <a href=\"http://r20.rs6.net/tn.jsp?f=001eF9X8J49MkrJPEoJLUPnDMeJkvrc2WR6seix6UjD__jbcJgcFtJ5EIqCpaq4kTHsLSGwdivJ9KoVktpm1mtT8MssP64x2wd2xZDNfW2eVCVZcOCD-n7ot0RqExnUu6GerQsoXNhVLeZCsSqPN8bxSA==&amp;c=QR6K5kyC1DQFz4qmwrJmowYFVrSTw5Z5-Yz-po_gW6RBR6H85hHQCA==&amp;ch=Q_UU6TpH3CCKuCspsHcDRQuKgQXl98XFgw0eKPJb2N8lCXs5ermDTQ==\">SPOKE</a> to inform candidates for drug repurposing, and also in combination with EHRs to identify pre-existing conditions that can put people at higher risk of hospitalization</p><p>We are constantly adding more databases to <a href=\"https://spoke.ucsf.edu/\">SPOKE</a> in order to enhance and its usefulness and broaden the scope of problems that could be tackled.</p><p>Additional SPOKE projects are underway at the <a href=\"https://www.keiserlab.org/\">Keiser</a> (UCSF), <a href=\"https://isbscience.org/people/sui-huang-md-phd/\">Sui Huang</a> (Institute for Systems Biology), <a href=\"https://people.llnl.gov/sundaram1\">Shivshankar Sundaram</a> (LLNL) and <a href=\"https://www.ornl.gov/staff-profile/ramakrishnan-ramki-kannan\">Ramajrishnan Kannan</a> (ORNL) labs.</p>\n<figure><img width=\"800\" height=\"620\" alt=\"Spoke\" src=\"/images/pages/spoke-0.jpg\"/></figure>\n<p>Read more by reviewing our recent publications on SPOKE below:</p><ul><li><a href=\"/publications/the-scalable-precision-medicine-open-knowledge-engine-spoke-a-massive-knowledge-graph\">The scalable precision medicine open knowledge engine (SPOKE): A massive knowledge graph of biomedical information</a></li><li><a href=\"/publications/time-aware-embeddings-of-clinical-data-using-a-knowledge-graph\">Time-aware Embeddings of Clinical Data using a Knowledge Graph.</a></li><li><a href=\"/publications/a-biomedical-open-knowledge-network-harnesses-the-power-of-ai-to-understand\">A biomedical open knowledge network harnesses the power of AI to understand deep human biology.</a></li><li><a href=\"/publications/embedding-electronic-health-records-onto-a-knowledge-network-recognizes-prodromal-features-of\">Embedding electronic health records onto a knowledge network recognizes prodromal features of multiple sclerosis and predicts diagnosis.</a></li></ul>"
   },
   "/collaborators": {
     "title": "Collaborators",
@@ -216,93 +216,256 @@
         "label": "Resources"
       }
     ],
-    "heroImage": {
-      "src": "/images/pages/resources.png",
-      "alt": "",
-      "width": 1055,
-      "height": 495
-    },
+    "heroImage": null,
     "lead": null,
-    "html": "<p>Our lab develops bioinfomatics tools to facilitate our research. We are happy to share them and hope they will be of use to many people.</p>",
-    "blocks": [
-      {
-        "type": "items",
-        "items": [
+    "html": "<p>Our lab develops bioinformatics tools to facilitate our research. We are happy to share them and hope they will be of use to many people.</p>",
+    "resources": {
+      "featured": {
+        "key": "spoke",
+        "name": "SPOKE",
+        "fullName": "Scalable Precision Medicine Open Knowledge Engine",
+        "since": null,
+        "html": "<p>Under current development, <a href=\"https://spoke.ucsf.edu/\">SPOKE</a> is a knowledge network built by merging more than 20 publicly available databases. SPOKE includes diseases, genes, drugs, side effects, and more!</p>",
+        "image": {
+          "src": "/images/resources/spoke-explorer.png",
+          "alt": "The SPOKE Neighborhood Explorer showing a drug, its protein targets and related diseases",
+          "width": 2317,
+          "height": 977,
+          "kind": "figure"
+        },
+        "links": [
           {
-            "title": "SPOKE",
-            "html": "<p>Under current development, <a href=\"https://spoke.ucsf.edu/\">SPOKE</a> is a knowledge network built by merging more than 20 publically available databases. SPOKE includes diseases, genes, drugs, side effects, and more!</p>",
-            "image": null,
-            "link": null
+            "label": "SPOKE Neighborhood Explorer",
+            "href": "https://spoke.rbvi.ucsf.edu"
           },
           {
-            "title": "Domain Knowledge Score (DKS)",
-            "html": "<p>Implemented in R, the domain knowledge score (DKS) tool allows systematic and automated PubMed searches of any list of genes co-occurring with any set of query terms in specific sections of articles.</p><p>For example, a user can quickly test how many original articles (excluding reviews) contain each of the genes in a list (one by one) and the words “inflammation” and “cell cycle” in the title or abstract. This is useful when a list of genes of interest is obtained through genomic analysis and a biological interpretation is sought in the literature. DKS takes into account gene name aliases for human and mice, so that articles containing any alias of the gene symbol entered as input will be returned.</p><p>The output of DKS is a table with each of the genes in the initial list and the number of PubMed articles in which it is mentioned together with the terms in the query.</p><p>DKS tool was created by Pouya Khankhanian. For questions or comments contact <a href=\"mailto:Pouya.Khankhanian@ucsf.edu\">Pouya.Khankhanian@ucsf.edu</a>.</p>",
-            "image": {
-              "src": "/images/pages/dks.png",
-              "alt": "Domain Knowledge Score",
-              "width": 1037,
-              "height": 513
-            },
-            "link": {
-              "label": "Download DKS",
-              "href": "https://baranzinilab.ucsf.edu/sites/baranzinilab.ucsf.edu/files/wysiwyg/DKS.zip"
-            }
+            "label": "SPOKE website",
+            "href": "https://spoke.ucsf.edu/"
           },
           {
-            "title": "Integrated Complex Trait Networks (iCTNet)",
-            "html": "<p>iCTNet is implemented in Java as a plug-in for Cytoscape 2.x (we are currently working on the 3.x version).</p><p>The iCNet tool allows querying a database containing GWAS associations (from <a href=\"http://www.genome.gov/gwastudies\" title=\"Open GWAS Catalog website\">GWAS catalog</a>), protein-protein and protein-DNA interactions (from <a href=\"http://www.hprd.org/\" title=\"Open Human Protein Reference Database website\">HPRD</a>), gene expression in different tissues (from Unigene) and drug-target interactions (from <a href=\"http://www.drugbank.ca/\" title=\"\">Drugbank</a>).</p><p>A user can set filters to download data from specific diseases, at different levels of statistical confidence, and whether to download additional interactions or not. The selected data is then visualized as a multi-partite network in Cytoscape, where it can be manipulated taking advantage of other plugins and tools (layouts, coloring, analysis, etc) available in this environment.</p>",
-            "image": {
-              "src": "/images/pages/ictnet.png",
-              "alt": "iCTNet",
-              "width": 983,
-              "height": 761
-            },
-            "link": {
-              "label": "Download iCTNet",
-              "href": "http://flux.cs.queensu.ca/ictnet/"
-            }
-          },
-          {
-            "title": "Protein-Interaction-Network-Based Pathway Analysis (PINBPA)",
-            "html": "<p>Cytoscape app, Protein-Interaction-Network-based Pathway Analysis (PINBPA) is a novel tool to analyze GWAS data in a network fashion. It’s the latest update to the originally proposed (2009) PINBPA for genome-wide association studies (GWAS).</p><p>PINBPA has been implemented as Cytoscape app (3.0 and later versions) using Java. Additionally, R scripts are called via <a href=\"http://rforge.net/Rserve/\">Rserve</a> inside Cytoscape for plotting.</p><p>PINBPA offers six features:</p><ol><li>Generates a gene-wise Manhattan plot of the GWAS</li><li>Sorts all genes by their genomic coordinates and defines association blocks at any user-defined threshold (p-value &lt; 0.05 by default)</li><li>Annotates the user-selected PPI network with imported gene-wise GWAS p-values</li><li>Generates a sub-network of only significant genes (first-order networks) exceeding a user-defined threshold, and testing the statistical significance of the sub-networks using random permutations</li><li>Runs network smoothing (an optional gene prioritization scheme) using a random walk with restart algorithm</li><li>Detects sub-networks enriched in significant genes using either unweighted or weighted z-scores. The network z-score is adjusted using 1000 permutations and then a greedy algorithm is applied to search for the n optimal sub-networks.</li></ol><p>The input data for PINBPA are gene-level summary statistics (p-values), as those generated by Versatile Gene-based Association Study (<a href=\"https://vegas2.qimrberghofer.edu.au/\" title=\"Open VEGAS website\">VEGAS</a>).</p>",
-            "image": {
-              "src": "/images/pages/pinbpa.jpg",
-              "alt": "PINBPA",
-              "width": 892,
-              "height": 528
-            },
-            "link": {
-              "label": "Download PINBPA",
-              "href": "https://apps.cytoscape.org/apps/pinbpa"
-            }
-          },
-          {
-            "title": "Transcriptomic Knowledge-Graph Omics Integration for Human Pathway Analysis",
-            "html": "<p>A system for enriching biological concepts and integrating transcriptomic data with a human-specific heterogeneous biological knowledge graph from transcriptomics data. It enables advanced analyses, including pathway enrichment, network-based gene ranking, and functional annotation. Key features include personalized PageRank computation, visualization of network enrichment, and seamless integration with biological ontologies. The package is designed for users in genomics and computational biology to gain insights from large-scale transcriptomic data.</p>",
-            "image": null,
-            "link": {
-              "label": "Download tkoi",
-              "href": "https://broccolito.github.io/software/tkoi/index.html"
-            }
-          },
-          {
-            "title": "bolt4jr: Interface for the 'Neo4j Bolt' Protocol",
-            "html": "<p>Querying, extracting, and processing large-scale network data from Neo4j databases using the 'Neo4j Bolt' &lt;<a href=\"https://neo4j.com/docs/bolt/current/bolt/\">https://neo4j.com/docs/bolt/current/bolt/</a>&gt; protocol. This interface supports efficient data retrieval, batch processing for large datasets, and seamless conversion of query results into R data frames, making it ideal for bioinformatics, computational biology, and other graph-based applications.</p>",
-            "image": {
-              "src": "/images/pages/neo4j-logo-color.png",
-              "alt": "File:Neo4j-logo color.png - Wikipedia",
-              "width": 834,
-              "height": 313
-            },
-            "link": {
-              "label": "Download BOLT",
-              "href": "https://neo4j.com/docs/bolt/current/bolt/"
-            }
+            "label": "Paper",
+            "href": "/publications/the-scalable-precision-medicine-open-knowledge-engine-spoke-a-massive-knowledge-graph"
           }
         ]
-      }
-    ],
-    "blocksPosition": "after"
+      },
+      "groups": [
+        {
+          "key": "current",
+          "title": "Software",
+          "page": 1,
+          "items": [
+            {
+              "key": "biorouter",
+              "name": "Biorouter",
+              "fullName": "The AI-native biomedical research environment",
+              "since": "2026",
+              "html": "<p>Biorouter is a desktop research environment for biomedical AI. It brings local, institutional, and commercial language models into one interface, keeps private data inside the institution, and lets researchers share workflows that carry the method without the data. It is free and open source for macOS, Windows, and Linux.</p>",
+              "image": {
+                "src": "/images/resources/biorouter.svg",
+                "alt": "Biorouter logo",
+                "width": 1024,
+                "height": 1024,
+                "kind": "logo"
+              },
+              "links": [
+                {
+                  "label": "Biorouter website",
+                  "href": "https://biorouter.ucsf.edu/"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/BaranziniLab/biorouter"
+                }
+              ]
+            },
+            {
+              "key": "medcp",
+              "name": "MedCP",
+              "fullName": "Medical Model Context Protocol",
+              "since": "2025",
+              "html": "<p>MedCP is a Model Context Protocol server that gives AI agents read-only access to electronic health records in the OMOP format and to the SPOKE knowledge graph. It runs on your own computer, so clinical data stays local. MedCP is the precursor of Biorouter, and it also works with Claude Code, Codex CLI, and Claude Desktop.</p>",
+              "image": {
+                "src": "/images/resources/medcp.png",
+                "alt": "MedCP logo",
+                "width": 512,
+                "height": 511,
+                "kind": "logo"
+              },
+              "links": [
+                {
+                  "label": "Paper",
+                  "href": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1883853/full"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/BaranziniLab/MedCP"
+                },
+                {
+                  "label": "Documentation",
+                  "href": "https://baranzinilab.github.io/MedCP/"
+                }
+              ]
+            },
+            {
+              "key": "tkoi",
+              "name": "tKOI",
+              "fullName": "Transcriptomic Knowledge-Graph Omics Integration for Human Pathway Analysis",
+              "since": "2025",
+              "html": "<p>A system for enriching biological concepts and integrating transcriptomic data with a human-specific heterogeneous biological knowledge graph from transcriptomics data. It enables advanced analyses, including pathway enrichment, network-based gene ranking, and functional annotation. Key features include personalized PageRank computation, visualization of network enrichment, and seamless integration with biological ontologies. The package is designed for users in genomics and computational biology to gain insights from large-scale transcriptomic data.</p>",
+              "image": {
+                "src": "/images/resources/tkoi.png",
+                "alt": "tKOI logo",
+                "width": 512,
+                "height": 512,
+                "kind": "logo"
+              },
+              "links": [
+                {
+                  "label": "tKOI website",
+                  "href": "https://baranzinilab.github.io/tkoi/"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/BaranziniLab/tkoi"
+                }
+              ]
+            },
+            {
+              "key": "bolt4jr",
+              "name": "bolt4jr",
+              "fullName": "Interface for the 'Neo4j Bolt' Protocol",
+              "since": "2025",
+              "html": "<p>Querying, extracting, and processing large-scale network data from Neo4j databases using the <a href=\"https://neo4j.com/docs/bolt/current/bolt/\">Neo4j Bolt</a> protocol. This interface supports efficient data retrieval, batch processing for large datasets, and seamless conversion of query results into R data frames, making it ideal for bioinformatics, computational biology, and other graph-based applications.</p>",
+              "image": {
+                "src": "/images/pages/neo4j-logo-color.png",
+                "alt": "Neo4j logo",
+                "width": 834,
+                "height": 313,
+                "kind": "logo"
+              },
+              "links": [
+                {
+                  "label": "CRAN",
+                  "href": "https://cran.r-project.org/package=bolt4jr"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Broccolito/bolt4jr"
+                }
+              ]
+            },
+            {
+              "key": "gptr",
+              "name": "gptr",
+              "fullName": "Language model agents in live R sessions",
+              "since": "2024",
+              "html": "<p>gptr runs language model agents inside your current R session. Agents can work with objects already in memory and return R objects that you can inspect, reuse, or modify, and each agent call is kept with the R code it ran so the analysis can be rerun. gptr is on CRAN and works with provider API keys, an existing Claude Code or Codex login, or local Ollama models.</p>",
+              "image": {
+                "src": "/images/resources/gptr.png",
+                "alt": "gptr hex logo",
+                "width": 518,
+                "height": 600,
+                "kind": "logo"
+              },
+              "links": [
+                {
+                  "label": "gptr website",
+                  "href": "https://broccolito.github.io/gptr/"
+                },
+                {
+                  "label": "CRAN",
+                  "href": "https://cran.r-project.org/package=gptr"
+                },
+                {
+                  "label": "GitHub",
+                  "href": "https://github.com/Broccolito/gptr"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "earlier",
+          "title": "Earlier resources",
+          "page": 2,
+          "intro": "These tools come from earlier projects of the lab. They are kept here for reference, and some of them are no longer maintained.",
+          "items": [
+            {
+              "key": "pinbpa",
+              "name": "PINBPA",
+              "fullName": "Protein-Interaction-Network-Based Pathway Analysis",
+              "since": "2014",
+              "html": "<p>PINBPA is a Cytoscape app (version 3.0 and later) that analyzes genome-wide association study (GWAS) results on a protein interaction network. It takes gene-level p-values, such as those from <a href=\"https://vegas2.qimrberghofer.edu.au/\" title=\"Open VEGAS website\">VEGAS</a>, maps them onto a protein–protein interaction network, and finds subnetworks enriched in associated genes, testing their significance with permutations. It also draws a gene-wise Manhattan plot and can rank genes by network smoothing. It updates the PINBPA method first proposed in 2009.</p>",
+              "image": {
+                "src": "/images/pages/pinbpa.jpg",
+                "alt": "PINBPA",
+                "width": 892,
+                "height": 528,
+                "kind": "figure"
+              },
+              "links": [
+                {
+                  "label": "Cytoscape App Store",
+                  "href": "https://apps.cytoscape.org/apps/pinbpa"
+                },
+                {
+                  "label": "Paper",
+                  "href": "/publications/pinbpa-cytoscape-app-for-network-analysis-of-gwas-data"
+                }
+              ]
+            },
+            {
+              "key": "ictnet",
+              "name": "iCTNet",
+              "fullName": "Integrated Complex Trait Networks",
+              "since": "2011",
+              "html": "<p>iCTNet is implemented in Java as a plug-in for Cytoscape 2.x (we are currently working on the 3.x version).</p><p>The iCNet tool allows querying a database containing GWAS associations (from <a href=\"http://www.genome.gov/gwastudies\" title=\"Open GWAS Catalog website\">GWAS catalog</a>), protein-protein and protein-DNA interactions (from <a href=\"https://web.archive.org/web/20230103172710/https://hprd.org/\" title=\"Open Human Protein Reference Database website\">HPRD</a>), gene expression in different tissues (from Unigene) and drug-target interactions (from <a href=\"https://go.drugbank.com/\" title=\"\">Drugbank</a>).</p><p>A user can set filters to download data from specific diseases, at different levels of statistical confidence, and whether to download additional interactions or not. The selected data is then visualized as a multi-partite network in Cytoscape, where it can be manipulated taking advantage of other plugins and tools (layouts, coloring, analysis, etc) available in this environment.</p>",
+              "image": {
+                "src": "/images/pages/ictnet.png",
+                "alt": "iCTNet",
+                "width": 983,
+                "height": 761,
+                "kind": "figure"
+              },
+              "links": [
+                {
+                  "label": "Cytoscape App Store",
+                  "href": "https://apps.cytoscape.org/apps/ictnet"
+                },
+                {
+                  "label": "Archived website",
+                  "href": "https://web.archive.org/web/20220312095927/https://flux.cs.queensu.ca/ictnet/"
+                },
+                {
+                  "label": "Paper",
+                  "href": "/publications/ictnet-a-cytoscape-plugin-to-produce-and-analyze-integrative-complex-traits-networks"
+                }
+              ]
+            },
+            {
+              "key": "dks",
+              "name": "DKS",
+              "fullName": "Domain Knowledge Score",
+              "since": null,
+              "html": "<p>Implemented in R, the domain knowledge score (DKS) tool allows systematic and automated PubMed searches of any list of genes co-occurring with any set of query terms in specific sections of articles.</p><p>For example, a user can quickly test how many original articles (excluding reviews) contain each of the genes in a list (one by one) and the words “inflammation” and “cell cycle” in the title or abstract. This is useful when a list of genes of interest is obtained through genomic analysis and a biological interpretation is sought in the literature. DKS takes into account gene name aliases for human and mice, so that articles containing any alias of the gene symbol entered as input will be returned.</p><p>The output of DKS is a table with each of the genes in the initial list and the number of PubMed articles in which it is mentioned together with the terms in the query.</p><p>DKS tool was created by Pouya Khankhanian. For questions or comments contact <a href=\"mailto:Pouya.Khankhanian@ucsf.edu\">Pouya.Khankhanian@ucsf.edu</a>.</p>",
+              "image": {
+                "src": "/images/pages/dks.png",
+                "alt": "Domain Knowledge Score",
+                "width": 1037,
+                "height": 513,
+                "kind": "figure"
+              },
+              "links": [
+                {
+                  "label": "Download DKS (archived copy)",
+                  "href": "https://web.archive.org/web/20180607232052/http://baranzinilab.ucsf.edu/sites/baranzinilab.ucsf.edu/files/wysiwyg/DKS.zip"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   },
   "/openings": {
     "title": "Join Our Team",
