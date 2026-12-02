@@ -1,8 +1,8 @@
-# Baranzini Lab website
+# baranzinilab.github.io
 
-A React rebuild of the [Baranzini Lab](https://baranzinilab.ucsf.edu/) website at UCSF. The content follows the original site; the look follows the Biorouter design language, kept on the UCSF navy and cyan palette.
+The Baranzini Lab website at UCSF: a React rebuild of [baranzinilab.ucsf.edu](https://baranzinilab.ucsf.edu/). The content follows the original site; the look follows the Biorouter design language, kept on the UCSF navy and cyan palette.
 
-**Live site:** https://broccolito.github.io/baranzini-lab-website/
+**Live site:** https://baranzinilab.github.io/
 
 ## Develop
 
@@ -13,13 +13,13 @@ npm run dev
 
 ## Deploy
 
-Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). The build sets `BASE_PATH=/baranzini-lab-website/` so the router and every asset path work under the project sub-path; `dist/404.html` is a copy of `index.html`, so deep links open the right page.
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`, Pages source: GitHub Actions). This organization site is served from the root, so the build uses `BASE_PATH=/`.
 
-To check a sub-path build locally:
+The repo also holds package documentation that is published with the site, unchanged:
 
-```bash
-BASE_PATH=/baranzini-lab-website/ npm run build
-BASE_PATH=/baranzini-lab-website/ npx vite preview --port 4173
-```
+- `pkoi/` is served at https://baranzinilab.github.io/pkoi/
+- `tkoi/` holds earlier tkoi docs; https://baranzinilab.github.io/tkoi/ is now served by the tkoi repo's own Pages site
+
+Keep these folders. The deploy workflow copies them into the published site.
 
 See `DESIGN.md` for the design system and `CLAUDE.md` for the content rules and the publication-update procedure.

@@ -15,7 +15,11 @@ npm run qa:shots -- --routes /,/publications --widths 1440,390
 
 ## Deploy
 
-The live site is https://broccolito.github.io/baranzini-lab-website/. Every push to `main` deploys it through `.github/workflows/deploy.yml` (GitHub Pages, built with `BASE_PATH=/baranzini-lab-website/`). Paths in the data stay root-relative ("/images/...", "/people/..."); components pass them through `asset()` and the router's basename, so never hard-code the sub-path. Before pushing a change that adds links or images, check a sub-path build: `BASE_PATH=/baranzini-lab-website/ npm run build`, serve it with the same `BASE_PATH` and `npx vite preview`, then run `npm run qa:layout -- --base http://localhost:4173/baranzini-lab-website --all --redirects`.
+The live site is https://baranzinilab.github.io/, published from the BaranziniLab organization repo `BaranziniLab/baranzinilab.github.io` (git remote `origin`). Every push to `main` deploys it through `.github/workflows/deploy.yml` (GitHub Pages, source: GitHub Actions). An organization site is served from the root, so the build uses `BASE_PATH=/`; the workflow switches to `/<repo>/` automatically if the code is ever deployed from a project repo. Paths in the data stay root-relative ("/images/...", "/people/..."); components pass them through `asset()` and the router's basename, so never hard-code a base path.
+
+The repo also holds package documentation that is published with the site, unchanged: `pkoi/` (served at /pkoi/) and `tkoi/` (older tkoi docs; /tkoi/ is now served by the tkoi repo's own Pages site). Never delete or rewrite these folders; the deploy workflow copies them into `dist/`.
+
+Before pushing a change that adds links or images, run `npm run build`, serve it with `npx vite preview`, and run `npm run qa:layout -- --base http://localhost:4173 --all --redirects`.
 
 ## Where things live
 
