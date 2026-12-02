@@ -1,6 +1,5 @@
 import {
   Headline,
-  Img,
   JoinBlock,
   Kicker,
   LatestNewsBlock,
@@ -13,6 +12,7 @@ import { site, useDocumentTitle } from '../../lib';
 import home from '../../data/home.json';
 import news from '../../data/news.json';
 import { HeroCarousel } from './HeroCarousel.jsx';
+import LabNetworkDiagram from './LabNetworkDiagram.jsx';
 import './HomePage.css';
 
 /**
@@ -42,7 +42,6 @@ export default function HomePage() {
   useDocumentTitle('');
   const [first, second] = splitHeadline(home.intro.headline);
   const newsItems = latestNews(news, home.newsCount || 3);
-  const { figure } = home;
 
   return (
     <div className="home-page">
@@ -59,19 +58,9 @@ export default function HomePage() {
 
           <Prose html={home.intro.html} measure className="home-page__prose" />
 
-          {figure?.src ? (
-            <Reveal className="home-page__figure">
-              <Img
-                src={figure.src}
-                alt={figure.alt || site.labName}
-                width={figure.width}
-                height={figure.height}
-                fit="contain"
-                rounded="element"
-                frame={false}
-              />
-            </Reveal>
-          ) : null}
+          <Reveal className="home-page__figure">
+            <LabNetworkDiagram />
+          </Reveal>
         </div>
 
         <aside className="home-page__aside" aria-label="More from the lab">

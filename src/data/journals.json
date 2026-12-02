@@ -18,7 +18,7 @@
   {
     "slug": "am-j-hum-genet",
     "name": "Am J Hum Genet",
-    "count": 1,
+    "count": 2,
     "abbrev": "Am J Hum Genet",
     "legacy": null,
     "route": "/publications?journal=am-j-hum-genet"
@@ -42,7 +42,7 @@
   {
     "slug": "annals-of-neurology",
     "name": "Annals of neurology",
-    "count": 9,
+    "count": 10,
     "abbrev": "Ann Neurol",
     "legacy": "/publications/annals-of-neurology",
     "route": "/publications?journal=annals-of-neurology"
@@ -98,7 +98,7 @@
   {
     "slug": "biorxiv-the-preprint-server-for-biology",
     "name": "bioRxiv : the preprint server for biology",
-    "count": 3,
+    "count": 0,
     "abbrev": "bioRxiv",
     "legacy": "/publications/biorxiv-the-preprint-server-for-biology",
     "route": "/publications?journal=biorxiv-the-preprint-server-for-biology"
@@ -138,7 +138,7 @@
   {
     "slug": "brain",
     "name": "Brain",
-    "count": 5,
+    "count": 7,
     "abbrev": "Brain",
     "legacy": null,
     "route": "/publications?journal=brain"
@@ -146,7 +146,7 @@
   {
     "slug": "cell",
     "name": "Cell",
-    "count": 3,
+    "count": 2,
     "abbrev": "Cell",
     "legacy": null,
     "route": "/publications?journal=cell"
@@ -154,8 +154,8 @@
   {
     "slug": "cell-reports-medicine",
     "name": "Cell reports. Medicine",
-    "count": 0,
-    "abbrev": null,
+    "count": 1,
+    "abbrev": "Cell Rep Med",
     "legacy": "/publications/cell-reports-medicine",
     "route": "/publications?journal=cell-reports-medicine"
   },
@@ -258,8 +258,8 @@
   {
     "slug": "ebiomedicine",
     "name": "EBioMedicine",
-    "count": 0,
-    "abbrev": null,
+    "count": 1,
+    "abbrev": "EBioMedicine",
     "legacy": "/publications/ebiomedicine",
     "route": "/publications?journal=ebiomedicine"
   },
@@ -442,7 +442,7 @@
   {
     "slug": "j-exp-med",
     "name": "J Exp Med",
-    "count": 4,
+    "count": 3,
     "abbrev": "J Exp Med",
     "legacy": null,
     "route": "/publications?journal=j-exp-med"
@@ -520,12 +520,12 @@
     "route": "/publications?journal=life-basel"
   },
   {
-    "slug": "medrxiv",
-    "name": "medRxiv",
-    "count": 2,
-    "abbrev": "medRxiv",
+    "slug": "mechanisms-of-disease-pathogenesis-in-multiple-sclerosis",
+    "name": "Mechanisms of Disease Pathogenesis in Multiple Sclerosis",
+    "count": 1,
+    "abbrev": null,
     "legacy": null,
-    "route": "/publications?journal=medrxiv"
+    "route": "/publications?journal=mechanisms-of-disease-pathogenesis-in-multiple-sclerosis"
   },
   {
     "slug": "msystems",
@@ -538,7 +538,7 @@
   {
     "slug": "multiple-sclerosis-houndmills-basingstoke-england",
     "name": "Multiple sclerosis (Houndmills, Basingstoke, England)",
-    "count": 21,
+    "count": 22,
     "abbrev": "Mult Scler",
     "legacy": "/publications/multiple-sclerosis-houndmills-basingstoke-england",
     "route": "/publications?journal=multiple-sclerosis-houndmills-basingstoke-england"
@@ -594,7 +594,7 @@
   {
     "slug": "nature",
     "name": "Nature",
-    "count": 4,
+    "count": 5,
     "abbrev": "Nature",
     "legacy": null,
     "route": "/publications?journal=nature"
@@ -754,18 +754,10 @@
   {
     "slug": "proc-natl-acad-sci-u-s-a",
     "name": "Proc Natl Acad Sci U S A",
-    "count": 5,
+    "count": 6,
     "abbrev": "Proc Natl Acad Sci U S A",
     "legacy": null,
     "route": "/publications?journal=proc-natl-acad-sci-u-s-a"
-  },
-  {
-    "slug": "res-sq",
-    "name": "Res Sq",
-    "count": 1,
-    "abbrev": "Res Sq",
-    "legacy": null,
-    "route": "/publications?journal=res-sq"
   },
   {
     "slug": "sci-immunol",
@@ -806,6 +798,14 @@
     "abbrev": "Summit Transl Bioinform",
     "legacy": null,
     "route": "/publications?journal=summit-transl-bioinform"
+  },
+  {
+    "slug": "the-journal-of-precision-medicine-health-and-disease",
+    "name": "The journal of precision medicine : health and disease",
+    "count": 1,
+    "abbrev": "J Precis Med (Amst)",
+    "legacy": null,
+    "route": "/publications?journal=the-journal-of-precision-medicine-health-and-disease"
   },
   {
     "slug": "thyroid",

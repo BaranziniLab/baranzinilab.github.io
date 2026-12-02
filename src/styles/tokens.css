@@ -109,7 +109,7 @@
   --r-element: 8px;      /* buttons, fields, menu items, row hover */
   --r-container: 12px;   /* cards, images, dropdowns */
   --r-surface: 16px;     /* hero images, feature frames */
-  --r-full: 999px;       /* portraits (circle), dots */
+  --r-full: 999px;       /* unused on purpose: shapes are rounded squares, never circles */
 
   --h-control: 32px;     /* small buttons, chips (md) */
   --h-cta: 40px;         /* default buttons, fields */

@@ -67,7 +67,7 @@ const SAMPLE_HTML = `
 const NARROW_HTML = `<p>Gene expression profiling is a powerful tool to understand the activation of cellular pathways and can be used to classify patients by severity, response to therapeutic drugs or disease subtype. We employ a variety of techniques to interrogate gene expression from blood, brain, and other cells or tissues of interest.</p>`;
 
 const NEWS = [
-  { title: 'BioRouter v1.60.0 released!', date: '2026-04-27', route: '/news', image: '/images/home/image001.png' },
+  { title: 'Biorouter v1.94.6: a browser the agent can use', date: '2026-11-23', route: '/news/biorouter-v1-94-6-a-browser-the-agent-can-use', image: '/images/news/biorouter-v1-94-6.png' },
   { title: 'Supercharging large language models using the KG-RAG framework', date: '2024-09-22', route: '/news' },
   { title: 'National MS Society awards Dr. Sergio Baranzini the Barancik Prize for Innovation in MS Research', date: '2024-02-01', route: '/news', image: '/images/home/baranzini-home6.jpg' },
 ];

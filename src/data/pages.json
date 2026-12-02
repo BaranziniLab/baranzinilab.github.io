@@ -11,12 +11,7 @@
         "label": "About Us"
       }
     ],
-    "heroImage": {
-      "src": "/images/pages/about-us-1-0.jpg",
-      "alt": "",
-      "width": 1433,
-      "height": 1365
-    },
+    "heroImage": null,
     "lead": "The Baranzini Lab research work crosses several disciplines—genetics, immunology, and data science. Our robust connections support the deep foundation of our work.",
     "html": "<p>Sergio E. Baranzini is the Heidrich Friends and Family Endowed Chair in Neurology at UCSF.</p>\n<p>The Baranzini lab is a member of:</p>\n<ul>\n<li><a href=\"https://weill.ucsf.edu\">Weill Institute for Neuroscience</a></li>\n<li><a href=\"http://neurology.ucsf.edu/\">UCSF Department of Neurology</a></li>\n<li><a href=\"https://medschool.ucsf.edu\">UCSF School of Medicine</a></li>\n<li><a href=\"https://humangenetics.ucsf.edu\">Institute for Human Genetics (IHG)</a></li>\n<li><a href=\"https://ipqb.ucsf.edu\">Integrative Program in Quantitative Biology (iPQB)</a></li>\n<li><a href=\"https://qb3.org\">California Institute for Quantitative Biosciences (QB3)</a></li>\n<li><a href=\"http://bakarinstitute.ucsf.edu\">Bakar Computational Health Sciences Institute (BCHSI)</a></li>\n<li><a href=\"https://msgenes.ucsf.edu/\">UCSF MS Genetics Research Laboratory</a></li>\n<li><a href=\"http://msepicstudy.com/\">UCSF EPIC Study</a></li>\n<li><a href=\"https://bioinformatics.ucsf.edu/\">PhD Program in Bioinformatics</a></li>\n</ul>"
   },
@@ -46,24 +41,24 @@
           {
             "src": "/images/pages/baranzinilabcoffee2023-0.jpg",
             "alt": "Lab Mate",
-            "width": 1800,
-            "height": 2400,
+            "width": 2400,
+            "height": 3200,
             "title": "Lab Mate",
             "caption": "Every Thursday we have meetings where a lab member shares progress on her/his project. In every lab meeting mate (a legal Argentinean tea) is always going around the table. Recently we've decided to expand on technical expertise in this critical lab resource by making other types of coffee for everybody :)."
           },
           {
             "src": "/images/pages/baranzinilablunchdec2023.jpg",
             "alt": "Lab Lunch",
-            "width": 1800,
-            "height": 1012,
+            "width": 2400,
+            "height": 1350,
             "title": "Lab Lunch",
             "caption": "Everytime we celebrate a paper published, grant awarded or any other important milestone, we go out to lunch. Our favorite is Moshi-Moshi (sushi), but we also like Vietnamese, or American Fusion cuisines."
           },
           {
             "src": "/images/pages/img-3940.jpg",
             "alt": "Lab Snow",
-            "width": 1800,
-            "height": 3200,
+            "width": 2160,
+            "height": 3840,
             "title": "Lab Snow",
             "caption": "Once a year, the lab holds a 2-day retreat in Truckee, CA. This is a great opportunity to catch up at a personal level and build a stronger team. There is plenty of science, sightseeing and ski!"
           }
@@ -87,8 +82,8 @@
     "heroImage": {
       "src": "/images/pages/hands-on.jpg",
       "alt": "",
-      "width": 1800,
-      "height": 1228
+      "width": 1920,
+      "height": 1310
     },
     "lead": "Our vision is that integration of knowledge across multiple disciplines will accelerate discovery. In fact, our lab is half computational (dry) and half experimental (wet) team, thus maximizing our ability to experimentally test the hypothesis we generate through our computational work.",
     "html": "<h2>Genetics</h2>\n<p>We strive to understand the genetic causes of multiple sclerosis and how the activation or silencing of genes in specific cells confer risk.</p>\n<p>To this end, we take a number of orthogonal approaches including genome-wide association studies (GWAS), whole genome and exome sequencing and RNA sequencing (RNAseq).</p>\n<p>Genetics work includes:<br/>\n• GWAS (and Pathway Analysis)<br/>\n• Expression Profiling<br/>\n• Genome/Exome Sequencing</p>\n<p><a href=\"/research/genetics\">Learn More</a></p>\n<h2>Immunology</h2>\n<p>We focus on the study of gut bacteria (microbiota) as a proxy for environmental factors that contribute to MS susceptibility.</p>\n<p>We perform in-vitro and in-vivo studies to understand the influence of gut microbiota in shaping both pathogenic and therapeutic immune responses. Dysbiosis of gut microbiome has been associated with development and severity of multiple sclerosis, but the mechanism still remains unclear. Our lab is a founding member of the <a href=\"http://imsms.org/?page_id=21\">International MS Microbiome Study (iMSMS)</a>. The iMSMS aims at understanding:</p>\n<ol>\n<li>How gut microbiota are shaped by diet and environmental factors</li>\n<li>How bacteria impact MS susceptibility, progression, and response to treatment</li>\n<li>How microbiota-microbiota interact to exert beneficial or detrimental effects</li>\n<li>The immunological and molecular mechanism of host-microbiome interaction involved in MS</li>\n</ol>\n<p>Immunology and microbiome work includes:<br/>\n• iMSMS<br/>\n• Role of IgA<br/>\n• Molecular Mimicry</p>\n<p><a href=\"/research/immunology\">Learn More</a></p>\n<h2>Bioinformatics and Data Integration</h2>\n<p>We develop and utilize tools for analysis of large datasets. Our methods include advanced statistics, graph theory, and machine learning. Data leads to information and information leads to knowledge. We developed <a href=\"https://spoke.ucsf.edu/\">SPOKE</a>, a comprehensive knowledge network composed of experimental biomedical experiments stored in public databases.</p>\n<p>Data integration (SPOKE) work includes:<br/>\n•Drug Repurposing<br/>\n•Precision Medicine</p>\n<p><a href=\"/research/data-science\">Learn More</a></p>"

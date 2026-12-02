@@ -99,7 +99,31 @@
   padding-left: 0.2em;
 }
 
-.prose li::marker {
+/* Bullets are small rounded squares in teal (the Biorouter marker), never round dots. */
+.prose ul {
+  list-style: none;
+}
+
+.prose ul > li {
+  position: relative;
+}
+
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1.05em;
+  top: calc(0.5lh - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--teal-dark);
+}
+
+.prose ul ul > li::before {
+  background: var(--soft);
+}
+
+.prose ol li::marker {
   color: var(--teal-dark);
 }
 

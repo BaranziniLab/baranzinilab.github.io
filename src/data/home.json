@@ -24,7 +24,7 @@
         "label": "Cell",
         "href": "https://www.cell.com/cell/pdf/S0092-8674(22)01115-1.pdf"
       },
-      "image": "/images/home/screen-shot-2023-12-12-at-12-42-28-am.png",
+      "image": "/images/home/imsms-cell-2022-graphical-abstract.jpg",
       "imageAlt": ""
     },
     {
@@ -41,12 +41,6 @@
   "intro": {
     "headline": "The Baranzini Lab is interested in the genetics and molecular mechanisms underlying complex diseases.",
     "html": "<p>In particular, we use a combination of wet and dry lab approaches to investigate the disease multiple sclerosis, an autoimmune disorder of the central nervous system. Work in our lab involves human genetics, immunology, molecular biology, bioinformatics and systems biology approaches.</p><p>We are also the creators of SPOKE, an open knowledge network that aims at integrating all publicly available biomedical information into a giant graph. Among other uses, SPOKE is being developed to aid in drug repurposing, precision medicine approaches, and molecular pharmacology.</p>"
-  },
-  "figure": {
-    "src": "/images/home/baranzini.jpg",
-    "alt": "Baranzini Lab",
-    "width": 900,
-    "height": 677
   },
   "newsCount": 4
 }

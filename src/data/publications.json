@@ -29,35 +29,6 @@
     }
   },
   {
-    "slug": "innate-immune-dysregulation-precedes-clinical-onset-in-neuromyelitis-optica",
-    "route": "/publications/innate-immune-dysregulation-precedes-clinical-onset-in-neuromyelitis-optica",
-    "legacy": "/publications/innate-immune-dysregulation-precedes-clinical-onset-in-neuromyelitis-optica",
-    "title": "Innate Immune Dysregulation Precedes Clinical Onset in Neuromyelitis Optica.",
-    "authors": "Müller-Jensen L, Chakravarty D, Bellucci G, Ding Y, Hughes M, Garcia AM, Moseley CE, Dandekar R, Rose JW, Peterson LK, Wong KH, Demarest B, Carlson N, Horvat DE, Groshans K, Tagg N, Osbourn SR, Mabila SL, Bou-Chahine R, Wang V, Paz Soldan MM, Pittock SJ, Cree BAC, Zamvil SS, Green AJ, Harroud A, Baranzini SE, Wilson MR, Clardy SL, Abdelhak A, Smith TL",
-    "journal": "bioRxiv : the preprint server for biology",
-    "journalSlug": "biorxiv-the-preprint-server-for-biology",
-    "journalKey": "biorxiv-the-preprint-server-for-biology",
-    "journalAbbrev": "bioRxiv",
-    "year": 2026,
-    "date": "2026 Oct 19",
-    "citation": null,
-    "fullCitation": "Müller-Jensen L, Chakravarty D, Bellucci G, Ding Y, Hughes M, Garcia AM, Moseley CE, Dandekar R, Rose JW, Peterson LK, Wong KH, Demarest B, Carlson N, Horvat DE, Groshans K, Tagg N, Osbourn SR, Mabila SL, Bou-Chahine R, Wang V, Paz Soldan MM, Pittock SJ, Cree BAC, Zamvil SS, Green AJ, Harroud A, Baranzini SE, Wilson MR, Clardy SL, Abdelhak A, Smith TL. Innate Immune Dysregulation Precedes Clinical Onset in Neuromyelitis Optica. bioRxiv. 2026 Oct 19.",
-    "pmid": "42995961",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/42995961/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/853443767"
-    }
-  },
-  {
     "slug": "an-agentic-ai-framework-connecting-language-models-to-electronic-health-records-and-a-biomedical",
     "route": "/publications/an-agentic-ai-framework-connecting-language-models-to-electronic-health-records-and-a-biomedical",
     "legacy": "/publications/an-agentic-ai-framework-connecting-language-models-to-electronic-health-records-and-a-biomedical",
@@ -213,9 +184,9 @@
     "journalKey": "annals-of-neurology",
     "journalAbbrev": "Ann Neurol",
     "year": 2026,
-    "date": "2026 Apr 07",
-    "citation": null,
-    "fullCitation": "Cerono G, Cree BAC, Hauser SL, Baranzini SE. Reply to \"Comparative Safety Profiles of Ocrelizumab and Rituximab in Multiple Sclerosis Treatment Using Real-World Evidence\". Ann Neurol. 2026 Apr 07.",
+    "date": "2026 Jun",
+    "citation": "99(6):1614-1615",
+    "fullCitation": "Cerono G, Cree BAC, Hauser SL, Baranzini SE. Reply to \"Comparative Safety Profiles of Ocrelizumab and Rituximab in Multiple Sclerosis Treatment Using Real-World Evidence\". Ann Neurol. 2026 Jun; 99(6):1614-1615.",
     "pmid": "41947435",
     "pmcid": null,
     "doi": null,
@@ -258,35 +229,6 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/774761696"
-    }
-  },
-  {
-    "slug": "female-enriched-eggerthella-lenta-drives-neuroinflammation-and-ifn-g-via-host-receptor-tlr2",
-    "route": "/publications/female-enriched-eggerthella-lenta-drives-neuroinflammation-and-ifn-g-via-host-receptor-tlr2",
-    "legacy": "/publications/female-enriched-eggerthella-lenta-drives-neuroinflammation-and-ifn-g-via-host-receptor-tlr2",
-    "title": "Female-enriched Eggerthella lenta drives neuroinflammation and IFN-γ via host receptor TLR2.",
-    "authors": "Rock RR, Alexander M, Noecker C, Trepka KR, Upadhyay V, Ortega EF, Ramirez L, Siewert L, Olson CA, Halsey T, Pröbstel AK, Baranzini SE, Turnbaugh PJ",
-    "journal": "bioRxiv : the preprint server for biology",
-    "journalSlug": "biorxiv-the-preprint-server-for-biology",
-    "journalKey": "biorxiv-the-preprint-server-for-biology",
-    "journalAbbrev": "bioRxiv",
-    "year": 2026,
-    "date": "2026 Mar 23",
-    "citation": null,
-    "fullCitation": "Rock RR, Alexander M, Noecker C, Trepka KR, Upadhyay V, Ortega EF, Ramirez L, Siewert L, Olson CA, Halsey T, Pröbstel AK, Baranzini SE, Turnbaugh PJ. Female-enriched Eggerthella lenta drives neuroinflammation and IFN-γ via host receptor TLR2. bioRxiv. 2026 Mar 23.",
-    "pmid": "41928970",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/41928970/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/770319675"
     }
   },
   {
@@ -474,9 +416,9 @@
     "journalKey": "annals-of-neurology",
     "journalAbbrev": "Ann Neurol",
     "year": 2025,
-    "date": "2025 Sep 08",
-    "citation": null,
-    "fullCitation": "Cerono G, Cree BAC, Hauser SL, Baranzini SE. Comparative Safety Profiles of Ocrelizumab and Rituximab in Multiple Sclerosis Treatment Using Real-World Evidence. Ann Neurol. 2025 Sep 08.",
+    "date": "2026 Jan",
+    "citation": "99(1):248-260",
+    "fullCitation": "Cerono G, Cree BAC, Hauser SL, Baranzini SE. Comparative Safety Profiles of Ocrelizumab and Rituximab in Multiple Sclerosis Treatment Using Real-World Evidence. Ann Neurol. 2026 Jan; 99(1):248-260.",
     "pmid": "40919837",
     "pmcid": null,
     "doi": null,
@@ -490,6 +432,37 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/676742713"
+    }
+  },
+  {
+    "slug": "precision-medicine-crossing-the-biomedical-scales-with-ai",
+    "route": "/publications/precision-medicine-crossing-the-biomedical-scales-with-ai",
+    "legacy": null,
+    "title": "Precision medicine: Crossing the biomedical scales with AI.",
+    "authors": "Israni S, Bader GD, Baranzini SE, Capra JA, Sirota M, Theodoris CV, Ye CJ",
+    "journal": "The journal of precision medicine : health and disease",
+    "journalSlug": null,
+    "journalKey": "the-journal-of-precision-medicine-health-and-disease",
+    "journalAbbrev": "J Precis Med (Amst)",
+    "year": 2025,
+    "date": "2025 Oct",
+    "citation": "3:100010",
+    "fullCitation": "Israni S, Bader GD, Baranzini SE, Capra JA, Sirota M, Theodoris CV, Ye CJ. Precision medicine: Crossing the biomedical scales with AI. J Precis Med (Amst). 2025 Oct; 3:100010.",
+    "pmid": null,
+    "pmcid": null,
+    "doi": "10.1016/j.premed.2025.100010",
+    "links": [
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1016/j.premed.2025.100010"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Google Scholar cross-reference, 2026-12-01"
     }
   },
   {
@@ -519,6 +492,41 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/676743125"
+    }
+  },
+  {
+    "slug": "hla-a03-01-as-predictive-genetic-biomarker-for-glatiramer-acetate-treatment-response",
+    "route": "/publications/hla-a03-01-as-predictive-genetic-biomarker-for-glatiramer-acetate-treatment-response",
+    "legacy": null,
+    "title": "HLA-A∗03:01 as predictive genetic biomarker for glatiramer acetate treatment response in multiple sclerosis: a retrospective cohort analysis.",
+    "authors": "Zhang BC, Schneider-Hohendorf T, Elyanow R, Pignolet B, Falk S, Wünsch C, Deffner M, Yusko E, May D, Mattox D, Dawin E, Gerdes LA, Bucciarelli F, Revie L, Antony G, Jarius S, Seidel C, Senel M, Bittner S, Luessi F, Havla J, Knop M, Friese MA, Rothacher S, Salmen A, Hayashi F, Henry R, Caillier S, Santaniello A, University of California San Francisco MS-EPIC Team, German Competence Network Multiple Sclerosis (KKNMS), Seipelt M, Heesen C, Nischwitz S, Bayas A, Tumani H, Then Bergh F, Meyer Zu Hörste G, Kümpfel T, Gross CC, Wildemann B, Kerschensteiner M, Gold R, Meuth SG, Zipp F, Cree BAC, Oksenberg J, Wilson MR, Hauser SL, Zamvil SS, Klotz L, Liblau R, Robins H, Sabatino JJ Jr, Wiendl H, Schwab N",
+    "journal": "EBioMedicine",
+    "journalSlug": "ebiomedicine",
+    "journalKey": "ebiomedicine",
+    "journalAbbrev": "EBioMedicine",
+    "year": 2025,
+    "date": "2025 Aug",
+    "citation": "118:105873",
+    "fullCitation": "Zhang BC, Schneider-Hohendorf T, Elyanow R, Pignolet B, Falk S, Wünsch C, Deffner M, Yusko E, May D, Mattox D, Dawin E, Gerdes LA, Bucciarelli F, Revie L, Antony G, Jarius S, Seidel C, Senel M, Bittner S, Luessi F, Havla J, Knop M, Friese MA, Rothacher S, Salmen A, Hayashi F, Henry R, Caillier S, Santaniello A, University of California San Francisco MS-EPIC Team, German Competence Network Multiple Sclerosis (KKNMS), Seipelt M, Heesen C, Nischwitz S, Bayas A, Tumani H, Then Bergh F, Meyer Zu Hörste G, Kümpfel T, Gross CC, Wildemann B, Kerschensteiner M, Gold R, Meuth SG, Zipp F, Cree BAC, Oksenberg J, Wilson MR, Hauser SL, Zamvil SS, Klotz L, Liblau R, Robins H, Sabatino JJ Jr, Wiendl H, Schwab N. HLA-A∗03:01 as predictive genetic biomarker for glatiramer acetate treatment response in multiple sclerosis: a retrospective cohort analysis. EBioMedicine. 2025 Aug; 118:105873.",
+    "pmid": "40749525",
+    "pmcid": "PMC12336691",
+    "doi": "10.1016/j.ebiom.2025.105873",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/40749525/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1016/j.ebiom.2025.105873"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Google Scholar cross-reference, 2026-12-01"
     }
   },
   {
@@ -641,16 +649,16 @@
     "slug": "multi-disciplinary-research-will-be-the-key-to-stop-restore-and-end",
     "route": "/publications/multi-disciplinary-research-will-be-the-key-to-stop-restore-and-end",
     "legacy": "/node/2041",
-    "title": "Multi-disciplinary research will be the key to stop, restore, and end MS.",
+    "title": "The Barancik award lecture: Multi-disciplinary research will be the key to stop, restore, and end MS.",
     "authors": "Baranzini SE",
     "journal": "Multiple sclerosis (Houndmills, Basingstoke, England)",
     "journalSlug": "multiple-sclerosis-houndmills-basingstoke-england",
     "journalKey": "multiple-sclerosis-houndmills-basingstoke-england",
     "journalAbbrev": "Mult Scler",
     "year": 2025,
-    "date": "2025 Jan 28",
-    "citation": "13524585251314756",
-    "fullCitation": "Baranzini SE. Multi-disciplinary research will be the key to stop, restore, and end MS. Mult Scler. 2025 Jan 28; 13524585251314756.",
+    "date": "2025 Apr",
+    "citation": "31(4):384-391",
+    "fullCitation": "Baranzini SE. The Barancik award lecture: Multi-disciplinary research will be the key to stop, restore, and end MS. Mult Scler. 2025 Apr; 31(4):384-391.",
     "pmid": "39871711",
     "pmcid": null,
     "doi": null,
@@ -696,64 +704,6 @@
     }
   },
   {
-    "slug": "restoring-the-multiple-sclerosis-associated-imbalance-of-gut-indole-metabolites-promotes-remyelination",
-    "route": "/publications/restoring-the-multiple-sclerosis-associated-imbalance-of-gut-indole-metabolites-promotes-remyelination",
-    "legacy": "/node/2026",
-    "title": "Restoring the Multiple Sclerosis Associated Imbalance of Gut Indole Metabolites Promotes Remyelination and Suppresses Neuroinflammation.",
-    "authors": "Jank L, Singh SS, Lee J, Dhukhwa A, Siavoshi F, Joshi D, Minney V, Gupta K, Ghimire S, Deme P, Schoeps VA, Soman K, Ladakis D, Smith M, Borkowski K, Newman J, Baranzini SE, Waubant EL, Fitzgerald KC, Mangalam A, Haughey N, Kornberg M, Chamling X, Calabresi PA, Bhargava P",
-    "journal": "bioRxiv : the preprint server for biology",
-    "journalSlug": "biorxiv-the-preprint-server-for-biology",
-    "journalKey": "biorxiv-the-preprint-server-for-biology",
-    "journalAbbrev": "bioRxiv",
-    "year": 2024,
-    "date": "2024 Oct 28",
-    "citation": null,
-    "fullCitation": "Jank L, Singh SS, Lee J, Dhukhwa A, Siavoshi F, Joshi D, Minney V, Gupta K, Ghimire S, Deme P, Schoeps VA, Soman K, Ladakis D, Smith M, Borkowski K, Newman J, Baranzini SE, Waubant EL, Fitzgerald KC, Mangalam A, Haughey N, Kornberg M, Chamling X, Calabresi PA, Bhargava P. Restoring the Multiple Sclerosis Associated Imbalance of Gut Indole Metabolites Promotes Remyelination and Suppresses Neuroinflammation. bioRxiv. 2024 Oct 28.",
-    "pmid": "39554063",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/39554063/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/563954002"
-    }
-  },
-  {
-    "slug": "incomplete-human-reference-genomes-can-drive-false-sex-biases-and-expose-patient-2021",
-    "route": "/publications/incomplete-human-reference-genomes-can-drive-false-sex-biases-and-expose-patient-2021",
-    "legacy": "/node/2021",
-    "title": "Incomplete human reference genomes can drive false sex biases and expose patient-identifying information in metagenomic data.",
-    "authors": "Guccione C, Patel L, Tomofuji Y, McDonald D, Gonzalez A, Sepich-Poore GD, Sonehara K, Zakeri M, Chen Y, Dilmore AH, Damle N, Baranzini SE, Nakatsuji T, Gallo RL, Langmead B, Okada Y, Curtius K, Knight R",
-    "journal": "Res Sq",
-    "journalSlug": null,
-    "journalKey": "res-sq",
-    "journalAbbrev": "Res Sq",
-    "year": 2024,
-    "date": "2024 Oct 23",
-    "citation": null,
-    "fullCitation": "Guccione C, Patel L, Tomofuji Y, McDonald D, Gonzalez A, Sepich-Poore GD, Sonehara K, Zakeri M, Chen Y, Dilmore AH, Damle N, Baranzini SE, Nakatsuji T, Gallo RL, Langmead B, Okada Y, Curtius K, Knight R. Incomplete human reference genomes can drive false sex biases and expose patient-identifying information in metagenomic data. Res Sq. 2024 Oct 23.",
-    "pmid": "39502785",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/39502785/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/562435145"
-    }
-  },
-  {
     "slug": "artificial-intelligence-in-food-and-nutrition-evidence-the-challenges-and-opportunities",
     "route": "/publications/artificial-intelligence-in-food-and-nutrition-evidence-the-challenges-and-opportunities",
     "legacy": "/node/2031",
@@ -794,8 +744,8 @@
     "journalAbbrev": "Bioinformatics",
     "year": 2024,
     "date": "2024 Sep 02",
-    "citation": "40(9)",
-    "fullCitation": "Soman K, Rose PW, Morris JH, Akbas RE, Smith B, Peetoom B, Villouta-Reyes C, Cerono G, Shi Y, Rizk-Jackson A, Israni S, Nelson CA, Huang S, Baranzini SE. Biomedical knowledge graph-optimized prompt generation for large language models. Bioinformatics. 2024 Sep 02; 40(9).",
+    "citation": "40(9):btae560",
+    "fullCitation": "Soman K, Rose PW, Morris JH, Akbas RE, Smith B, Peetoom B, Villouta-Reyes C, Cerono G, Shi Y, Rizk-Jackson A, Israni S, Nelson CA, Huang S, Baranzini SE. Biomedical knowledge graph-optimized prompt generation for large language models. Bioinformatics. 2024 Sep 02; 40(9):btae560.",
     "pmid": "39288310",
     "pmcid": null,
     "doi": null,
@@ -957,6 +907,41 @@
     }
   },
   {
+    "slug": "synaptic-injury-in-the-inner-plexiform-layer-of-the-retina-is-associated",
+    "route": "/publications/synaptic-injury-in-the-inner-plexiform-layer-of-the-retina-is-associated",
+    "legacy": null,
+    "title": "Synaptic injury in the inner plexiform layer of the retina is associated with progression in multiple sclerosis.",
+    "authors": "Cordano C, Werneburg S, Abdelhak A, Bennett DJ, Beaudry-Richard A, Duncan GJ, Oertel FC, Boscardin WJ, Yiu HH, Jabassini N, Merritt L, Nocera S, Sin JH, Samana IP, Condor Montes SY, Ananth K, Bischof A, UCSF MS EPIC Team, Nourbakhsh B, Hauser SL, Cree BAC, Emery B, Schafer DP, Chan JR, Green AJ",
+    "journal": "Cell reports. Medicine",
+    "journalSlug": "cell-reports-medicine",
+    "journalKey": "cell-reports-medicine",
+    "journalAbbrev": "Cell Rep Med",
+    "year": 2024,
+    "date": "2024 Apr 16",
+    "citation": "5(4):101490",
+    "fullCitation": "Cordano C, Werneburg S, Abdelhak A, Bennett DJ, Beaudry-Richard A, Duncan GJ, Oertel FC, Boscardin WJ, Yiu HH, Jabassini N, Merritt L, Nocera S, Sin JH, Samana IP, Condor Montes SY, Ananth K, Bischof A, UCSF MS EPIC Team, Nourbakhsh B, Hauser SL, Cree BAC, Emery B, Schafer DP, Chan JR, Green AJ. Synaptic injury in the inner plexiform layer of the retina is associated with progression in multiple sclerosis. Cell Rep Med. 2024 Apr 16; 5(4):101490.",
+    "pmid": "38574736",
+    "pmcid": "PMC11031420",
+    "doi": "10.1016/j.xcrm.2024.101490",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/38574736/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1016/j.xcrm.2024.101490"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Google Scholar cross-reference, 2026-12-01"
+    }
+  },
+  {
     "slug": "multiple-sclerosis-endophenotypes-identified-by-high-dimensional-blood-signatures-are-associated-with",
     "route": "/publications/multiple-sclerosis-endophenotypes-identified-by-high-dimensional-blood-signatures-are-associated-with",
     "legacy": "/node/1946",
@@ -996,9 +981,9 @@
     "journalKey": "nat-aging",
     "journalAbbrev": "Nat Aging",
     "year": 2024,
-    "date": "2024 Feb 21",
-    "citation": null,
-    "fullCitation": "Tang AS, Rankin KP, Cerono G, Miramontes S, Mills H, Roger J, Zeng B, Nelson C, Soman K, Woldemariam S, Li Y, Lee A, Bove R, Glymour M, Aghaeepour N, Oskotsky TT, Miller Z, Allen IE, Sanders SJ, Baranzini S, Sirota M. Leveraging electronic health records and knowledge networks for Alzheimer's disease prediction and sex-specific biological insights. Nat Aging. 2024 Feb 21.",
+    "date": "2024 Mar",
+    "citation": "4(3):379-395",
+    "fullCitation": "Tang AS, Rankin KP, Cerono G, Miramontes S, Mills H, Roger J, Zeng B, Nelson C, Soman K, Woldemariam S, Li Y, Lee A, Bove R, Glymour M, Aghaeepour N, Oskotsky TT, Miller Z, Allen IE, Sanders SJ, Baranzini S, Sirota M. Leveraging electronic health records and knowledge networks for Alzheimer's disease prediction and sex-specific biological insights. Nat Aging. 2024 Mar; 4(3):379-395.",
     "pmid": "38383858",
     "pmcid": null,
     "doi": null,
@@ -1025,9 +1010,9 @@
     "journalKey": "multiple-sclerosis-houndmills-basingstoke-england",
     "journalAbbrev": "Mult Scler",
     "year": 2024,
-    "date": "2024 Feb 17",
-    "citation": "13524585241231664",
-    "fullCitation": "Baranzini SE, Graves JS. Commentary: What doesn't kill you makes you stronger . . . or does it? Mult Scler. 2024 Feb 17; 13524585241231664.",
+    "date": "2024 Mar",
+    "citation": "30(3):292-294",
+    "fullCitation": "Baranzini SE, Graves JS. Commentary: What doesn't kill you makes you stronger . . . or does it? Mult Scler. 2024 Mar; 30(3):292-294.",
     "pmid": "38366936",
     "pmcid": null,
     "doi": null,
@@ -1053,10 +1038,10 @@
     "journalSlug": null,
     "journalKey": "ann-clin-transl-neurol",
     "journalAbbrev": "Ann Clin Transl Neurol",
-    "year": 2023,
-    "date": "2023 Nov 13",
-    "citation": null,
-    "fullCitation": "Schoeps VA, Zhou X, Horton MK, Zhu F, McCauley KE, Nasr Z, Virupakshaiah A, Gorman MP, Benson LA, Weinstock-Guttman B, Waldman A, Banwell BL, Bar-Or A, Marrie RA, van Domselaar G, O'Mahony J, Mirza AI, Bernstein CN, Yeh EA, Casper TC, Lynch SV, Tremlett H, Baranzini S, Waubant E, US Network of Pediatric MS Centers. Short-chain fatty acid producers in the gut are associated with pediatric multiple sclerosis onset. Ann Clin Transl Neurol. 2023 Nov 13.",
+    "year": 2024,
+    "date": "2024 Jan",
+    "citation": "11(1):169-184",
+    "fullCitation": "Schoeps VA, Zhou X, Horton MK, Zhu F, McCauley KE, Nasr Z, Virupakshaiah A, Gorman MP, Benson LA, Weinstock-Guttman B, Waldman A, Banwell BL, Bar-Or A, Marrie RA, van Domselaar G, O'Mahony J, Mirza AI, Bernstein CN, Yeh EA, Casper TC, Lynch SV, Tremlett H, Baranzini S, Waubant E, US Network of Pediatric MS Centers. Short-chain fatty acid producers in the gut are associated with pediatric multiple sclerosis onset. Ann Clin Transl Neurol. 2024 Jan; 11(1):169-184.",
     "pmid": "37955284",
     "pmcid": null,
     "doi": null,
@@ -1070,6 +1055,72 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/453495642"
+    }
+  },
+  {
+    "slug": "microbiome-in-multiple-sclerosis",
+    "route": "/publications/microbiome-in-multiple-sclerosis",
+    "legacy": null,
+    "title": "Microbiome in multiple sclerosis.",
+    "authors": "Baranzini SE",
+    "journal": "Mechanisms of Disease Pathogenesis in Multiple Sclerosis",
+    "journalSlug": null,
+    "journalKey": "mechanisms-of-disease-pathogenesis-in-multiple-sclerosis",
+    "journalAbbrev": null,
+    "year": 2024,
+    "date": "2024",
+    "citation": "p. 355-386",
+    "fullCitation": "Baranzini SE. Microbiome in multiple sclerosis. In: Mechanisms of Disease Pathogenesis in Multiple Sclerosis. Elsevier; 2024. p. 355-386.",
+    "pmid": null,
+    "pmcid": null,
+    "doi": "10.1016/b978-0-12-823848-6.00012-9",
+    "links": [
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1016/b978-0-12-823848-6.00012-9"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Google Scholar cross-reference, 2026-12-01"
+    }
+  },
+  {
+    "slug": "locus-for-severity-implicates-cns-resilience-in-progression-of-multiple-sclerosis",
+    "route": "/publications/locus-for-severity-implicates-cns-resilience-in-progression-of-multiple-sclerosis",
+    "legacy": null,
+    "title": "Locus for severity implicates CNS resilience in progression of multiple sclerosis.",
+    "authors": "International Multiple Sclerosis Genetics Consortium, MultipleMS Consortium",
+    "journal": "Nature",
+    "journalSlug": null,
+    "journalKey": "nature",
+    "journalAbbrev": "Nature",
+    "year": 2023,
+    "date": "2023 Jul",
+    "citation": "619(7969):323-331",
+    "fullCitation": "International Multiple Sclerosis Genetics Consortium, MultipleMS Consortium. Locus for severity implicates CNS resilience in progression of multiple sclerosis. Nature. 2023 Jul; 619(7969):323-331.",
+    "pmid": "37380766",
+    "pmcid": "PMC10602210",
+    "doi": "10.1038/s41586-023-06250-x",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/37380766/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1038/s41586-023-06250-x"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Old-site profile publication list, 2026-12-01"
     }
   },
   {
@@ -1099,64 +1150,6 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/447961389"
-    }
-  },
-  {
-    "slug": "inflammatory-and-neurodegenerative-serum-protein-biomarkers-increase-sensitivity-to-detect-disease-activity",
-    "route": "/publications/inflammatory-and-neurodegenerative-serum-protein-biomarkers-increase-sensitivity-to-detect-disease-activity",
-    "legacy": "/node/1861",
-    "title": "Inflammatory and neurodegenerative serum protein biomarkers increase sensitivity to detect disease activity in multiple sclerosis.",
-    "authors": "Chitnis T, Qureshi F, Gehman VM, Becich M, Bove R, Cree BAC, Gomez R, Hauser SL, Henry RG, Katrib A, Lokhande H, Paul A, Caillier SJ, Santaniello A, Sattarnezhad N, Saxena S, Weiner H, Yano H, Baranzini SE",
-    "journal": "medRxiv",
-    "journalSlug": null,
-    "journalKey": "medrxiv",
-    "journalAbbrev": "medRxiv",
-    "year": 2023,
-    "date": "2023 Jul 03",
-    "citation": null,
-    "fullCitation": "Chitnis T, Qureshi F, Gehman VM, Becich M, Bove R, Cree BAC, Gomez R, Hauser SL, Henry RG, Katrib A, Lokhande H, Paul A, Caillier SJ, Santaniello A, Sattarnezhad N, Saxena S, Weiner H, Yano H, Baranzini SE. Inflammatory and neurodegenerative serum protein biomarkers increase sensitivity to detect disease activity in multiple sclerosis. medRxiv. 2023 Jul 03.",
-    "pmid": "37461671",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/37461671/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/410622938"
-    }
-  },
-  {
-    "slug": "a-predictive-autoantibody-signature-in-multiple-sclerosis",
-    "route": "/publications/a-predictive-autoantibody-signature-in-multiple-sclerosis",
-    "legacy": "/node/1851",
-    "title": "A Predictive Autoantibody Signature in Multiple Sclerosis.",
-    "authors": "Zamecnik CR, Sowa GM, Abdelhak A, Dandekar R, Bair RD, Wade KJ, Bartley CM, Tubati A, Gomez R, Fouassier C, Gerungan C, Alexander J, Wapniarski AE, Loudermilk RP, Eggers EL, Zorn KC, Ananth K, Jabassini N, Mann SA, Ragan NR, Santaniello A, Henry RG, Baranzini SE, Zamvil SS, Bove RM, Guo CY, Gelfand JM, Cuneo R, von Büdingen HC, Oksenberg JR, Cree BA, Hollenbach JA, Green AJ, Hauser SL, Wallin MT, DeRisi JL, Wilson MR",
-    "journal": "medRxiv",
-    "journalSlug": null,
-    "journalKey": "medrxiv",
-    "journalAbbrev": "medRxiv",
-    "year": 2023,
-    "date": "2023 May 15",
-    "citation": null,
-    "fullCitation": "Zamecnik CR, Sowa GM, Abdelhak A, Dandekar R, Bair RD, Wade KJ, Bartley CM, Tubati A, Gomez R, Fouassier C, Gerungan C, Alexander J, Wapniarski AE, Loudermilk RP, Eggers EL, Zorn KC, Ananth K, Jabassini N, Mann SA, Ragan NR, Santaniello A, Henry RG, Baranzini SE, Zamvil SS, Bove RM, Guo CY, Gelfand JM, Cuneo R, von Büdingen HC, Oksenberg JR, Cree BA, Hollenbach JA, Green AJ, Hauser SL, Wallin MT, DeRisi JL, Wilson MR. A Predictive Autoantibody Signature in Multiple Sclerosis. medRxiv. 2023 May 15.",
-    "pmid": "37205595",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/37205595/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/396767562"
     }
   },
   {
@@ -1228,9 +1221,9 @@
     "journalKey": "bioinformatics",
     "journalAbbrev": "Bioinformatics",
     "year": 2023,
-    "date": "2023 Feb 09",
-    "citation": null,
-    "fullCitation": "Morris JH, Soman K, Akbas RE, Zhou X, Smith B, Meng EC, Huang CC, Cerono G, Schenk G, Rizk-Jackson A, Harroud A, Sanders L, Costes SV, Bharat K, Chakraborty A, Pico AR, Mardirossian T, Keiser M, Tang A, Hardi J, Shi Y, Musen M, Israni S, Huang S, Rose PW, Nelson CA, Baranzini SE. The scalable precision medicine open knowledge engine (SPOKE): A massive knowledge graph of biomedical information. Bioinformatics. 2023 Feb 09.",
+    "date": "2023 Feb 03",
+    "citation": "39(2):btad080",
+    "fullCitation": "Morris JH, Soman K, Akbas RE, Zhou X, Smith B, Meng EC, Huang CC, Cerono G, Schenk G, Rizk-Jackson A, Harroud A, Sanders L, Costes SV, Bharat K, Chakraborty A, Pico AR, Mardirossian T, Keiser M, Tang A, Hardi J, Shi Y, Musen M, Israni S, Huang S, Rose PW, Nelson CA, Baranzini SE. The scalable precision medicine open knowledge engine (SPOKE): A massive knowledge graph of biomedical information. Bioinformatics. 2023 Feb 03; 39(2):btad080.",
     "pmid": "36759942",
     "pmcid": null,
     "doi": null,
@@ -1373,9 +1366,9 @@
     "journalKey": "clin-transl-sci",
     "journalAbbrev": "Clin Transl Sci",
     "year": 2022,
-    "date": "2022 May 25",
-    "citation": null,
-    "fullCitation": "Fecho K, Thessen AT, Baranzini SE, Bizon C, Hadlock JJ, Huang S, Roper RT, Southall N, Ta C, Watkins PB, Williams MD, Xu H, Byrd W, Dancík V, Duby MP, Dumontier M, Glusman G, Harris NL, Hinderer EW, Hyde G, Johs A, Su A, Qin G, Zhu Q, Biomedical Data Translator Consortium. Progress Toward a Universal Biomedical Data Translator. Clin Transl Sci. 2022 May 25.",
+    "date": "2022 Aug",
+    "citation": "15(8):1838-1847",
+    "fullCitation": "Fecho K, Thessen AT, Baranzini SE, Bizon C, Hadlock JJ, Huang S, Roper RT, Southall N, Ta C, Watkins PB, Williams MD, Xu H, Byrd W, Dancík V, Duby MP, Dumontier M, Glusman G, Harris NL, Hinderer EW, Hyde G, Johs A, Su A, Qin G, Zhu Q, Biomedical Data Translator Consortium. Progress Toward a Universal Biomedical Data Translator. Clin Transl Sci. 2022 Aug; 15(8):1838-1847.",
     "pmid": "35611543",
     "pmcid": null,
     "doi": null,
@@ -1431,9 +1424,9 @@
     "journalKey": "brain",
     "journalAbbrev": "Brain",
     "year": 2022,
-    "date": "2022 Mar 07",
-    "citation": null,
-    "fullCitation": "Shams H, Shao X, Santaniello A, Kirkish G, Harroud A, Ma Q, Isobe N, University of California San Francisco MS-EPIC Team, Schaefer C, McCauley JL, Cree BAC, Didonna A, Baranzini SE, Patsopoulos NA, Hauser SL, Barcellos LF, Henry RG, Oksenberg JR. Polygenic risk score association with multiple sclerosis susceptibility and phenotype in Europeans. Brain. 2022 Mar 07.",
+    "date": "2023 Feb 13",
+    "citation": "146(2):645-656",
+    "fullCitation": "Shams H, Shao X, Santaniello A, Kirkish G, Harroud A, Ma Q, Isobe N, University of California San Francisco MS-EPIC Team, Schaefer C, McCauley JL, Cree BAC, Didonna A, Baranzini SE, Patsopoulos NA, Hauser SL, Barcellos LF, Henry RG, Oksenberg JR. Polygenic risk score association with multiple sclerosis susceptibility and phenotype in Europeans. Brain. 2023 Feb 13; 146(2):645-656.",
     "pmid": "35253861",
     "pmcid": null,
     "doi": null,
@@ -1460,9 +1453,9 @@
     "journalKey": "j-am-med-inform-assoc",
     "journalAbbrev": "J Am Med Inform Assoc",
     "year": 2021,
-    "date": "2021 Dec 16",
-    "citation": null,
-    "fullCitation": "Nelson CA, Bove R, Butte AJ, Baranzini SE. Embedding electronic health records onto a knowledge network recognizes prodromal features of multiple sclerosis and predicts diagnosis. J Am Med Inform Assoc. 2021 Dec 16.",
+    "date": "2022 Jan 29",
+    "citation": "29(3):424-434",
+    "fullCitation": "Nelson CA, Bove R, Butte AJ, Baranzini SE. Embedding electronic health records onto a knowledge network recognizes prodromal features of multiple sclerosis and predicts diagnosis. J Am Med Inform Assoc. 2022 Jan 29; 29(3):424-434.",
     "pmid": "34915552",
     "pmcid": null,
     "doi": null,
@@ -1479,6 +1472,76 @@
     }
   },
   {
+    "slug": "the-relative-contributions-of-obesity-vitamin-d-leptin-and-adiponectin-to-multiple",
+    "route": "/publications/the-relative-contributions-of-obesity-vitamin-d-leptin-and-adiponectin-to-multiple",
+    "legacy": null,
+    "title": "The relative contributions of obesity, vitamin D, leptin, and adiponectin to multiple sclerosis risk: A Mendelian randomization mediation analysis.",
+    "authors": "Harroud A, Manousaki D, Butler-Laporte G, Mitchell RE, Davey Smith G, Richards JB, Baranzini SE",
+    "journal": "Multiple sclerosis (Houndmills, Basingstoke, England)",
+    "journalSlug": "multiple-sclerosis-houndmills-basingstoke-england",
+    "journalKey": "multiple-sclerosis-houndmills-basingstoke-england",
+    "journalAbbrev": "Mult Scler",
+    "year": 2021,
+    "date": "2021 Nov",
+    "citation": "27(13):1994-2000",
+    "fullCitation": "Harroud A, Manousaki D, Butler-Laporte G, Mitchell RE, Davey Smith G, Richards JB, Baranzini SE. The relative contributions of obesity, vitamin D, leptin, and adiponectin to multiple sclerosis risk: A Mendelian randomization mediation analysis. Mult Scler. 2021 Nov; 27(13):1994-2000.",
+    "pmid": "33605807",
+    "pmcid": null,
+    "doi": "10.1177/1352458521995484",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/33605807/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1177/1352458521995484"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Old-site profile publication list, 2026-12-01"
+    }
+  },
+  {
+    "slug": "classification-of-neurological-diseases-using-multi-dimensional-csf-analysis",
+    "route": "/publications/classification-of-neurological-diseases-using-multi-dimensional-csf-analysis",
+    "legacy": null,
+    "title": "Classification of neurological diseases using multi-dimensional CSF analysis.",
+    "authors": "Gross CC, Schulte-Mecklenbeck A, Madireddy L, Pawlitzki M, Strippel C, Räuber S, Krämer J, Rolfes L, Ruck T, Beuker C, Schmidt-Pogoda A, Lohmann L, Schneider-Hohendorf T, Hahn T, Schwab N, Minnerup J, Melzer N, Klotz L, Meuth SG, Meyer Zu Hörste G, Baranzini SE, Wiendl H",
+    "journal": "Brain",
+    "journalSlug": null,
+    "journalKey": "brain",
+    "journalAbbrev": "Brain",
+    "year": 2021,
+    "date": "2021 Oct 22",
+    "citation": "144(9):2625-2634",
+    "fullCitation": "Gross CC, Schulte-Mecklenbeck A, Madireddy L, Pawlitzki M, Strippel C, Räuber S, Krämer J, Rolfes L, Ruck T, Beuker C, Schmidt-Pogoda A, Lohmann L, Schneider-Hohendorf T, Hahn T, Schwab N, Minnerup J, Melzer N, Klotz L, Meuth SG, Meyer Zu Hörste G, Baranzini SE, Wiendl H. Classification of neurological diseases using multi-dimensional CSF analysis. Brain. 2021 Oct 22; 144(9):2625-2634.",
+    "pmid": "33848319",
+    "pmcid": "PMC8557345",
+    "doi": "10.1093/brain/awab147",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/33848319/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1093/brain/awab147"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Old-site profile publication list, 2026-12-01"
+    }
+  },
+  {
     "slug": "distinctive-waves-of-innate-immune-response-in-the-retina-in-experimental-autoimmune",
     "route": "/publications/distinctive-waves-of-innate-immune-response-in-the-retina-in-experimental-autoimmune",
     "legacy": "/node/1711",
@@ -1490,8 +1553,8 @@
     "journalAbbrev": "JCI Insight",
     "year": 2021,
     "date": "2021 Jun 08",
-    "citation": "6(11)",
-    "fullCitation": "Cruz-Herranz A, Oertel FC, Kim K, Cantó E, Timmons G, Sin JH, Devereux M, Baker N, Michel B, Schubert RD, Rani L, Cordano C, Baranzini SE, Green AJ. Distinctive waves of innate immune response in the retina in experimental autoimmune encephalomyelitis. JCI Insight. 2021 Jun 08; 6(11).",
+    "citation": "6(11):e149228",
+    "fullCitation": "Cruz-Herranz A, Oertel FC, Kim K, Cantó E, Timmons G, Sin JH, Devereux M, Baker N, Michel B, Schubert RD, Rani L, Cordano C, Baranzini SE, Green AJ. Distinctive waves of innate immune response in the retina in experimental autoimmune encephalomyelitis. JCI Insight. 2021 Jun 08; 6(11):e149228.",
     "pmid": "34100385",
     "pmcid": null,
     "doi": null,
@@ -1518,9 +1581,9 @@
     "journalKey": "multiple-sclerosis-houndmills-basingstoke-england",
     "journalAbbrev": "Mult Scler",
     "year": 2021,
-    "date": "2021 Mar 22",
-    "citation": "13524585211001781",
-    "fullCitation": "Harroud A, Mitchell RE, Richardson TG, Morris JA, Forgetta V, Davey Smith G, Baranzini SE, Richards JB. Childhood obesity and multiple sclerosis: A Mendelian randomization study. Mult Scler. 2021 Mar 22; 13524585211001781.",
+    "date": "2021 Dec",
+    "citation": "27(14):2150-2158",
+    "fullCitation": "Harroud A, Mitchell RE, Richardson TG, Morris JA, Forgetta V, Davey Smith G, Baranzini SE, Richards JB. Childhood obesity and multiple sclerosis: A Mendelian randomization study. Mult Scler. 2021 Dec; 27(14):2150-2158.",
     "pmid": "33749377",
     "pmcid": null,
     "doi": null,
@@ -1534,6 +1597,41 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/183488996"
+    }
+  },
+  {
+    "slug": "cell-type-specific-transcriptomics-identifies-neddylation-as-a-novel-therapeutic-target-in",
+    "route": "/publications/cell-type-specific-transcriptomics-identifies-neddylation-as-a-novel-therapeutic-target-in",
+    "legacy": null,
+    "title": "Cell type-specific transcriptomics identifies neddylation as a novel therapeutic target in multiple sclerosis.",
+    "authors": "Kim K, Pröbstel AK, Baumann R, Dyckow J, Landefeld J, Kogl E, Madireddy L, Loudermilk R, Eggers EL, Singh S, Caillier SJ, Hauser SL, Cree BAC, UCSF MS-EPIC Team, Schirmer L, Wilson MR, Baranzini SE",
+    "journal": "Brain",
+    "journalSlug": null,
+    "journalKey": "brain",
+    "journalAbbrev": "Brain",
+    "year": 2021,
+    "date": "2021 Mar 03",
+    "citation": "144(2):450-461",
+    "fullCitation": "Kim K, Pröbstel AK, Baumann R, Dyckow J, Landefeld J, Kogl E, Madireddy L, Loudermilk R, Eggers EL, Singh S, Caillier SJ, Hauser SL, Cree BAC, UCSF MS-EPIC Team, Schirmer L, Wilson MR, Baranzini SE. Cell type-specific transcriptomics identifies neddylation as a novel therapeutic target in multiple sclerosis. Brain. 2021 Mar 03; 144(2):450-461.",
+    "pmid": "33374005",
+    "pmcid": "PMC8491073",
+    "doi": "10.1093/brain/awaa421",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/33374005/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1093/brain/awaa421"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Old-site profile publication list, 2026-12-01"
     }
   },
   {
@@ -1577,8 +1675,8 @@
     "journalAbbrev": "Sci Immunol",
     "year": 2020,
     "date": "2020 Nov 20",
-    "citation": "5(53)",
-    "fullCitation": "Pröbstel AK, Zhou X, Baumann R, Wischnewski S, Kutza M, Rojas OL, Sellrie K, Bischof A, Kim K, Ramesh A, Dandekar R, Greenfield AL, Schubert RD, Bisanz JE, Vistnes S, Khaleghi K, Landefeld J, Kirkish G, Liesche-Starnecker F, Ramaglia V, Singh S, Tran EB, Barba P, Zorn K, Oechtering J, Forsberg K, Shiow LR, Henry RG, Graves J, Cree BAC, Hauser SL, Kuhle J, Gelfand JM, Andersen PM, Schlegel J, Turnbaugh PJ, Seeberger PH, Gommerman JL, Wilson MR, Schirmer L, Baranzini SE. Gut microbiota-specific IgA+ B cells traffic to the CNS in active multiple sclerosis. Sci Immunol. 2020 Nov 20; 5(53).",
+    "citation": "5(53):eabc7191",
+    "fullCitation": "Pröbstel AK, Zhou X, Baumann R, Wischnewski S, Kutza M, Rojas OL, Sellrie K, Bischof A, Kim K, Ramesh A, Dandekar R, Greenfield AL, Schubert RD, Bisanz JE, Vistnes S, Khaleghi K, Landefeld J, Kirkish G, Liesche-Starnecker F, Ramaglia V, Singh S, Tran EB, Barba P, Zorn K, Oechtering J, Forsberg K, Shiow LR, Henry RG, Graves J, Cree BAC, Hauser SL, Kuhle J, Gelfand JM, Andersen PM, Schlegel J, Turnbaugh PJ, Seeberger PH, Gommerman JL, Wilson MR, Schirmer L, Baranzini SE. Gut microbiota-specific IgA+ B cells traffic to the CNS in active multiple sclerosis. Sci Immunol. 2020 Nov 20; 5(53):eabc7191.",
     "pmid": "33219152",
     "pmcid": null,
     "doi": null,
@@ -1606,8 +1704,8 @@
     "journalAbbrev": "Neurol Neuroimmunol Neuroinflamm",
     "year": 2020,
     "date": "2021 Jan",
-    "citation": "8(1)",
-    "fullCitation": "Harroud A, Richards JB, Baranzini SE. Mendelian randomization study shows no causal effects of serum urate levels on the risk of MS. Neurol Neuroimmunol Neuroinflamm. 2021 Jan; 8(1).",
+    "citation": "8(1):e920",
+    "fullCitation": "Harroud A, Richards JB, Baranzini SE. Mendelian randomization study shows no causal effects of serum urate levels on the risk of MS. Neurol Neuroimmunol Neuroinflamm. 2021 Jan; 8(1):e920.",
     "pmid": "33214142",
     "pmcid": null,
     "doi": null,
@@ -1634,9 +1732,9 @@
     "journalKey": "ann-clin-transl-neurol",
     "journalAbbrev": "Ann Clin Transl Neurol",
     "year": 2020,
-    "date": "2020 Oct 08",
-    "citation": null,
-    "fullCitation": "Naegelin Y, Saeuberli K, Schaedelin S, Dingsdale H, Magon S, Baranzini S, Amann M, Parmar K, Tsagkas C, Calabrese P, Penner IK, Kappos L, Barde YA. Levels of brain-derived neurotrophic factor in patients with multiple sclerosis. Ann Clin Transl Neurol. 2020 Oct 08.",
+    "date": "2020 Nov",
+    "citation": "7(11):2251-2261",
+    "fullCitation": "Naegelin Y, Saeuberli K, Schaedelin S, Dingsdale H, Magon S, Baranzini S, Amann M, Parmar K, Tsagkas C, Calabrese P, Penner IK, Kappos L, Barde YA. Levels of brain-derived neurotrophic factor in patients with multiple sclerosis. Ann Clin Transl Neurol. 2020 Nov; 7(11):2251-2261.",
     "pmid": "33031634",
     "pmcid": null,
     "doi": null,
@@ -1650,6 +1748,41 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/143479417"
+    }
+  },
+  {
+    "slug": "a-pathogenic-and-clonally-expanded-b-cell-transcriptome-in-active-multiple-sclerosis",
+    "route": "/publications/a-pathogenic-and-clonally-expanded-b-cell-transcriptome-in-active-multiple-sclerosis",
+    "legacy": null,
+    "title": "A pathogenic and clonally expanded B cell transcriptome in active multiple sclerosis.",
+    "authors": "Ramesh A, Schubert RD, Greenfield AL, Dandekar R, Loudermilk R, Sabatino JJ Jr, Koelzer MT, Tran EB, Koshal K, Kim K, Pröbstel AK, Banerji D, University of California, San Francisco MS-EPIC Team, Guo CY, Green AJ, Bove RM, DeRisi JL, Gelfand JM, Cree BAC, Zamvil SS, Baranzini SE, Hauser SL, Wilson MR",
+    "journal": "Proc Natl Acad Sci U S A",
+    "journalSlug": null,
+    "journalKey": "proc-natl-acad-sci-u-s-a",
+    "journalAbbrev": "Proc Natl Acad Sci U S A",
+    "year": 2020,
+    "date": "2020 Sep 15",
+    "citation": "117(37):22932-22943",
+    "fullCitation": "Ramesh A, Schubert RD, Greenfield AL, Dandekar R, Loudermilk R, Sabatino JJ Jr, Koelzer MT, Tran EB, Koshal K, Kim K, Pröbstel AK, Banerji D, University of California, San Francisco MS-EPIC Team, Guo CY, Green AJ, Bove RM, DeRisi JL, Gelfand JM, Cree BAC, Zamvil SS, Baranzini SE, Hauser SL, Wilson MR. A pathogenic and clonally expanded B cell transcriptome in active multiple sclerosis. Proc Natl Acad Sci U S A. 2020 Sep 15; 117(37):22932-22943.",
+    "pmid": "32859762",
+    "pmcid": "PMC7502747",
+    "doi": "10.1073/pnas.2008523117",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/32859762/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1073/pnas.2008523117"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Old-site profile publication list, 2026-12-01"
     }
   },
   {
@@ -1692,9 +1825,9 @@
     "journalKey": "j-immunol",
     "journalAbbrev": "J Immunol",
     "year": 2020,
-    "date": "2020 Jun 15",
-    "citation": null,
-    "fullCitation": "Clarke J, Yaqubi M, Futhey NC, Sedaghat S, Baufeld C, Blain M, Baranzini S, Butovsky O, Antel J, White JH, Healy LM. Vitamin D Regulates MerTK-Dependent Phagocytosis in Human Myeloid Cells. J Immunol. 2020 Jun 15.",
+    "date": "2020 Jul 15",
+    "citation": "205(2):398-406",
+    "fullCitation": "Clarke J, Yaqubi M, Futhey NC, Sedaghat S, Baufeld C, Blain M, Baranzini S, Butovsky O, Antel J, White JH, Healy LM. Vitamin D Regulates MerTK-Dependent Phagocytosis in Human Myeloid Cells. J Immunol. 2020 Jul 15; 205(2):398-406.",
     "pmid": "32540991",
     "pmcid": null,
     "doi": null,
@@ -1722,8 +1855,8 @@
     "journalAbbrev": "Neurol Neuroimmunol Neuroinflamm",
     "year": 2020,
     "date": "2020 Jul",
-    "citation": "7(4)",
-    "fullCitation": "Sádaba MC, Rothhammer V, Muñoz Ú, Sebal C, Escudero E, Kivisäkk P, Garcia Sanchez MI, Izquierdo G, Hauser SL, Baranzini SE, Oksenberg JR, Álvarez-Lafuente R, Bakshi R, Weiner HL, Quintana FJ. Serum antibodies to phosphatidylcholine in MS. Neurol Neuroimmunol Neuroinflamm. 2020 Jul; 7(4).",
+    "citation": "7(4):e765",
+    "fullCitation": "Sádaba MC, Rothhammer V, Muñoz Ú, Sebal C, Escudero E, Kivisäkk P, Garcia Sanchez MI, Izquierdo G, Hauser SL, Baranzini SE, Oksenberg JR, Álvarez-Lafuente R, Bakshi R, Weiner HL, Quintana FJ. Serum antibodies to phosphatidylcholine in MS. Neurol Neuroimmunol Neuroinflamm. 2020 Jul; 7(4):e765.",
     "pmid": "32518205",
     "pmcid": null,
     "doi": null,
@@ -1750,9 +1883,9 @@
     "journalKey": "multiple-sclerosis-houndmills-basingstoke-england",
     "journalAbbrev": "Mult Scler",
     "year": 2020,
-    "date": "2020 Jan 22",
-    "citation": "1352458519879303",
-    "fullCitation": "Mycko MP, Baranzini SE. microRNA and exosome profiling in multiple sclerosis. Mult Scler. 2020 Jan 22; 1352458519879303.",
+    "date": "2020 Apr",
+    "citation": "26(5):599-604",
+    "fullCitation": "Mycko MP, Baranzini SE. microRNA and exosome profiling in multiple sclerosis. Mult Scler. 2020 Apr; 26(5):599-604.",
     "pmid": "31965891",
     "pmcid": null,
     "doi": null,
@@ -1837,9 +1970,9 @@
     "journalKey": "brain",
     "journalAbbrev": "Brain",
     "year": 2019,
-    "date": "2019 Jul 09",
-    "citation": null,
-    "fullCitation": "Fitzgerald KC, Kim K, Smith MD, Aston SA, Fioravante N, Rothman AM, Krieger S, Cofield SS, Kimbrough DJ, Bhargava P, Saidha S, Whartenby KA, Green AJ, Mowry EM, Cutter GR, Lublin FD, Baranzini SE, De Jager PL, Calabresi PA. Early complement genes are associated with visual system degeneration in multiple sclerosis. Brain. 2019 Jul 09.",
+    "date": "2019 Sep 01",
+    "citation": "142(9):2722-2736",
+    "fullCitation": "Fitzgerald KC, Kim K, Smith MD, Aston SA, Fioravante N, Rothman AM, Krieger S, Cofield SS, Kimbrough DJ, Bhargava P, Saidha S, Whartenby KA, Green AJ, Mowry EM, Cutter GR, Lublin FD, Baranzini SE, De Jager PL, Calabresi PA. Early complement genes are associated with visual system degeneration in multiple sclerosis. Brain. 2019 Sep 01; 142(9):2722-2736.",
     "pmid": "31289819",
     "pmcid": null,
     "doi": null,
@@ -1866,9 +1999,9 @@
     "journalKey": "nat-neurosci",
     "journalAbbrev": "Nat Neurosci",
     "year": 2019,
-    "date": "2019 Apr 15",
-    "citation": null,
-    "fullCitation": "Niu J, Tsai HH, Hoi KK, Huang N, Yu G, Kim K, Baranzini SE, Xiao L, Chan JR, Fancy SPJ. Aberrant oligodendroglial-vascular interactions disrupt the blood-brain barrier, triggering CNS inflammation. Nat Neurosci. 2019 Apr 15.",
+    "date": "2019 May",
+    "citation": "22(5):709-718",
+    "fullCitation": "Niu J, Tsai HH, Hoi KK, Huang N, Yu G, Kim K, Baranzini SE, Xiao L, Chan JR, Fancy SPJ. Aberrant oligodendroglial-vascular interactions disrupt the blood-brain barrier, triggering CNS inflammation. Nat Neurosci. 2019 May; 22(5):709-718.",
     "pmid": "30988524",
     "pmcid": null,
     "doi": null,
@@ -1885,32 +2018,38 @@
     }
   },
   {
-    "slug": "recirculating-intestinal-iga-producing-cells-regulate-neuroinflammation-via-il-10",
-    "route": "/publications/recirculating-intestinal-iga-producing-cells-regulate-neuroinflammation-via-il-10",
-    "legacy": "/node/1376",
-    "title": "Recirculating Intestinal IgA-Producing Cells Regulate Neuroinflammation via IL-10.",
-    "authors": "Rojas OL, Pröbstel AK, Porfilio EA, Wang AA, Charabati M, Sun T, Lee DSW, Galicia G, Ramaglia V, Ward LA, Leung LYT, Najafi G, Khaleghi K, Garcillán B, Li A, Besla R, Naouar I, Cao EY, Chiaranunt P, Burrows K, Robinson HG, Allanach JR, Yam J, Luck H, Campbell DJ, Allman D, Brooks DG, Tomura M, Baumann R, Zamvil SS, Bar-Or A, Horwitz MS, Winer DA, Mortha A, Mackay F, Prat A, Osborne LC, Robbins C, Baranzini SE, Gommerman JL",
-    "journal": "Cell",
-    "journalSlug": null,
-    "journalKey": "cell",
-    "journalAbbrev": "Cell",
+    "slug": "silent-progression-in-disease-activity-free-relapsing-multiple-sclerosis",
+    "route": "/publications/silent-progression-in-disease-activity-free-relapsing-multiple-sclerosis",
+    "legacy": null,
+    "title": "Silent progression in disease activity-free relapsing multiple sclerosis.",
+    "authors": "University of California, San Francisco MS-EPIC Team, Cree BAC, Hollenbach JA, Bove R, Kirkish G, Sacco S, Caverzasi E, Bischof A, Gundel T, Zhu AH, Papinutto N, Stern WA, Bevan C, Romeo A, Goodin DS, Gelfand JM, Graves J, Green AJ, Wilson MR, Zamvil SS, Zhao C, Gomez R, Ragan NR, Rush GQ, Barba P, Santaniello A, Baranzini SE, Oksenberg JR, Henry RG, Hauser SL",
+    "journal": "Annals of neurology",
+    "journalSlug": "annals-of-neurology",
+    "journalKey": "annals-of-neurology",
+    "journalAbbrev": "Ann Neurol",
     "year": 2019,
-    "date": "2019 Apr 04",
-    "citation": "177(2):492-493",
-    "fullCitation": "Rojas OL, Pröbstel AK, Porfilio EA, Wang AA, Charabati M, Sun T, Lee DSW, Galicia G, Ramaglia V, Ward LA, Leung LYT, Najafi G, Khaleghi K, Garcillán B, Li A, Besla R, Naouar I, Cao EY, Chiaranunt P, Burrows K, Robinson HG, Allanach JR, Yam J, Luck H, Campbell DJ, Allman D, Brooks DG, Tomura M, Baumann R, Zamvil SS, Bar-Or A, Horwitz MS, Winer DA, Mortha A, Mackay F, Prat A, Osborne LC, Robbins C, Baranzini SE, Gommerman JL. Recirculating Intestinal IgA-Producing Cells Regulate Neuroinflammation via IL-10. Cell. 2019 Apr 04; 177(2):492-493.",
-    "pmid": "30951673",
-    "pmcid": null,
-    "doi": null,
+    "date": "2019 May",
+    "citation": "85(5):653-666",
+    "fullCitation": "University of California, San Francisco MS-EPIC Team, Cree BAC, Hollenbach JA, Bove R, Kirkish G, Sacco S, Caverzasi E, Bischof A, Gundel T, Zhu AH, Papinutto N, Stern WA, Bevan C, Romeo A, Goodin DS, Gelfand JM, Graves J, Green AJ, Wilson MR, Zamvil SS, Zhao C, Gomez R, Ragan NR, Rush GQ, Barba P, Santaniello A, Baranzini SE, Oksenberg JR, Henry RG, Hauser SL. Silent progression in disease activity-free relapsing multiple sclerosis. Ann Neurol. 2019 May; 85(5):653-666.",
+    "pmid": "30851128",
+    "pmcid": "PMC6518998",
+    "doi": "10.1002/ana.25463",
     "links": [
       {
         "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/30951673/"
+        "href": "https://pubmed.ncbi.nlm.nih.gov/30851128/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1002/ana.25463"
       }
     ],
     "abstract": null,
-    "people": [],
+    "people": [
+      "sergio-baranzini-phd"
+    ],
     "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/57849222"
+      "Source": "Old-site profile publication list, 2026-12-01"
     }
   },
   {
@@ -1982,9 +2121,9 @@
     "journalKey": "j-neurosci",
     "journalAbbrev": "J Neurosci",
     "year": 2019,
-    "date": "2019 Jan 29",
-    "citation": null,
-    "fullCitation": "Rankin KA, Mei F, Kim K, Shen YA, Mayoral SR, Desponts C, Lorrain DS, Green AJ, Baranzini SE, Chan JR, Bove R. Selective estrogen receptor modulators enhance CNS remyelination independent of estrogen receptors. J Neurosci. 2019 Jan 29.",
+    "date": "2019 Mar 20",
+    "citation": "39(12):2184-2194",
+    "fullCitation": "Rankin KA, Mei F, Kim K, Shen YA, Mayoral SR, Desponts C, Lorrain DS, Green AJ, Baranzini SE, Chan JR, Bove R. Selective estrogen receptor modulators enhance CNS remyelination independent of estrogen receptors. J Neurosci. 2019 Mar 20; 39(12):2184-2194.",
     "pmid": "30696729",
     "pmcid": null,
     "doi": null,
@@ -2040,9 +2179,9 @@
     "journalKey": "cell",
     "journalAbbrev": "Cell",
     "year": 2018,
-    "date": "2018 Dec 21",
-    "citation": null,
-    "fullCitation": "Rojas OL, Pröbstel AK, Porfilio EA, Wang AA, Charabati M, Sun T, Lee DSW, Galicia G, Ramaglia V, Ward LA, Leung LYT, Najafi G, Khaleghi K, Garcillán B, Li A, Besla R, Naouar I, Cao EY, Chiaranunt P, Burrows K, Robinson HG, Allanach JR, Yam J, Luck H, Campbell DJ, Allman D, Brooks DG, Tomura M, Baumann R, Zamvil SS, Bar-Or A, Horwitz MS, Winer DA, Mortha A, Mackay F, Prat A, Osborne LC, Robbins C, Baranzini SE, Gommerman JL. Recirculating Intestinal IgA-Producing Cells Regulate Neuroinflammation via IL-10. Cell. 2018 Dec 21.",
+    "date": "2019 Jan 24",
+    "citation": "176(3):610-624.e18",
+    "fullCitation": "Rojas OL, Pröbstel AK, Porfilio EA, Wang AA, Charabati M, Sun T, Lee DSW, Galicia G, Ramaglia V, Ward LA, Leung LYT, Najafi G, Khaleghi K, Garcillán B, Li A, Besla R, Naouar I, Cao EY, Chiaranunt P, Burrows K, Robinson HG, Allanach JR, Yam J, Luck H, Campbell DJ, Allman D, Brooks DG, Tomura M, Baumann R, Zamvil SS, Bar-Or A, Horwitz MS, Winer DA, Mortha A, Mackay F, Prat A, Osborne LC, Robbins C, Baranzini SE, Gommerman JL. Recirculating Intestinal IgA-Producing Cells Regulate Neuroinflammation via IL-10. Cell. 2019 Jan 24; 176(3):610-624.e18.",
     "pmid": "30612739",
     "pmcid": null,
     "doi": null,
@@ -2291,35 +2430,6 @@
     }
   },
   {
-    "slug": "correction-peroxisome-proliferator-activated-receptor-ppar-a-expression-in-t-cells-mediates",
-    "route": "/publications/correction-peroxisome-proliferator-activated-receptor-ppar-a-expression-in-t-cells-mediates",
-    "legacy": "/node/421",
-    "title": "Correction: Peroxisome proliferator-activated receptor (PPAR)a expression in T cells mediates gender differences in development of T cell-mediated autoimmunity.",
-    "authors": "Dunn SE, Ousman SS, Sobel RA, Zuniga L, Baranzini SE, Youssef S, Crowell A, Loh J, Oksenberg J, Steinman L",
-    "journal": "J Exp Med",
-    "journalSlug": null,
-    "journalKey": "j-exp-med",
-    "journalAbbrev": "J Exp Med",
-    "year": 2018,
-    "date": "2018 Jun 04",
-    "citation": "215(6):1765",
-    "fullCitation": "Dunn SE, Ousman SS, Sobel RA, Zuniga L, Baranzini SE, Youssef S, Crowell A, Loh J, Oksenberg J, Steinman L. Correction: Peroxisome proliferator-activated receptor (PPAR)a expression in T cells mediates gender differences in development of T cell-mediated autoimmunity. J Exp Med. 2018 Jun 04; 215(6):1765.",
-    "pmid": "29773642",
-    "pmcid": null,
-    "doi": null,
-    "links": [
-      {
-        "label": "PubMed",
-        "href": "https://pubmed.ncbi.nlm.nih.gov/29773642/"
-      }
-    ],
-    "abstract": null,
-    "people": [],
-    "extra": {
-      "Publication ID": "https://researcherprofiles.org/profile/11505476"
-    }
-  },
-  {
     "slug": "multiple-sclerosis",
     "route": "/publications/multiple-sclerosis",
     "legacy": "/node/426",
@@ -2388,9 +2498,9 @@
     "journalKey": "multiple-sclerosis-houndmills-basingstoke-england",
     "journalAbbrev": "Mult Scler",
     "year": 2018,
-    "date": "2018 Jan 01",
-    "citation": "1352458517747407",
-    "fullCitation": "Damotte V, Lizée A, Tremblay M, Agrawal A, Khankhanian P, Santaniello A, Gomez R, Lincoln R, Tang W, Chen T, Lee N, Villoslada P, Hollenbach JA, Bevan CD, Graves J, Bove R, Goodin DS, Green AJ, Baranzini SE, Cree BA, Henry RG, Hauser SL, Gelfand JM, Gourraud PA. Harnessing electronic medical records to advance research on multiple sclerosis. Mult Scler. 2018 Jan 01; 1352458517747407.",
+    "date": "2019 Mar",
+    "citation": "25(3):408-418",
+    "fullCitation": "Damotte V, Lizée A, Tremblay M, Agrawal A, Khankhanian P, Santaniello A, Gomez R, Lincoln R, Tang W, Chen T, Lee N, Villoslada P, Hollenbach JA, Bevan CD, Graves J, Bove R, Goodin DS, Green AJ, Baranzini SE, Cree BA, Henry RG, Hauser SL, Gelfand JM, Gourraud PA. Harnessing electronic medical records to advance research on multiple sclerosis. Mult Scler. 2019 Mar; 25(3):408-418.",
     "pmid": "29310490",
     "pmcid": null,
     "doi": null,
@@ -2534,8 +2644,8 @@
     "journalAbbrev": "Elife",
     "year": 2017,
     "date": "2017 09 22",
-    "citation": "6",
-    "fullCitation": "Himmelstein DS, Lizee A, Hessler C, Brueggeman L, Chen SL, Hadley D, Green A, Khankhanian P, Baranzini SE. Systematic integration of biomedical knowledge prioritizes drugs for repurposing. Elife. 2017 09 22; 6.",
+    "citation": "6:e26726",
+    "fullCitation": "Himmelstein DS, Lizee A, Hessler C, Brueggeman L, Chen SL, Hadley D, Green A, Khankhanian P, Baranzini SE. Systematic integration of biomedical knowledge prioritizes drugs for repurposing. Elife. 2017 09 22; 6:e26726.",
     "pmid": "28936969",
     "pmcid": null,
     "doi": null,
@@ -3796,6 +3906,41 @@
     "people": [],
     "extra": {
       "Publication ID": "https://researcherprofiles.org/profile/1172332"
+    }
+  },
+  {
+    "slug": "network-based-multiple-sclerosis-pathway-analysis-with-gwas-data-from-15-000",
+    "route": "/publications/network-based-multiple-sclerosis-pathway-analysis-with-gwas-data-from-15-000",
+    "legacy": null,
+    "title": "Network-based multiple sclerosis pathway analysis with GWAS data from 15,000 cases and 30,000 controls.",
+    "authors": "International Multiple Sclerosis Genetics Consortium",
+    "journal": "Am J Hum Genet",
+    "journalSlug": null,
+    "journalKey": "am-j-hum-genet",
+    "journalAbbrev": "Am J Hum Genet",
+    "year": 2013,
+    "date": "2013 Jun 06",
+    "citation": "92(6):854-65",
+    "fullCitation": "International Multiple Sclerosis Genetics Consortium. Network-based multiple sclerosis pathway analysis with GWAS data from 15,000 cases and 30,000 controls. Am J Hum Genet. 2013 Jun 06; 92(6):854-65.",
+    "pmid": "23731539",
+    "pmcid": "PMC3958952",
+    "doi": "10.1016/j.ajhg.2013.04.019",
+    "links": [
+      {
+        "label": "PubMed",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/23731539/"
+      },
+      {
+        "label": "doi.org",
+        "href": "https://doi.org/10.1016/j.ajhg.2013.04.019"
+      }
+    ],
+    "abstract": null,
+    "people": [
+      "sergio-baranzini-phd"
+    ],
+    "extra": {
+      "Source": "Old-site profile publication list, 2026-12-01"
     }
   },
   {

@@ -30,12 +30,9 @@
   margin-top: var(--space-5);
 }
 
-/* The lab's network figure: white artwork resting on a quiet fill, no caption. */
+/* The lab's network diagram (native SVG): its domain zones are the fills, so no frame here. */
 .home-page__figure {
   margin-top: var(--space-7);
-  padding: clamp(12px, 2.4vw, 32px);
-  border-radius: var(--r-surface);
-  background: var(--fill);
 }
 
 /* ── Sidebar ───────────────────────────────────────────── */

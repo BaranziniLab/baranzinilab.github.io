@@ -12,7 +12,7 @@
 }
 
 .portrait--circle {
-  border-radius: var(--r-full);
+  border-radius: var(--r-element); /* "circle" avatars are rounded squares: the site uses no circles */
 }
 
 .portrait__img {
