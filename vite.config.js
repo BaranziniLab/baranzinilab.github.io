@@ -3,8 +3,9 @@ import { dirname, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// BASE_PATH lets the same build deploy to a GitHub Pages project site,
-// e.g. BASE_PATH=/baranzini-lab-website/ npm run build. Defaults to '/'.
+// The site is served at the root of https://baranzinilab.github.io/, so the base is '/'.
+// BASE_PATH lets the same build deploy under a sub-path instead (e.g. a project site:
+// BASE_PATH=/some-repo/ npm run build).
 const base = process.env.BASE_PATH || '/';
 
 // Every route the site knows, read from the data: static pages, every detail page,
@@ -55,6 +56,11 @@ function spaFallback() {
 export default defineConfig({
   base,
   plugins: [react(), spaFallback()],
+  // The repo also holds package documentation sites (pkoi/, tkoi/) that the deploy publishes
+  // as they are. Only index.html is the app's entry, so the dependency scanner ignores them.
+  optimizeDeps: {
+    entries: ['index.html'],
+  },
   build: {
     // Data files (publications, people) are imported as JSON; keep the warning
     // threshold realistic for a content site rather than silencing it entirely.

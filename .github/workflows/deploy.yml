@@ -27,10 +27,20 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # A project site is served from /<repo>/; the router and every asset path read BASE_PATH.
+      # An organization site (<org>.github.io) is served from the root; a project site from /<repo>/.
+      # The router and every asset path read BASE_PATH.
       - run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+          BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
+      # The repo also hosts package documentation that other projects publish into it
+      # (pkoi/ from the pkoi package; tkoi/ from the tkoi repo's former docs deploy).
+      # Copy them into the site unchanged so https://baranzinilab.github.io/pkoi/ keeps working.
+      - name: Publish package documentation folders
+        run: |
+          for d in pkoi tkoi; do
+            if [ -d "$d" ]; then cp -R "$d" "dist/$d"; fi
+          done
+          find dist -name .DS_Store -delete
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
