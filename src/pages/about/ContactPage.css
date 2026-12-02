@@ -3,7 +3,7 @@
 
 /* One stack at every width, card then rows across the whole main column. Side by side the details
    ended ~300px above the sidebar on desktop; stacked they run level with it (the sidebar starts at
-   the title, sidebarStart="title") and read in the order a visitor needs them: where, then how. */
+   the title) and read in the order a visitor needs them: where, then how. */
 .contact-page__details {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

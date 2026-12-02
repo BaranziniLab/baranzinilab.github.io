@@ -137,9 +137,6 @@ export default function PublicationPage() {
         // to 641px (the full title takes a line or two of its own at 1024 and 768); phones add an ellipsis.
         { label: truncate(pub.title, 64) },
       ]}
-      // The sidebar starts level with the kicker/H1 block, so its top is the same on every
-      // publication (and every news story) whatever the title's length.
-      sidebarStart="title"
       className="publication-page"
     >
       {pub.authors ? (

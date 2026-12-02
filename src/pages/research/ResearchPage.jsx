@@ -5,9 +5,11 @@ import { parseArticle } from './researchContent.js';
 import { ArticleBlocks, ArticleSection } from './ResearchArticle.jsx';
 
 /**
- * /research (Overview), laid out as on the original site: lead, the full-width hero photo, then the
+ * /research (Overview), laid out as on the original site: lead, the hero photo, then the
  * overview's Genetics / Immunology / Bioinformatics sections, each ending in its "Learn More" button
- * to the topic page. The section's pages are also in the sidebar (chips below 1024px).
+ * to the topic page. The section's pages are also in the sidebar (chips below 1024px), which starts
+ * level with the H1, so the hero is main-column width: 2:1 there (21:8 would leave a 217px strip at
+ * 1024px), 3:2 on phones.
  */
 export default function ResearchPage() {
   const page = pages['/research'];
@@ -26,7 +28,7 @@ export default function ResearchPage() {
             alt={hero.alt || ''}
             width={hero.width}
             height={hero.height}
-            ratio="21/8"
+            ratio="2/1"
             ratioSm="3/2"
             position="center 22%"
             rounded="surface"

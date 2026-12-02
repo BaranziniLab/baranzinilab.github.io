@@ -7,7 +7,7 @@ Biorouter design language (minimal, calm, precise), set in a National Geographic
 - **Font:** Figtree (self-hosted, `@fontsource-variable/figtree`), the closest open-license match to
   National Geographic's proprietary Geograph. Never reference National Geographic's font files.
 - **Living reference:** `/design` renders every component below with sample content
-  (`/design?layout=long` and `/design?layout=title` show the PageLayout variants).
+  (`/design?layout=long` and `/design?layout=content` show the PageLayout variants).
 
 ```
 src/
@@ -167,14 +167,14 @@ and `RouteAnnouncer`.
 import { PageLayout, Prose, Img } from '../../components';
 import pages from '../../data/pages.json';
 
-export default function AboutPage() {
-  const page = pages['/about'];
+export default function ResearchPage() {
+  const page = pages['/research'];
   return (
     <PageLayout
       title={page.title}
       lead={page.lead}
-      hero={page.heroImage && <Img src={page.heroImage.src} alt={page.heroImage.alt} ratio="21/8" ratioSm="3/2" rounded="surface" eager />}
-      className="about-page"
+      hero={page.heroImage && <Img src={page.heroImage.src} alt={page.heroImage.alt} ratio="2/1" ratioSm="3/2" rounded="surface" eager />}
+      className="research-page"
     >
       <Prose html={page.html} />
     </PageLayout>
@@ -182,10 +182,21 @@ export default function AboutPage() {
 }
 ```
 
-Renders: breadcrumbs → kicker → H1 (+ optional muted second line) → lead → (chip row < 1024px) →
-optional hero → main column + sidebar. It sets `document.title` to "<title> | Baranzini Lab".
-A string title wraps after slashes in the H1 and the breadcrumbs ("Immunology/Microbiology"), so pages
-no longer need their own `slashBreaks` for it.
+Renders: breadcrumbs, then two columns. The main column opens with kicker → H1 (+ optional muted
+second line) → lead → (chip row < 1024px) → optional hero → the page's content; the sidebar starts
+level with the kicker/H1 block. **That is the site's standard: the sidebar starts at the same height on
+every page that has one**, whatever the title's length or what sits under it. With `sidebar={false}`
+(/search) the header runs the full measure above the content. It sets `document.title`
+to "<title> | Baranzini Lab". A string title wraps after slashes in the H1 and the breadcrumbs
+("Immunology/Microbiology"), so pages no longer need their own `slashBreaks` for it.
+
+- **Spacing:** the content starts 48px under the last header element (lead, chip row or hero), 32px at
+  ≤ 640px, the same rhythm as the body under the header with `sidebarStart="content"`.
+- **Hero:** main-column width (828px at 1440, ~570px at 1024), so use a ratio that holds up in a
+  column, not a banner: `2/1` (/research, /resources), `16/9` (/collaborators), with `ratioSm="3/2"` on
+  phones. A full-measure `21/8` banner belongs only to the `sidebarStart="content"` opt-out.
+- **Below 1024px** the layout is one column: heading, chip row, hero, content, then the sidebar's
+  remaining blocks (the section nav is replaced by the chip row), so both modes stack identically there.
 
 | Prop | Default | Meaning |
 |---|---|---|
@@ -197,12 +208,12 @@ no longer need their own `slashBreaks` for it.
 | `lead` | – | Intro paragraph(s), 20/30 |
 | `breadcrumbs` | auto | `[{ label, to }]` to override; `false` hides. Auto: Home › Section › (section page) › Title |
 | `section` | from URL | Force a section key |
-| `hero` | – | Node between header and columns, full measure (use `<Img eager …/>`) |
+| `hero` | – | Node under the title and lead, main-column width (use `<Img eager …/>`); full measure, between the header and the columns, with `sidebarStart="content"` |
 | `headerAside` | – | Node right of the H1 (e.g. a `Button`) |
 | `sidebar` | `true` | `true` = SectionNav + Support + Join; `false` = full width; node = custom sidebar |
 | `sidebarBefore` / `sidebarAfter` | – | Extra blocks around Support/Join (e.g. `LatestNewsBlock`) |
 | `sidebarOmit` | – | Default-sidebar blocks to leave out: array of `'nav'` · `'support'` · `'join'` (e.g. `['join']` on /openings, which is itself the list of positions). /contact prints no support section of its own (the old giving appeal is left out), so it keeps the sidebar's "Support Our Work" |
-| `sidebarStart` | `'content'` | `'title'` starts the sidebar level with the kicker/H1, as on the original site; the H1, lead, chips and hero then sit in the main column (the hero is main-column width) |
+| `sidebarStart` | `'title'` | `'title'` starts the sidebar level with the kicker/H1, as on the original site; the H1, lead, chips and hero sit in the main column. `'content'` is an opt-out that no site page uses (`/design?layout=content` shows it): the header and hero run the full measure and the sidebar starts level with the content, so its top moves with the title's length. Don't pass `'title'`, it is the default |
 | `sidebarRule` | `'auto'` | Below 1024px the stacked sidebar starts with a hairline. `'auto'` drops it (and its padding) when the main column ends with a `RowList`, whose last row already draws one; `true` keeps it, `false` always drops it |
 | `subnav` | `true` | `false` hides the < 1024px chip row |
 | `className` | – | Your page block name (e.g. `team-page`) |
@@ -211,7 +222,7 @@ no longer need their own `slashBreaks` for it.
 <PageLayout title={pub.title} titleSize="long">…</PageLayout>          // automatic above 70 characters anyway
 <PageLayout title="Openings" sidebarOmit={['join']}>…</PageLayout>     // the page lists the positions itself
 <PageLayout title="Lab Team" sidebarRule={false}>…</PageLayout>        // stacked sidebar without its top rule
-<PageLayout title="Genetics" lead={lead} sidebarStart="title">…</PageLayout>
+<PageLayout title="…" sidebarStart="content">…</PageLayout>            // opt-out: full-measure header, sidebar from the content
 ```
 
 Rules: one H1 per page (PageLayout's). Sections inside the main column use `SectionHeader` (h2).

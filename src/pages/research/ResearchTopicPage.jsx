@@ -28,10 +28,8 @@ export default function ResearchTopicPage() {
   const prev = index >= 0 && count > 1 ? pagesInSection[(index - 1 + count) % count] : null;
   const next = index >= 0 && count > 2 ? pagesInSection[(index + 1) % count] : null;
 
-  // sidebarStart="title": the sidebar starts level with the kicker, beside the H1 and lead, as on
-  // the original site (no empty band to the right of a long lead).
   return (
-    <PageLayout title={page.title} lead={page.lead || undefined} sidebarStart="title" className="topic-page">
+    <PageLayout title={page.title} lead={page.lead || undefined} className="topic-page">
       <article className="research-article topic-page__article" aria-label={page.title}>
         {article.intro.length ? (
           <div className="research-article__flow topic-page__intro">

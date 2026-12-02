@@ -185,7 +185,7 @@ export default function PublicationsPage() {
   return (
     <PageLayout
       title="Publications"
-      docTitle={journal ? `${journalLabel(journal.name)} · Publications` : 'Publications'}
+      docTitle={`${journal ? `${journalLabel(journal.name)} · Publications` : 'Publications'}${page > 1 ? `, page ${page}` : ''}`}
       className="publications-page"
     >
       <div className="publications-page__main">

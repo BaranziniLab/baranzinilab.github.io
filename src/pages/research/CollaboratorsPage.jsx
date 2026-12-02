@@ -71,7 +71,6 @@ function Block({ block }) {
 /**
  * /collaborators: lead and the group photo, then the collaborating groups as link rows
  * (pages['/collaborators'].blocks, placed before or after the page HTML per blocksPosition).
- * The sidebar starts beside the title, so the short page reads as one block.
  */
 export default function CollaboratorsPage() {
   const page = pages['/collaborators'];
@@ -84,7 +83,6 @@ export default function CollaboratorsPage() {
     <PageLayout
       title={page.title}
       lead={page.lead}
-      sidebarStart="title"
       className="collab-page"
       hero={
         photo ? (

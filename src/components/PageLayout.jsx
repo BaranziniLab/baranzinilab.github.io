@@ -35,17 +35,18 @@ function autoCrumbs(pathname, section, title) {
 const LONG_TITLE_CHARS = 70;
 
 /**
- * The inner-page template: breadcrumbs, kicker, H1 (optionally two-tone), lead, optional hero,
- * then a main column (~2/3) and a sidebar (~1/3). Below 1024px the sidebar moves under the
- * content and the section's pages become a chip row under the title.
+ * The inner-page template: breadcrumbs, then a main column (~2/3) that opens with the kicker,
+ * H1 (optionally two-tone), lead and optional hero, and a sidebar (~1/3) that starts level with
+ * the kicker/H1, as on the original site. Below 1024px the sidebar moves under the content and
+ * the section's pages become a chip row under the title.
  *
  * <PageLayout title="Genetics" lead="…">…</PageLayout>
  * <PageLayout title="Lab Team" sidebarBefore={<LatestNewsBlock items={…} />}>…</PageLayout>
- * <PageLayout title="Publications" sidebar={false}>…</PageLayout>          full width
- * <PageLayout title="About Us" hero={<Img src=… alt=… ratio="21/9" eager />}>…</PageLayout>
+ * <PageLayout title="Search" sidebar={false}>…</PageLayout>                full width
+ * <PageLayout title="Research" hero={<Img src=… alt=… ratio="2/1" eager />}>…</PageLayout>
  * <PageLayout title={pub.title} titleSize="long">…</PageLayout>             150-character title
  * <PageLayout title="Openings" sidebarOmit={['join']}>…</PageLayout>        page lists the positions itself
- * <PageLayout title="Genetics" lead="…" sidebarStart="title">…</PageLayout> sidebar beside the title
+ * <PageLayout title="…" sidebarStart="content">…</PageLayout>              opt-out: sidebar under the header
  *
  * Props
  *   title         H1 (string or node). Also the document title unless docTitle is given.
@@ -59,16 +60,16 @@ const LONG_TITLE_CHARS = 70;
  *   lead          intro paragraph under the H1 (string or node)
  *   breadcrumbs   array of { label, to } to override the automatic trail; false hides it
  *   section       section key override ('about' | 'people' | 'research' | 'collaborators' | 'resources' | 'news-events')
- *   hero          node rendered between the header and the columns (e.g. <Img eager …/>): full measure,
- *                 or main-column width with sidebarStart="title"
+ *   hero          node rendered under the title and lead (e.g. <Img eager …/>): main-column width,
+ *                 or the full measure between the header and the columns with sidebarStart="content"
  *   headerAside   node at the right of the H1 row (e.g. a Button); wraps under it on phones
  *   sidebar       true (default sidebar) | false (full width) | node (replaces the sidebar)
  *   sidebarBefore node(s) inserted after the section nav, before "Support Our Work"
  *   sidebarAfter  node(s) appended after "Join Our Team"
  *   sidebarOmit   default-sidebar blocks to leave out: array of 'nav' | 'support' | 'join'
- *   sidebarStart  'content' (default: the sidebar starts level with the content, under the header)
- *                 | 'title' (the sidebar starts level with the kicker/H1, as on the original site;
- *                 the H1, lead, chips and hero sit in the main column)
+ *   sidebarStart  'title' (default: the sidebar starts level with the kicker/H1, as on the original
+ *                 site; the H1, lead, chips and hero sit in the main column) | 'content' (opt-out:
+ *                 the header and hero run the full measure and the sidebar starts level with the content)
  *   sidebarRule   below 1024px the stacked sidebar starts with a hairline. 'auto' (default) drops it
  *                 when the main column already ends with a RowList's hairline; true | false force it.
  *   subnav        false hides the chip row of section pages shown below 1024px
@@ -89,7 +90,7 @@ export function PageLayout({
   sidebarBefore,
   sidebarAfter,
   sidebarOmit,
-  sidebarStart = 'content',
+  sidebarStart = 'title',
   sidebarRule = 'auto',
   subnav = true,
   className = '',
@@ -110,7 +111,7 @@ export function PageLayout({
   const current = currentChild(section, pathname);
   const showChips = hasSidebar && subnav && section?.children?.length > 1;
   const long = titleSize === 'long' || (titleSize === 'auto' && titleText.length > LONG_TITLE_CHARS);
-  const startAtTitle = hasSidebar && sidebarStart === 'title';
+  const startAtTitle = hasSidebar && sidebarStart !== 'content';
 
   const rootClass = [
     'page-layout',

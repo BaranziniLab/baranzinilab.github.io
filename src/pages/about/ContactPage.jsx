@@ -97,7 +97,6 @@ export default function ContactPage() {
       breadcrumbs={toCrumbs(page.breadcrumbs)}
       sidebarOmit={ownsSupport ? ['support'] : undefined}
       sidebarRule={false}
-      sidebarStart="title"
       className="contact-page"
     >
       <div className="contact-page__details">

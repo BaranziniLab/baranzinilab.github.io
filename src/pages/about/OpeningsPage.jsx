@@ -56,14 +56,12 @@ export default function OpeningsPage() {
   ) : null;
 
   // The page is the openings list, so the sidebar's "Join Our Team" card (two of these same rows)
-  // is left out. sidebarStart="title" lines the sidebar up with the H1, as on the other About Us
-  // pages, so the short list and the sidebar end close together instead of the sidebar running on.
+  // is left out.
   return (
     <PageLayout
       title={page.title}
       lead={page.lead}
       breadcrumbs={toCrumbs(page.breadcrumbs)}
-      sidebarStart="title"
       sidebarOmit={['join']}
       className="openings-page"
     >

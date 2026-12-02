@@ -101,7 +101,7 @@ export default function AlumniPage() {
   return (
     // A single page of results ends on the list's own hairline, so the stacked sidebar (< 1024px)
     // drops its rule; above the pagination it keeps it.
-    <PageLayout title="Alumni" className="alumni-page" sidebarRule={pageCount > 1 || !pageItems.length ? 'auto' : false}>
+    <PageLayout title="Alumni" docTitle={page > 1 ? `Alumni, page ${page}` : 'Alumni'} className="alumni-page" sidebarRule={pageCount > 1 || !pageItems.length ? 'auto' : false}>
       <div className="alumni-page__tools">
         <SearchField
           mode="filter"

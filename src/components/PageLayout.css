@@ -104,8 +104,10 @@
   min-width: 0;
 }
 
-/* sidebarStart="title": header = breadcrumbs only; the H1, lead, chips and hero open the main
-   column, and the sidebar starts level with the kicker. */
+/* sidebarStart="title" (the default): header = breadcrumbs only; the H1, lead, chips and hero open
+   the main column, and the sidebar starts level with the kicker (the aside's top margin is the
+   heading's). The content starts as far under them as the body does under the header with
+   sidebarStart="content": 48px, 32px on phones. */
 .page-layout--start-title .page-layout__body {
   margin-top: 0;
 }
@@ -168,6 +170,10 @@
   .page-layout:not(.page-layout--rule)
     .page-layout__main:has(> :last-child > :last-child > :last-child > :last-child > .row-list:last-child)
     + .page-layout__aside,
+  /* sidebarStart="title" wraps the page's children in .page-layout__content: one level deeper. */
+  .page-layout:not(.page-layout--rule)
+    .page-layout__main:has(> :last-child > :last-child > :last-child > :last-child > :last-child > .row-list:last-child)
+    + .page-layout__aside,
   .page-layout--no-rule .page-layout__aside {
     padding-top: 0;
     border-top: 0;
@@ -188,7 +194,8 @@
     line-height: 28px;
   }
 
-  .page-layout__body {
+  .page-layout__body,
+  .page-layout--start-title .page-layout__content {
     margin-top: var(--space-6);
   }
 

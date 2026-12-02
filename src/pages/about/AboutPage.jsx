@@ -35,13 +35,10 @@ export default function AboutPage() {
   const { intro, heading, links, after } = useMemo(() => splitMembership(page.html), [page.html]);
 
   return (
-    // sidebarStart="title", as on /openings and /contact: the About Us nav stays in one place while
-    // moving between the section's pages.
     <PageLayout
       title={page.title}
       lead={page.lead}
       breadcrumbs={toCrumbs(page.breadcrumbs)}
-      sidebarStart="title"
       className="about-page"
     >
       {intro ? <Prose html={intro} measure className="about-page__intro" /> : null}

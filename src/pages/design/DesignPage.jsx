@@ -32,7 +32,8 @@ import './DesignPage.css';
 
 // Living reference for the design system (route /design, not linked from the nav).
 // Uses sample content only, so it never depends on the data files.
-// ?layout=long shows PageLayout's long-title size; ?layout=title starts the sidebar at the title.
+// ?layout=long shows PageLayout's long-title size; ?layout=content shows the sidebarStart="content"
+// opt-out (full-measure header and hero, the sidebar level with the content).
 
 const SWATCHES = [
   ['--navy', '#052049'],
@@ -171,6 +172,7 @@ export default function DesignPage() {
   const { page, pageCount, pageItems } = usePagination(FAKE, 10);
   const [params] = useSearchParams();
   const layout = params.get('layout');
+  const contentStart = layout === 'content';
 
   return (
     <PageLayout
@@ -179,17 +181,21 @@ export default function DesignPage() {
       docTitle="Design system"
       kicker="Reference"
       lead="Every token and component of the Baranzini Lab site on one page. Page code should look like the examples here."
-      sidebarStart={layout === 'title' ? 'title' : 'content'}
+      sidebarStart={contentStart ? 'content' : undefined}
       hero={
         <Img
           src="/images/home/baranzini-home6.jpg"
           alt="Two researchers talking at a lab bench"
-          ratio="21/8"
+          ratio={contentStart ? '21/8' : '2/1'}
           ratioSm="3/2"
           rounded="surface"
           position="center 30%"
           eager
-          caption="The hero slot: a full-measure image with a clean caption, between the title and the columns."
+          caption={
+            contentStart
+              ? 'The hero slot with sidebarStart="content": a full-measure image between the title and the columns.'
+              : 'The hero slot: a main-column image with a clean caption, under the title and lead, beside the sidebar.'
+          }
         />
       }
       sidebarBefore={
@@ -433,19 +439,19 @@ export default function DesignPage() {
       <section className="page-section">
         <SectionHeader title="Page template" description="PageLayout options. The links below re-render this page with each one." />
         <ChipRow label="PageLayout variants">
-          <Chip to="/design" active={!layout}>
+          <Chip to="/design" active={layout !== 'long' && !contentStart}>
             Default
           </Chip>
           <Chip to="/design?layout=long" active={layout === 'long'}>
             Long title
           </Chip>
-          <Chip to="/design?layout=title" active={layout === 'title'}>
-            Sidebar from the title
+          <Chip to="/design?layout=content" active={contentStart}>
+            Sidebar from the content
           </Chip>
         </ChipRow>
-        <Code>{`<PageLayout title={pub.title} titleSize="long">            // auto above 70 characters
-<PageLayout title="Contact Us" sidebarOmit={['support']}>   // 'nav' | 'support' | 'join'
-<PageLayout title="Genetics" sidebarStart="title">          // sidebar level with the H1
+        <Code>{`<PageLayout title={pub.title} titleSize="long">             // auto above 70 characters
+<PageLayout title="Openings" sidebarOmit={['join']}>        // 'nav' | 'support' | 'join'
+<PageLayout … sidebarStart="content">                       // opt-out: sidebar from the content
 <PageLayout … sidebarRule={false}>                          // stacked sidebar without its top rule`}</Code>
         <div className="design-page__gap design-page__crumbs">
           <Breadcrumbs

@@ -115,9 +115,10 @@ export default function ResourcesPage() {
       kicker={kicker}
       lead={page.lead || undefined}
       className="resources-page"
+      // Main-column width beside the sidebar: 2:1 keeps nearly all of the 1055 x 495 network image.
       hero={
         hero?.src ? (
-          <Img src={hero.src} alt={hero.alt ?? ''} ratio="21/8" ratioSm="3/2" rounded="surface" eager />
+          <Img src={hero.src} alt={hero.alt ?? ''} ratio="2/1" ratioSm="3/2" rounded="surface" eager />
         ) : null
       }
     >

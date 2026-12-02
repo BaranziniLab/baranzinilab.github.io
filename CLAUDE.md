@@ -43,5 +43,10 @@ Sergio Baranzini's Google Scholar profile, sorted by date, is the reference for 
 
 - Include only actual published, peer-reviewed work: journal articles, reviews, commentaries and award lectures published in journals, and book chapters.
 - Exclude preprints (arXiv, bioRxiv, medRxiv, Research Square), unpublished documents, meeting and supplement abstracts, patents, and workshop or assembly abstracts.
-- Resolve metadata from PubMed (E-utilities) or Crossref, never from Scholar's truncated rows, and keep the existing entry format (authors as "Surname AB", dates as "2026 Oct 26").
-- The procedure and the merge script are in `scripts/publications/README.md`. Stage, dry-run, merge, then check /publications and /people/sergio-baranzini-phd.
+- Errata are not publications either. The list is cleaned regularly: a published version replaces its preprint, and every removal leaves a redirect in `src/data/legacy-redirects.json` (published version, else the corrected article, else /publications).
+- Resolve metadata from PubMed (E-utilities) or Crossref, never from Scholar's truncated rows, and keep the existing entry format (authors as "Surname AB", dates as "2026 Oct 26"). Fields a source doesn't give stay null; never invent metadata. NCBI calls send only `tool=baranzini-lab-website`.
+- Don't hand-edit publications.json, journals.json, people.json or legacy-redirects.json for these changes. Use the standard-library scripts in `scripts/publications/` (each takes `--dry-run` and `--data-dir`), in this order:
+  1. `python3 -I scripts/publications/audit_publications.py -o corr.json`, review it, then `python3 -I scripts/publications/apply_corrections.py corr.json`
+  2. `python3 -I scripts/publications/check_scholar.py scholar.txt` (Scholar rows pasted as "year | title | venue"), then `resolve_publications.py --ids ids.txt --source "Google Scholar cross-reference, YYYY-MM-DD" -o new.json`, then `add_publications.py new.json`
+- Lab members' PubMed names are in `scripts/publications/members.json`; update it when people.json changes. Full procedure: `scripts/publications/README.md`.
+- After changes: check /publications, the changed /publications/<slug> pages, old URLs that should redirect, and /people/sergio-baranzini-phd; then run `npm run build`.
