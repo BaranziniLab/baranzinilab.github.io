@@ -12,7 +12,7 @@ const isPhoto = (src = '') => /\.jpe?g(\?|#|$)/i.test(src);
 
 /**
  * The home hero: a large image on the left, a navy panel on the right (stacked below 960px),
- * and the original site's teal block under the panel.
+ * and the original site's teal block set into the panel's bottom-left edge, flush with the image.
  *
  * - No autoplay. Prev/next buttons, ArrowLeft/ArrowRight while focus is inside, swipe on touch.
  * - Images crossfade (--dur-slow, --ease); text fades out quickly and the next one fades in.

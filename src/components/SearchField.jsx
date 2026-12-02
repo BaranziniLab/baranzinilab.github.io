@@ -1,7 +1,11 @@
 import { useEffect, useId, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useMediaQuery } from '../lib/useMediaQuery.js';
 import { Icon } from './Icon.jsx';
 import './SearchField.css';
+
+// The phone breakpoint (DESIGN.md: "≤ 640"), where placeholderSm replaces a long hint.
+const SM_QUERY = '(max-width: 640px)';
 
 /**
  * Site search box. Submitting navigates to /search?q=… (or calls onSearch if given).
@@ -13,8 +17,10 @@ import './SearchField.css';
  *
  * Props: mode ('search' | 'filter'), size ('sm' 38px | 'md' 40px | 'lg' 52px), label ('Search this
  * site'; visually hidden; pass false when a <Field htmlFor={id}> labels it), placeholder,
- * defaultValue, value + onChange(value) (controlled), onSearch(q), autoFocus, id, className;
+ * placeholderSm (a shorter hint used at ≤ 640px, where a long one would not fit), defaultValue,
+ * value + onChange(value) (controlled), onSearch(q), autoFocus, id, className;
  * other props (aria-controls, aria-describedby, name …) go on the <input>.
+ * A hint that still does not fit (enlarged text, zoom) ends in an ellipsis, never mid-word.
  *
  * mode="filter": no form, no submit button, never navigates. Typing calls onChange(value); Escape
  * clears the field (onChange('')); Enter calls onSearch(q) if given. The search icon is decoration.
@@ -27,6 +33,7 @@ export function SearchField({
   size = 'sm',
   label = 'Search this site',
   placeholder = 'Search…',
+  placeholderSm,
   defaultValue = '',
   value,
   onChange,
@@ -43,6 +50,8 @@ export function SearchField({
   const filter = mode === 'filter';
   const [inner, setInner] = useState(defaultValue);
   const current = controlled ? value : inner;
+  const small = useMediaQuery(placeholderSm ? SM_QUERY : null);
+  const hint = small && placeholderSm ? placeholderSm : placeholder;
 
   useEffect(() => {
     if (!controlled) setInner(defaultValue);
@@ -82,7 +91,7 @@ export function SearchField({
       name={filter ? undefined : 'q'}
       autoComplete="off"
       enterKeyHint={filter ? 'done' : 'search'}
-      placeholder={placeholder}
+      placeholder={hint}
       value={current}
       autoFocus={autoFocus}
       {...rest}

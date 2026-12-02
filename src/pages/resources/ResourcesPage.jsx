@@ -1,8 +1,17 @@
 import { Button, Img, PageLayout, Prose } from '../../components';
+import { currentChild, sectionForPath } from '../../lib';
 import pages from '../../data/pages.json';
 import './ResourcesPage.css';
 
 const page = pages['/resources'];
+
+/**
+ * The kicker every sibling page carries above its H1. The default (the section name, "Resources")
+ * would repeat this page's own title, so PageLayout hides it; this page's label in the section's
+ * menu (site.json: "Overview") takes its place, so the H1 sits where it does on /publications.
+ */
+const navLabel = currentChild(sectionForPath('/resources'), '/resources')?.label;
+const kicker = navLabel && navLabel.toLowerCase() !== String(page.title).toLowerCase() ? navLabel : undefined;
 
 /** Anchor id for a tool title: "Domain Knowledge Score (DKS)" -> "domain-knowledge-score-dks". */
 function anchorFor(title) {
@@ -103,6 +112,7 @@ export default function ResourcesPage() {
   return (
     <PageLayout
       title={page.title}
+      kicker={kicker}
       lead={page.lead || undefined}
       className="resources-page"
       hero={

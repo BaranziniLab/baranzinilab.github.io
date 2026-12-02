@@ -1,25 +1,13 @@
-/* /contact: the address on a fill card beside phone / fax / email rows, then any further page
+/* /contact: the address on a fill card above the phone / fax / email rows, then any further page
    sections (the old giving appeal is left out; the sidebar shows "Support Our Work"). */
 
-/* The grid answers to the main column's width (which depends on the sidebar), not the viewport. */
+/* One stack at every width, card then rows across the whole main column. Side by side the details
+   ended ~300px above the sidebar on desktop; stacked they run level with it (the sidebar starts at
+   the title, sidebarStart="title") and read in the order a visitor needs them: where, then how. */
 .contact-page__details {
-  container-type: inline-size;
-}
-
-.contact-page__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
-  align-items: start;
-}
-
-/* Side by side once the address fits on the card at its natural width beside ~260px of rows. */
-@container (min-width: 660px) {
-  .contact-page__grid {
-    grid-template-columns: minmax(0, max-content) minmax(260px, 1fr);
-    align-items: stretch;
-    gap: var(--space-6);
-  }
 }
 
 .contact-page__kicker {

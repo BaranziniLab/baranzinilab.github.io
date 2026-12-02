@@ -4,6 +4,7 @@
 //   wider-than-viewport   elements poking out of the viewport (not clipped by a scroller)
 //   overlapping-text      two unrelated visible text boxes intersecting by more than 2px
 //   clipped-text          text cut off by overflow:hidden/clip (no ellipsis, no line-clamp)
+//   clipped-placeholder   an input's placeholder wider than its content box, with no text-overflow: ellipsis
 //   broken-image          a visible <img> that failed to load
 //   small-tap-target      targets under 24x24px without 24px clear space (only at widths <= 480)
 //   console-error / page-error

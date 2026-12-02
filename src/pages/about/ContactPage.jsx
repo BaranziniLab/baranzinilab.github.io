@@ -97,40 +97,39 @@ export default function ContactPage() {
       breadcrumbs={toCrumbs(page.breadcrumbs)}
       sidebarOmit={ownsSupport ? ['support'] : undefined}
       sidebarRule={false}
+      sidebarStart="title"
       className="contact-page"
     >
       <div className="contact-page__details">
-        <div className="contact-page__grid">
-          {address.length ? (
-            <Card padding="lg" className="contact-page__visit">
-              <Kicker as="h2" className="contact-page__kicker">
-                Address
-              </Kicker>
-              <address className="contact-page__address">
-                {address.map((line, i) => (
-                  <span key={`${line}-${i}`} className="contact-page__address-line">
-                    {line}
-                  </span>
-                ))}
-              </address>
-            </Card>
-          ) : null}
-
-          {lines.length ? (
-            <RowList density="compact" className="contact-page__lines" aria-label="Phone, fax and email">
-              {lines.map((line) => (
-                <Row
-                  key={line.key}
-                  eyebrow={line.label}
-                  titleAs="p"
-                  title={line.value}
-                  to={line.href}
-                  className="contact-page__line"
-                />
+        {address.length ? (
+          <Card padding="lg" className="contact-page__visit">
+            <Kicker as="h2" className="contact-page__kicker">
+              Address
+            </Kicker>
+            <address className="contact-page__address">
+              {address.map((line, i) => (
+                <span key={`${line}-${i}`} className="contact-page__address-line">
+                  {line}
+                </span>
               ))}
-            </RowList>
-          ) : null}
-        </div>
+            </address>
+          </Card>
+        ) : null}
+
+        {lines.length ? (
+          <RowList density="compact" className="contact-page__lines" aria-label="Phone, fax and email">
+            {lines.map((line) => (
+              <Row
+                key={line.key}
+                eyebrow={line.label}
+                titleAs="p"
+                title={line.value}
+                to={line.href}
+                className="contact-page__line"
+              />
+            ))}
+          </RowList>
+        ) : null}
       </div>
 
       {parsed.sections.map((section, i) => {

@@ -21,6 +21,41 @@ export function surnameKey(name) {
 }
 
 /**
+ * Bios the old CMS stored one sentence per line (`<p>line<br/>line<br/>…</p>`, e.g. Braian
+ * Peetoom's) render as one dense block. Give each line its own paragraph at render time, so the
+ * bio takes the site's paragraph rhythm; the words and their order are unchanged. Only `<br>`
+ * elements that sit directly in a `<p>` are split (a break inside a link or emphasis is left as
+ * is), and bios without breaks come back untouched.
+ */
+export function paragraphsFromLineBreaks(html) {
+  const source = String(html || '');
+  if (!/<br\b/i.test(source) || typeof document === 'undefined') return source;
+  const tpl = document.createElement('template');
+  tpl.innerHTML = source;
+  tpl.content.querySelectorAll('p').forEach((p) => {
+    if (![...p.children].some((el) => el.tagName === 'BR')) return;
+    const runs = [[]];
+    [...p.childNodes].forEach((node) => {
+      if (node.nodeName === 'BR') runs.push([]);
+      else runs[runs.length - 1].push(node);
+    });
+    const paras = runs
+      .filter((run) => run.some((node) => node.nodeType !== Node.TEXT_NODE || node.textContent.trim()))
+      .map((run) => {
+        const para = p.cloneNode(false);
+        para.append(...run);
+        // Trim the whitespace the line break left at either end of the new paragraph.
+        const { firstChild, lastChild } = para;
+        if (firstChild?.nodeType === Node.TEXT_NODE) firstChild.textContent = firstChild.textContent.replace(/^\s+/, '');
+        if (lastChild?.nodeType === Node.TEXT_NODE) lastChild.textContent = lastChild.textContent.replace(/\s+$/, '');
+        return para;
+      });
+    p.replaceWith(...paras);
+  });
+  return tpl.innerHTML;
+}
+
+/**
  * Square-crop framing for the few photos whose face sits off-centre or small in the original
  * picture (the team list and the profile both show them as 1:1 headshots). `position` is the
  * crop's object-position; `zoom` scales the cropped photo about `origin` (a point in the square)

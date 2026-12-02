@@ -67,10 +67,13 @@ export default function NewsArticlePage() {
   const links = linksOutsideBody(item);
 
   return (
+    // sidebarStart="title", as on publication pages: the sidebar starts level with the kicker on
+    // every story, whatever the length of its title (one line or three).
     <PageLayout
       title={item.title}
       titleSize={titleSizeFor(item.title)}
       kicker="News"
+      sidebarStart="title"
       className="news-article-page"
       lead={
         <p className="news-article__meta">

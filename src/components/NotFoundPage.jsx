@@ -27,7 +27,12 @@ export function NotFoundPage() {
       className="not-found-page"
     >
       <div className="not-found-page__search">
-        <SearchField size="lg" label="Search the Baranzini Lab site" placeholder="Search people, research, publications…" />
+        <SearchField
+          size="lg"
+          label="Search the Baranzini Lab site"
+          placeholder="Search people, research, publications…"
+          placeholderSm="Search the site"
+        />
       </div>
       <div className="cluster not-found-page__actions">
         <Button to="/">Go to the home page</Button>

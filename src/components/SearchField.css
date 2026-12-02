@@ -33,11 +33,15 @@
   color: var(--ink);
   outline: none;
   appearance: none;
+  /* A hint (or value) wider than the field ends in an ellipsis instead of being cut mid-word.
+     Long hints also pass placeholderSm, a short form for phones. */
+  text-overflow: ellipsis;
 }
 
 .search-field__input::placeholder {
   color: var(--subtle);
   opacity: 1;
+  text-overflow: ellipsis;
 }
 
 .search-field__input::-webkit-search-decoration {

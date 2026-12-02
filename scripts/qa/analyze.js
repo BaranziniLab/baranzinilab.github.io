@@ -215,6 +215,40 @@ export function analyzePage(opts) {
     }
   }
 
+  // 4b. Placeholders cut off: a single-line field whose placeholder is wider than the input's
+  //     content box and that has no text-overflow: ellipsis (on the input or its ::placeholder)
+  //     shows a hint chopped mid-word ("Search people, research, publicatic"). Checked whether or
+  //     not the field currently has a value, since clearing it brings the placeholder back.
+  const PLACEHOLDER_TYPES = new Set(['text', 'search', 'email', 'url', 'tel', 'password', 'number']);
+  const measureCtx = document.createElement('canvas').getContext('2d');
+  const transformText = (text, t) => {
+    if (t === 'uppercase') return text.toUpperCase();
+    if (t === 'lowercase') return text.toLowerCase();
+    if (t === 'capitalize') return text.replace(/(^|\s)(\S)/g, (m, s, c) => s + c.toUpperCase());
+    return text;
+  };
+  for (const el of document.querySelectorAll('input[placeholder]')) {
+    if (!PLACEHOLDER_TYPES.has((el.getAttribute('type') || 'text').toLowerCase())) continue;
+    const hint = el.getAttribute('placeholder').trim();
+    if (!hint || !visible(el) || ignored(el) || el.closest('[inert]')) continue;
+    const cs = getComputedStyle(el);
+    const ps = getComputedStyle(el, '::placeholder');
+    if (cs.textOverflow === 'ellipsis' || ps.textOverflow === 'ellipsis') continue;
+    const box = el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    if (box <= 0) continue;
+    measureCtx.font = [ps.fontStyle, ps.fontWeight, ps.fontSize, ps.fontFamily].join(' ');
+    measureCtx.letterSpacing = ps.letterSpacing === 'normal' ? '0px' : ps.letterSpacing;
+    const width = measureCtx.measureText(transformText(hint, ps.textTransform)).width;
+    if (width > box + 1) {
+      issues.push({
+        type: 'clipped-placeholder',
+        element: describe(el),
+        detail: `placeholder needs ${Math.round(width)}px, content box is ${Math.round(box)}px, no ellipsis${el.value ? ' (hidden while the field has a value)' : ''}`,
+        text: hint.slice(0, 60),
+      });
+    }
+  }
+
   // 5. Broken images that are still visible.
   for (const img of document.images) {
     if (!img.getAttribute('src')) continue;

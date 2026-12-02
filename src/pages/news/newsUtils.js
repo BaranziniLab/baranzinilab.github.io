@@ -66,8 +66,9 @@ export function thumbFor(item) {
 
 /**
  * Stories whose list image is not the story's own picture, so the article page must not show it
- * as its lead figure. The old /node/1651 article showed Adil's photo (adil_harroud_1.jpg, now a
- * 404 on the old site); the MS Virtual 2020 logo appeared only as its thumbnail on the /news list.
+ * as its lead figure. The old /node/1651 article showed Adil's photo (adil_harroud_1.jpg, recovered
+ * and now in the story's own HTML); the MS Virtual 2020 logo appeared only as its thumbnail on the
+ * /news list.
  */
 const LIST_ONLY_IMAGE = new Set(['adil-harround-was-recognized-as-best-young-presenter-at-actrims']);
 

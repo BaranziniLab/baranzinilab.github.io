@@ -3,6 +3,7 @@ import { PageLayout, Prose, NotFoundPage, SmartLink, Icon } from '../../componen
 import people from '../../data/people.json';
 import PersonPublications from './PersonPublications.jsx';
 import PersonPortrait from './PersonPortrait.jsx';
+import { paragraphsFromLineBreaks } from './peopleUtils.js';
 import './PersonPage.css';
 
 // Route /people/:slug (original /people/<slug>): portrait with position and contact facts beside it,
@@ -78,7 +79,9 @@ export default function PersonPage() {
         </div>
       </div>
 
-      {person.bioHtml ? <Prose html={person.bioHtml} measure className="person-page__bio" /> : null}
+      {person.bioHtml ? (
+        <Prose html={paragraphsFromLineBreaks(person.bioHtml)} measure className="person-page__bio" />
+      ) : null}
 
       {pubCount ? <PersonPublications person={person} /> : null}
     </PageLayout>

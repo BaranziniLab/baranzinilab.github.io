@@ -44,7 +44,7 @@ const LONG_TITLE_CHARS = 70;
  * <PageLayout title="Publications" sidebar={false}>…</PageLayout>          full width
  * <PageLayout title="About Us" hero={<Img src=… alt=… ratio="21/9" eager />}>…</PageLayout>
  * <PageLayout title={pub.title} titleSize="long">…</PageLayout>             150-character title
- * <PageLayout title="Contact Us" sidebarOmit={['support']}>…</PageLayout>  page shows its own "Support"
+ * <PageLayout title="Openings" sidebarOmit={['join']}>…</PageLayout>        page lists the positions itself
  * <PageLayout title="Genetics" lead="…" sidebarStart="title">…</PageLayout> sidebar beside the title
  *
  * Props

@@ -122,7 +122,7 @@ Use `font-variant-numeric: tabular-nums` (`.num`) for years, counts, page number
 | < 1024 (`max-width: 1023px`) | Sidebar moves under the content (cards in 2 columns); section pages become a chip row under the H1 |
 | < 960 (`max-width: 959px`) | Header becomes one 60px row: wordmark, search link, 44px menu button → full-height menu panel |
 | ≤ 720 | UCSF bar shows logo + 3 compact links (university name is visually hidden) |
-| ≤ 640 | Rows stack their aside (unless `asideInline`); thumbnails shrink to 88px; sidebar cards 1 column; `ratioSm` applies; the current breadcrumb truncates to one line |
+| ≤ 640 | Rows stack their aside (unless `asideInline`); thumbnails shrink to 88px; sidebar cards 1 column; `ratioSm` and `placeholderSm` apply; the current breadcrumb truncates to one line |
 | ≤ 560 | Footer one column |
 
 Write media queries with these numbers (`max-width: 1023px`, `959px`, `640px`).
@@ -147,7 +147,9 @@ and `RouteAnnouncer`.
   ArrowUp/Down/Home/End move inside; Escape or an outside click closes and returns focus. Active section
   = teal 3px underline; current page in a menu = teal rail.
 - **MobileNav (< 960px):** full-width panel under the header: search, accordion sections (current one
-  open), UCSF links. Closes on navigation, Escape, or resizing to desktop. Locks page scroll, and while
+  open), UCSF links. Everything stays inside the page gutter: the current section's 3px teal bar
+  stands on the gutter line, over its sub-links' 1px rail, and its label steps in to line up with
+  the sub-link labels. Closes on navigation, Escape, or resizing to desktop. Locks page scroll, and while
   open everything in the shell outside the header (skip link, UCSF bar, `<main>`, footer) is `inert`, so
   Tab cycles through the header row and the panel only.
 - **Footer:** navy; "Baranzini Lab at UCSF" + tagline; Visit (address, verbatim from the original
@@ -199,7 +201,7 @@ no longer need their own `slashBreaks` for it.
 | `headerAside` | – | Node right of the H1 (e.g. a `Button`) |
 | `sidebar` | `true` | `true` = SectionNav + Support + Join; `false` = full width; node = custom sidebar |
 | `sidebarBefore` / `sidebarAfter` | – | Extra blocks around Support/Join (e.g. `LatestNewsBlock`) |
-| `sidebarOmit` | – | Default-sidebar blocks to leave out: array of `'nav'` · `'support'` · `'join'` (e.g. `['support']` on /contact, which prints its own "Support Our Work") |
+| `sidebarOmit` | – | Default-sidebar blocks to leave out: array of `'nav'` · `'support'` · `'join'` (e.g. `['join']` on /openings, which is itself the list of positions). /contact prints no support section of its own (the old giving appeal is left out), so it keeps the sidebar's "Support Our Work" |
 | `sidebarStart` | `'content'` | `'title'` starts the sidebar level with the kicker/H1, as on the original site; the H1, lead, chips and hero then sit in the main column (the hero is main-column width) |
 | `sidebarRule` | `'auto'` | Below 1024px the stacked sidebar starts with a hairline. `'auto'` drops it (and its padding) when the main column ends with a `RowList`, whose last row already draws one; `true` keeps it, `false` always drops it |
 | `subnav` | `true` | `false` hides the < 1024px chip row |
@@ -207,7 +209,8 @@ no longer need their own `slashBreaks` for it.
 
 ```jsx
 <PageLayout title={pub.title} titleSize="long">…</PageLayout>          // automatic above 70 characters anyway
-<PageLayout title="Contact Us" sidebarOmit={['support']} sidebarRule={false}>…</PageLayout>
+<PageLayout title="Openings" sidebarOmit={['join']}>…</PageLayout>     // the page lists the positions itself
+<PageLayout title="Lab Team" sidebarRule={false}>…</PageLayout>        // stacked sidebar without its top rule
 <PageLayout title="Genetics" lead={lead} sidebarStart="title">…</PageLayout>
 ```
 
@@ -337,8 +340,16 @@ ellipsis after 7 pages, scrolls `#main` into view on change. Props: `param` ('pa
 `<SearchField />` (header size) · `<SearchField size="lg" value={q} onChange={setQ} onSearch={run} />`.
 Without `onSearch` it navigates to `/search?q=`. Props: `mode` ('search' | 'filter'), `size` ('sm' 38px |
 'md' 40px | 'lg' 52px), `label` (visually hidden; `false` when a `<Field htmlFor>` labels it),
-`placeholder`, `defaultValue`, `value`/`onChange(value)`, `onSearch`, `autoFocus`, `id`; other props
-(`aria-controls`, `aria-describedby`, …) go on the input.
+`placeholder`, `placeholderSm` (a short form of the hint used at ≤ 640px), `defaultValue`,
+`value`/`onChange(value)`, `onSearch`, `autoFocus`, `id`; other props (`aria-controls`,
+`aria-describedby`, …) go on the input.
+
+**Hints fit or end in an ellipsis.** The input (and its `::placeholder`) has `text-overflow: ellipsis`,
+so a hint never stops mid-word. A hint longer than about 20 characters on a `size="lg"` field also
+passes `placeholderSm`, since a phone leaves the input only 190–330px:
+```jsx
+<SearchField size="lg" placeholder="Search people, research, publications…" placeholderSm="Search the site" />
+```
 
 **Filter mode** (in-page list filters): no form, no submit button, never navigates; typing calls
 `onChange(value)`, Escape clears it (`onChange('')`), Enter calls `onSearch(q)` if given; a decorative
@@ -399,7 +410,8 @@ Blocks set `--control-ground: var(--paper)` like Card. Labels wrap after slashes
 - `NotFoundPage` — render it from a detail page when the slug is unknown (`if (!item) return <NotFoundPage />`).
 
 ### Hooks and helpers (`src/lib`)
-`useDocumentTitle(title)`, `sectionForPath(pathname)`, `sectionByKey(key)`, `currentChild(section, pathname)`,
+`useDocumentTitle(title)`, `useMediaQuery(query)` (true while a CSS media query matches),
+`sectionForPath(pathname)`, `sectionByKey(key)`, `currentChild(section, pathname)`,
 `site` (site.json), `asset(path)`, `isExternal(href)`, `toInternal(href)`, `stripHtml(html)`,
 `truncate(text, n)`, `initials(name)`, `fold(text)` (accent-insensitive compare), `formatDate('2026-04-27')`
 → "April 27, 2026", `titleFromSlug(slug)`, `slashBreaks(text)` (a `<wbr>` after every "/" so
@@ -471,7 +483,9 @@ npm run qa:layout -- --routes / --widths 390 --action menu      # check the open
 ```
 Reports, per route × width: `horizontal-overflow`, `wider-than-viewport`, `overlapping-text` (unrelated
 visible text boxes intersecting > 2px; text hidden under an opaque layer is ignored), `clipped-text`
-(overflow hidden/clip without ellipsis or line-clamp), `broken-image`, `small-tap-target` (< 24px
+(overflow hidden/clip without ellipsis or line-clamp), `clipped-placeholder` (an input's placeholder
+wider than its content box with no `text-overflow: ellipsis`, checked even while the field has a
+value), `broken-image`, `small-tap-target` (< 24px
 without 24px clearance, widths ≤ 480; inline links in sentences exempt), `console-error`, `page-error`,
 `http-error` (≥ 400), `missing-asset` (an image/font/script answered with the SPA page = file missing),
 `request-failed`, and with `--redirects` the legacy redirects in `routes.json`. `--json -` prints the JSON

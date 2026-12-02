@@ -80,10 +80,16 @@
   text-decoration: none;
 }
 
+/* The active section's teal bar stands on the page gutter, on the same line as its sub-links' rail
+   (never out in the gutter), and its label steps in to line up with the sub-link labels. */
+.mobile-nav__section.is-active > .mobile-nav__top {
+  padding-left: calc(var(--space-4) + 1px);
+}
+
 .mobile-nav__section.is-active > .mobile-nav__top::before {
   content: '';
   position: absolute;
-  left: -14px;
+  left: 0;
   top: 16px;
   bottom: 16px;
   width: 3px;
@@ -133,10 +139,11 @@
   font-weight: var(--fw-semibold);
 }
 
+/* Over the 1px rail, flush with the gutter: -1px reaches back across the link's left border. */
 .mobile-nav__link.is-current::before {
   content: '';
   position: absolute;
-  left: -2px;
+  left: -1px;
   top: 10px;
   bottom: 10px;
   width: 3px;

@@ -56,6 +56,21 @@
   margin-bottom: var(--space-5);
 }
 
+/* A photo set into the story as a <figure> (Adil's portrait in the ACTRIMS story, where the
+   original article put it) is shown at a portrait's size at the text's left edge, not stretched
+   across the column; Prose keeps its 12px radius. Wide figures and banners are plain images in
+   the data and keep the column's width. */
+.news-article__body figure img {
+  max-width: min(100%, 360px);
+  margin-inline: 0;
+}
+
+@media (max-width: 640px) {
+  .news-article__body figure img {
+    max-width: min(100%, 240px);
+  }
+}
+
 .news-article__links {
   margin-top: var(--space-7);
 }
