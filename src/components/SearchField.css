@@ -80,6 +80,20 @@
   height: 36px;
 }
 
+.search-field--md .search-field__box {
+  height: var(--h-cta);
+}
+
+.search-field--md .search-field__input {
+  padding: 0 0 0 12px;
+  font-size: var(--fs-md);
+}
+
+.search-field--md .search-field__submit {
+  width: 40px;
+  height: 38px;
+}
+
 .search-field--lg .search-field__box {
   height: 52px;
 }
@@ -92,4 +106,25 @@
 .search-field--lg .search-field__submit {
   width: 52px;
   height: 50px;
+}
+
+/* ── Filter mode: a decorative icon at the left, no submit button ── */
+.search-field__icon {
+  flex: none;
+  margin-left: 12px;
+  color: var(--subtle);
+  pointer-events: none;
+}
+
+.search-field--filter .search-field__input {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.search-field--filter.search-field--lg .search-field__icon {
+  margin-left: 18px;
+}
+
+.search-field--filter.search-field--lg .search-field__input {
+  padding-left: 12px;
 }

@@ -1,0 +1,60 @@
+.select {
+  position: relative;
+  min-width: 0;
+}
+
+.select__el {
+  display: block;
+  width: 100%;
+  height: var(--h-cta);
+  padding: 0 36px 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--r-element);
+  background: var(--control-ground, var(--fill));
+  color: var(--ink);
+  font-size: var(--fs-md);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.select__el:hover {
+  background: var(--control-hover, var(--fill-strong));
+}
+
+/* Focus: the same surface shift and firm edge as SearchField; keyboard focus adds the cyan ring. */
+.select__el:focus {
+  background: var(--paper);
+  border-color: var(--blue);
+}
+
+.select__el:focus-visible {
+  border-radius: var(--r-element);
+}
+
+.select__el:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select__icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.select--sm .select__el {
+  height: var(--h-control);
+  padding: 0 30px 0 10px;
+  font-size: var(--fs-sm);
+}
+
+.select--sm .select__icon {
+  right: 10px;
+}

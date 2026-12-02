@@ -1,7 +1,6 @@
-/* /openings: the open positions as hairline rows; linked ones carry an arrow. */
+/* /openings: the open positions as hairline rows; linked ones carry a trailing arrow. */
 
 .openings-page__intro {
-  max-width: var(--measure-prose);
   margin-bottom: var(--space-6);
 }
 
@@ -10,14 +9,10 @@
   margin-bottom: 0;
 }
 
-.openings-page__nowrap {
-  white-space: nowrap;
-}
-
+/* The arrow sits level with the title's first line and nudges on hover. */
 .openings-page__arrow {
-  display: inline-block;
-  margin-left: 8px;
-  vertical-align: -2px;
+  display: block;
+  margin-top: 4px;
   color: var(--teal-dark);
   transition: transform var(--dur-fast) var(--ease);
 }

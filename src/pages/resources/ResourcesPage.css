@@ -67,6 +67,11 @@
   max-width: 360px;
 }
 
+/* A logo (bolt4jr's Neo4j wordmark) is a mark, not a figure: it stays small in either layout. */
+.resources-page__tool-media.resources-page__tool-media--logo {
+  max-width: 220px;
+}
+
 .resources-page__tool-body {
   grid-area: body;
   min-width: 0;

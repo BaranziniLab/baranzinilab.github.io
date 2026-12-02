@@ -30,7 +30,7 @@ function displayMaxWidth(figure) {
 }
 
 /** Link text with a trailing icon that never wraps onto a line of its own. */
-export function TrailingIcon({ text, icon }) {
+function TrailingIcon({ text, icon }) {
   const value = String(text ?? '');
   const at = value.lastIndexOf(' ');
   const head = at > 0 ? value.slice(0, at + 1) : '';
@@ -63,7 +63,7 @@ export function ResearchFigure({ figure, fallbackAlt = '' }) {
       height={figure.height}
       rounded="element"
       frame={false}
-      imgClassName="research-figure__img"
+      blend
       onError={() => setFailed(true)}
     />
   );
@@ -81,24 +81,43 @@ export function ResearchFigure({ figure, fallbackAlt = '' }) {
           )}
         </div>
       </div>
-      {caption ? <Prose as="figcaption" size="sm" html={caption} className="research-figure__caption" /> : null}
+      {caption ? <Prose as="figcaption" size="sm" measure="narrow" html={caption} className="research-figure__caption" /> : null}
     </figure>
   );
 }
 
-/** Consecutive figures: small ones sit 2- or 3-up when there is room, others stack full width. */
+/** A portrait figure: clearly taller than it is wide. */
+function isTallFigure(figure) {
+  return Boolean(figure.width && figure.height && figure.height > figure.width * 1.2);
+}
+
+/**
+ * Consecutive figures. Small ones sit two to a row when there is room, never three, so labels in
+ * low-resolution plots stay readable. Three small figures with one tall one at either end are laid
+ * out as on the original Genetics page: the tall figure fills one column and the other two stack in
+ * the other (reading order is kept). Large figures stack at the column width.
+ */
 export function FigureGroup({ items, fallbackAlt }) {
+  const render = (figure) => <ResearchFigure key={figure.src} figure={figure} fallbackAlt={fallbackAlt} />;
   if (items.length > 1 && items.every(isSmallFigure)) {
-    const cols = Math.min(items.length, 3);
-    return (
-      <div className={`research-figures research-figures--${cols}`}>
-        {items.map((figure) => (
-          <ResearchFigure key={figure.src} figure={figure} fallbackAlt={fallbackAlt} />
-        ))}
-      </div>
-    );
+    const tall = items.filter(isTallFigure);
+    const last = items.length - 1;
+    if (items.length === 3 && tall.length === 1 && (items[0] === tall[0] || items[last] === tall[0])) {
+      const rest = items.filter((figure) => figure !== tall[0]);
+      const columns = items[0] === tall[0] ? [[tall[0]], rest] : [rest, [tall[0]]];
+      return (
+        <div className="research-figures research-figures--columns">
+          {columns.map((column) => (
+            <div key={column[0].src} className="research-figures__col">
+              {column.map(render)}
+            </div>
+          ))}
+        </div>
+      );
+    }
+    return <div className="research-figures research-figures--2">{items.map(render)}</div>;
   }
-  return items.map((figure) => <ResearchFigure key={figure.src} figure={figure} fallbackAlt={fallbackAlt} />);
+  return items.map(render);
 }
 
 function HeadingText({ text, href }) {
@@ -112,13 +131,16 @@ function HeadingText({ text, href }) {
   );
 }
 
-/** Renders parsed blocks (see researchContent.js) in order. */
-export function ArticleBlocks({ blocks, fallbackAlt, context }) {
+/**
+ * Renders parsed blocks (see researchContent.js) in order. ctaVariant styles the "Learn More"
+ * links: 'ghost' (default) or 'primary' (the light-blue button of the original overview page).
+ */
+export function ArticleBlocks({ blocks, fallbackAlt, context, ctaVariant = 'ghost' }) {
   return blocks.map((block, i) => {
     const key = `${block.type}-${i}`;
     switch (block.type) {
       case 'prose':
-        return <Prose key={key} html={block.html} className="research-article__prose" />;
+        return <Prose key={key} html={block.html} measure="narrow" />;
       case 'subhead': {
         const Tag = `h${block.level || 3}`;
         return (
@@ -134,7 +156,7 @@ export function ArticleBlocks({ blocks, fallbackAlt, context }) {
       case 'cta':
         return (
           <p key={key} className="research-article__cta">
-            <Button variant="ghost" to={block.href}>
+            <Button variant={ctaVariant} arrow to={block.href}>
               {block.label}
               {context ? <span className="sr-only"> about {context}</span> : null}
             </Button>
@@ -147,12 +169,17 @@ export function ArticleBlocks({ blocks, fallbackAlt, context }) {
 }
 
 /** An h2 section: section rule + title, then its blocks. */
-export function ArticleSection({ section, fallbackAlt }) {
+export function ArticleSection({ section, fallbackAlt, ctaVariant }) {
   return (
     <section className="research-article__section" aria-labelledby={section.id}>
       <SectionHeader as="h2" id={section.id} variant="title" title={<HeadingText text={section.text} href={section.href} />} />
       <div className="research-article__flow">
-        <ArticleBlocks blocks={section.blocks} fallbackAlt={fallbackAlt ?? section.text} context={section.text} />
+        <ArticleBlocks
+          blocks={section.blocks}
+          fallbackAlt={fallbackAlt ?? section.text}
+          context={section.text}
+          ctaVariant={ctaVariant}
+        />
       </div>
     </section>
   );

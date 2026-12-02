@@ -16,11 +16,13 @@
 .card--wash-blue {
   background: var(--wash-blue);
   --control-ground: var(--paper);
+  --control-hover: var(--fill);
 }
 
 .card--wash-teal {
   background: var(--wash-teal);
   --control-ground: var(--paper);
+  --control-hover: var(--fill);
 }
 
 .card--paper {
@@ -58,14 +60,17 @@
   margin-bottom: 0;
 }
 
-.card h2,
-.card h3 {
+/* Card typography for plain, unclassed headings and paragraphs placed straight in the card.
+   Anything with a class (a Kicker, a Row, a page's own element) keeps its own styles, and nested
+   components (Prose, lists) are left alone. */
+.card > h2:not([class]),
+.card > h3:not([class]) {
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
   margin-bottom: var(--space-2);
 }
 
-.card p {
+.card > p:not([class]) {
   color: var(--muted);
   font-size: var(--fs-md);
   line-height: var(--lh-md);

@@ -26,10 +26,6 @@
   margin-bottom: var(--space-4);
 }
 
-.home-page__headline {
-  max-width: 24ch;
-}
-
 .home-page__prose {
   margin-top: var(--space-5);
 }
@@ -54,10 +50,6 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-
-.home-research__cta {
-  margin-top: var(--space-4);
 }
 
 @media (max-width: 1240px) {

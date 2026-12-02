@@ -13,6 +13,9 @@
   border: 1px solid transparent;
   border-radius: var(--r-container);
   background: var(--fill);
+  /* a fill never sits on a fill: controls inside rest on the page colour */
+  --control-ground: var(--paper);
+  --control-hover: var(--fill-strong);
 }
 
 .sidebar-card__text {
@@ -28,6 +31,11 @@
 
 .sidebar-card__more {
   margin-top: var(--space-3);
+}
+
+/* A solid button (ctaVariant 'primary' | 'secondary') gets a little more air than a text link. */
+.sidebar-card__more--button {
+  margin-top: var(--space-4);
 }
 
 /* ── Section nav ─────────────────────────────────────── */

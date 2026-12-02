@@ -11,6 +11,8 @@ import './Card.css';
  * Props: as ('div'), to | href (makes the card a link), tone ('fill' | 'wash-blue' | 'wash-teal' | 'paper'),
  * padding ('sm' 16 | 'md' 24 | 'lg' 32), className.
  * A card never sits inside a card. Controls inside a card rest on --paper.
+ * Bare <h2>/<h3>/<p> children get card typography (17px title, 14px muted text); elements with a
+ * class (a Kicker, a page's own element) and nested components keep their own styles.
  */
 export function Card({ as: Tag = 'div', to, href, tone = 'fill', padding = 'md', className = '', children, ...rest }) {
   const target = to ?? href;

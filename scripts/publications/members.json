@@ -1,0 +1,18 @@
+{
+  "_comment": "PubMed-style author names of CURRENT lab members -> people.json slug. resolve_publications.py adds the slug to a new entry's \"people\" when the name is in the author list or the PubMed collaborator (investigator) list. Names under \"confirm\" are common surnames: the resolver only prints a reminder, and you add the slug by hand when the paper is clearly from the lab. Update this file when people.json changes.",
+  "authors": {
+    "Baranzini SE": "sergio-baranzini-phd",
+    "Baranzini S": "sergio-baranzini-phd",
+    "Bellucci G": "gianmarco-bellucci-md",
+    "Giron H": "hope-giron-bsba",
+    "Gu W": "wanjun-gu",
+    "Ladabaum I": "ilan-ladabaum",
+    "Peetoom B": "braian-peetoom-md",
+    "Sánchez-Sanz A": "alicia-sanchez-sanz-phd",
+    "Sanchez-Sanz A": "alicia-sanchez-sanz-phd",
+    "Sanchez Sanz A": "alicia-sanchez-sanz-phd"
+  },
+  "confirm": {
+    "Sun Y": "yihui-sun"
+  }
+}

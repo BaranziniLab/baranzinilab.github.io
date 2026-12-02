@@ -4,6 +4,9 @@
   border-radius: var(--r-container);
   background: var(--fill);
   text-align: center;
+  /* a fill never sits on a fill: a secondary button, chip or field inside rests on the page colour */
+  --control-ground: var(--paper);
+  --control-hover: var(--fill-strong);
 }
 
 .empty-state__icon {

@@ -176,6 +176,24 @@
     margin-top: var(--space-2);
   }
 
+  /* asideInline: a small trailing icon/arrow/year stays at the right of the body. */
+  .row--aside-inline {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'body aside';
+    column-gap: var(--space-3);
+  }
+
+  .row--aside-inline.row--thumb-sm,
+  .row--aside-inline.row--thumb-md,
+  .row--aside-inline.row--thumb-lg {
+    grid-template-columns: var(--row-thumb-w) minmax(0, 1fr) auto;
+    grid-template-areas: 'thumb body aside';
+  }
+
+  .row--aside-inline .row__aside:not(:empty) {
+    margin-top: 0;
+  }
+
   .row::before {
     inset: 4px calc(-1 * var(--space-2));
   }

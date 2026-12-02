@@ -1,13 +1,6 @@
 // Small helpers shared by the People pages (team, profile, alumni). Page-local on purpose.
 import { fold } from '../../lib/text.js';
 
-/** "M_Neurology" (the old CMS taxonomy term) -> "Neurology". */
-export function departmentOf(person) {
-  if (person.department) return person.department;
-  if (person.departmentRaw) return String(person.departmentRaw).replace(/^[A-Z]_/, '').replace(/_/g, ' ');
-  return null;
-}
-
 /**
  * The team-page teaser. The old site cut some teasers mid-sentence; mark the cut with an
  * ellipsis so a fully shown teaser never ends abruptly.

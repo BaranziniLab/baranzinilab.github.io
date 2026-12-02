@@ -31,16 +31,11 @@
   margin-top: 0;
 }
 
-/* ── Prose ───────────────────────────────────────────── */
-.research-article__prose {
-  max-width: 68ch;
-}
-
 /* ── Sub-headings inside a section (h3): kicker bar, sentence case ── */
 .research-article__subhead {
   display: flex;
   gap: var(--space-3);
-  max-width: 68ch;
+  max-width: var(--measure-narrow);
   color: var(--navy);
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
@@ -102,13 +97,13 @@
   transform: translate(2px, -2px);
 }
 
-/* ── "Learn More" ────────────────────────────────────── */
+/* ── "Learn More" (the overview's light-blue buttons) ── */
 .research-article__cta {
   margin: 0;
 }
 
 .research-article__flow > * + .research-article__cta {
-  margin-top: var(--space-4);
+  margin-top: var(--space-5);
 }
 
 /* ── Figures ─────────────────────────────────────────── */
@@ -135,23 +130,22 @@
   min-width: 0;
 }
 
-/* Most figures are diagrams on white: multiply lets the plate show through the white, so the
-   figure reads as printed on the plate (no box inside a box). Photos barely change. */
-.research-figure__img {
-  mix-blend-mode: multiply;
-}
-
+/* Figures are <Img blend>: the plate shows through their white ground, so a diagram reads as
+   printed on the plate (no box inside a box). Captions are Prose at the narrow measure. */
 .research-figure .research-figure__caption {
-  max-width: 68ch;
   color: var(--muted);
 }
 
 /* Consecutive small figures. Narrow column: stacked. Medium (480-599px): each figure beside its
-   caption. Wide (600px+): side by side, plates in one row and captions aligned in the next. */
-.research-figures {
+   caption. Wide (600px+): two columns. In --2 the plates share a row and the captions align in the
+   next; in --columns (one tall figure) each column stacks its own figures. */
+.research-figures,
+.research-figures__col {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: start;
   gap: var(--space-6) var(--space-5);
+  min-width: 0;
 }
 
 .research-figures .research-figure__plate {
@@ -159,7 +153,7 @@
 }
 
 @container research-article (min-width: 480px) and (max-width: 599px) {
-  .research-figures > .research-figure {
+  .research-figures .research-figure {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     grid-template-rows: auto;
     column-gap: var(--space-5);
@@ -168,15 +162,12 @@
 }
 
 @container research-article (min-width: 600px) {
-  .research-figures--2 {
+  .research-figures--2,
+  .research-figures--columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .research-figures--3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .research-figures > .research-figure {
+  .research-figures--2 > .research-figure {
     grid-row: span 2;
     grid-template-rows: subgrid;
     row-gap: var(--space-3);

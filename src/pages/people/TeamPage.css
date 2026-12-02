@@ -66,10 +66,6 @@
   font-weight: var(--fw-medium);
 }
 
-.team-page__dept {
-  margin: var(--space-2) 0 0;
-}
-
 .team-page__text {
   grid-area: text;
   min-width: 0;

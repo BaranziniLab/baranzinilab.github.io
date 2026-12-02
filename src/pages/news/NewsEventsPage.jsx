@@ -1,4 +1,4 @@
-import { PageLayout, Prose, SectionHeader, SmartLink, Kicker, Icon } from '../../components';
+import { PageLayout, Prose, SectionHeader, SmartLink } from '../../components';
 import pages from '../../data/pages.json';
 import { isExternal } from '../../lib/url.js';
 import './NewsEventsPage.css';
@@ -53,19 +53,22 @@ function dayOfMonth(item) {
   return m ? m[1] : null;
 }
 
-/** "UCSF Calendar Events": a calendar tile (weekday + day), the title, date and time. */
+/** "UCSF Calendar Events": a calendar leaf (weekday + day), the title, date and time; two columns. */
 function EventsBlock({ block, index }) {
   const headingId = `events-${block.feed || index}`;
   return (
-    <section className="sidebar-block sidebar-card events-block" aria-labelledby={headingId}>
-      <Kicker as="h2" id={headingId} className="sidebar-block__kicker">
-        {block.heading}
-      </Kicker>
-      <ul className="events-block__list">
+    <section className="page-section news-events-page__events" aria-labelledby={headingId}>
+      <SectionHeader
+        title={block.heading}
+        id={headingId}
+        variant="title"
+        link={block.moreLink ? { href: block.moreLink.href, label: block.moreLink.label } : undefined}
+      />
+      <ul className="feed-list">
         {block.items.map((item, i) => {
           const day = dayOfMonth(item);
           return (
-            <li key={`${hrefOf(item) || item.title}-${i}`} className="event">
+            <li key={`${hrefOf(item) || item.title}-${i}`} className="feed-list__item event">
               {item.day || day ? (
                 <div className="event__tile" aria-hidden="true">
                   {item.day ? <span className="event__weekday">{item.day}</span> : null}
@@ -73,8 +76,8 @@ function EventsBlock({ block, index }) {
                 </div>
               ) : null}
               <div className="event__body">
-                <h3 className="event__title">
-                  <ItemTitle item={item} className="event__link" />
+                <h3 className="feed-list__title">
+                  <ItemTitle item={item} className="feed-list__link" />
                 </h3>
                 <dl className="event__facts">
                   {item.date ? (
@@ -97,12 +100,6 @@ function EventsBlock({ block, index }) {
           );
         })}
       </ul>
-      {block.moreLink ? (
-        <SmartLink to={block.moreLink.href} className="events-block__more">
-          {block.moreLink.label}
-          <Icon name="arrow-right" size={14} />
-        </SmartLink>
-      ) : null}
     </section>
   );
 }
@@ -110,8 +107,10 @@ function EventsBlock({ block, index }) {
 export default function NewsEventsPage() {
   const page = pages['/news-events'];
   const blocks = page.blocks || [];
-  const sideBlocks = blocks.filter((b) => b.placement === 'sidebar');
-  const mainBlocks = blocks.filter((b) => b.placement !== 'sidebar');
+  // Both feeds sit in the main column, news then events (the original put the calendar in the
+  // sidebar, which left the short news feed above a tall empty column). The sidebar keeps
+  // "Support Our Work" and "Join Our Team".
+  const ordered = [...blocks.filter((b) => !isEventBlock(b)), ...blocks.filter(isEventBlock)];
   const renderBlock = (block, i) =>
     isEventBlock(block) ? (
       <EventsBlock key={block.heading || i} block={block} index={i} />
@@ -122,15 +121,10 @@ export default function NewsEventsPage() {
   const body = page.html ? <Prose html={page.html} className="page-section" /> : null;
 
   return (
-    <PageLayout
-      title={page.title}
-      lead={page.lead || undefined}
-      className="news-events-page"
-      sidebarBefore={sideBlocks.length ? sideBlocks.map(renderBlock) : undefined}
-    >
-      {page.blocksPosition === 'before' ? mainBlocks.map(renderBlock) : null}
+    <PageLayout title={page.title} lead={page.lead || undefined} className="news-events-page">
+      {page.blocksPosition === 'before' ? ordered.map(renderBlock) : null}
       {body}
-      {page.blocksPosition !== 'before' ? mainBlocks.map(renderBlock) : null}
+      {page.blocksPosition !== 'before' ? ordered.map(renderBlock) : null}
     </PageLayout>
   );
 }

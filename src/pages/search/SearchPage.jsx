@@ -138,7 +138,11 @@ export default function SearchPage() {
                   to={rec.route}
                   title={<Highlight text={rec.title} query={urlQuery} />}
                   meta={rec.meta || undefined}
-                  thumb={rec.type === 'people' || rec.type === 'alumni' ? { src: rec.image, name: rec.title } : undefined}
+                  thumb={
+                    rec.type === 'people' || rec.type === 'alumni'
+                      ? { src: rec.image, name: rec.title, position: rec.imagePosition || undefined }
+                      : undefined
+                  }
                   thumbShape="circle"
                   thumbSize="sm"
                 >

@@ -21,12 +21,8 @@
   }
 }
 
-/* A Kicker is 12px caps; keep it so inside the card (cards size their own h2s at 17px). */
-.contact-page__visit .contact-page__kicker {
-  margin: 0 0 var(--space-4);
-  font-size: var(--fs-xs);
-  line-height: var(--lh-xs);
-  letter-spacing: var(--tr-kicker);
+.contact-page__kicker {
+  margin-bottom: var(--space-4);
 }
 
 .contact-page__address {
@@ -37,6 +33,12 @@
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
   font-style: normal;
+}
+
+/* A line too long for a phone wraps with a hanging indent, so each address line still reads as one. */
+.contact-page__address-line {
+  padding-left: var(--space-4);
+  text-indent: calc(-1 * var(--space-4));
 }
 
 .contact-page__address-line:first-child {

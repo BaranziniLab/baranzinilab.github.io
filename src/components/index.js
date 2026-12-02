@@ -38,6 +38,8 @@ export { Portrait } from './Portrait.jsx';
 export { Img } from './Img.jsx';
 export { Pagination, usePagination } from './Pagination.jsx';
 export { SearchField } from './SearchField.jsx';
+export { Select } from './Select.jsx';
+export { Field } from './Field.jsx';
 export { EmptyState } from './EmptyState.jsx';
 export { SmartLink } from './SmartLink.jsx';
 export { Icon } from './Icon.jsx';

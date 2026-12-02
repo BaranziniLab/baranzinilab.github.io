@@ -1,8 +1,7 @@
 import { useParams } from 'react-router';
 import { PageLayout, Prose, Button, Icon, NotFoundPage } from '../../components';
-import { site } from '../../lib/site.js';
+import { site } from '../../lib';
 import jobs from '../../data/jobs.json';
-import { slashBreaks } from './aboutUtils.jsx';
 import './JobPage.css';
 
 const ABOUT = site.nav.find((n) => n.href === '/about');
@@ -33,8 +32,7 @@ export default function JobPage() {
 
   return (
     <PageLayout
-      title={slashBreaks(job.title)}
-      docTitle={job.title}
+      title={job.title}
       kicker={OPENINGS?.label ?? 'Openings'}
       lead={job.teaser || undefined}
       breadcrumbs={[

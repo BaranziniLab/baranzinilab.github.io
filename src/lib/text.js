@@ -1,4 +1,5 @@
 // Small text helpers used by components and pages.
+import { createElement } from 'react';
 
 /** Strip tags from an HTML string and collapse whitespace. */
 export function stripHtml(html) {
@@ -60,4 +61,16 @@ export function formatDate(value, opts = { year: 'numeric', month: 'long', day: 
   const date = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' });
+}
+
+/**
+ * Let long slash-joined labels ("Immunology/Microbiology/Molecular Biology") wrap after each slash:
+ * returns the parts with a <wbr> after every "/". A string without a slash, and anything that is not a
+ * string (an element, an array already processed), comes back unchanged, so calling it twice is safe.
+ *   <h3>{slashBreaks(job.title)}</h3>
+ * PageLayout (H1), Breadcrumbs, Row titles and the sidebar link lists apply it for you.
+ */
+export function slashBreaks(text) {
+  if (typeof text !== 'string' || !text.includes('/')) return text;
+  return text.split('/').flatMap((part, i) => (i ? ['/', createElement('wbr', { key: `wbr-${i}` }), part] : [part]));
 }

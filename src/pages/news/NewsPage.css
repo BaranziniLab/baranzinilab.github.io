@@ -73,7 +73,9 @@
   margin-top: var(--space-3);
 }
 
-/* Stacked (narrow column): a wider, shorter frame so the image does not dominate. */
+/* Stacked (narrow column): a wider, shorter frame so the image does not dominate.
+   Kept here rather than Img's ratioSmBy="container": that measures the image's own column, which
+   is narrower side by side (315–380px) than stacked (280–599px), so it cannot tell the two apart. */
 @container (max-width: 599px) {
   .news-lead__media .news-lead__img {
     aspect-ratio: 16 / 9;
@@ -89,6 +91,65 @@
 
   .news-lead--text .news-lead__inner {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A logo shown whole (thumbFor: fit contain) keeps a margin inside its plate. */
+.news-page__list .row__thumb .img__el--contain {
+  padding: var(--space-2);
+}
+
+/* ── Rows on small phones ────────────────────────────── */
+/* Below 480px a thumbnail column leaves the summary about 180px wide. Keep the date, title and
+   byline beside the thumbnail and let the summary run the full width under both. */
+@media (max-width: 479px) {
+  .news-page__list .row--thumb-md {
+    grid-template-columns: var(--row-thumb-w) minmax(0, 1fr);
+    /* eyebrow, title, meta, a spacer that absorbs a thumbnail taller than the text, summary */
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas: none;
+  }
+
+  .news-page__list .row--thumb-md .row__body {
+    display: contents;
+  }
+
+  .news-page__list .row--thumb-md .row__thumb {
+    grid-column: 1;
+    grid-row: 1 / 5;
+  }
+
+  .news-page__list .row--thumb-md .row__eyebrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .news-page__list .row--thumb-md .row__title {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .news-page__list .row--thumb-md .row__meta {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .news-page__list .row--thumb-md .row__desc {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin-top: var(--space-3);
+  }
+}
+
+/* The narrowest phones: a smaller thumbnail gives the title a little more room. */
+@media (max-width: 359px) {
+  .news-page__list .row--thumb-md {
+    --row-thumb-w: 72px;
+    column-gap: var(--space-3);
+  }
+
+  .news-page__list .row__thumb .img__el--contain {
+    padding: var(--space-1);
   }
 }
 

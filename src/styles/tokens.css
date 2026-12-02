@@ -61,6 +61,7 @@
   --fs-h3: 17px;     /* row titles, card titles, sub-headings */
   --fs-h2: 24px;     /* section titles, prose h2 */
   --fs-title: clamp(30px, 3.2vw, 44px);   /* page H1 */
+  --fs-title-long: clamp(24px, 2.4vw, 34px); /* page H1 of a long title (publications, news) */
   --fs-display: clamp(36px, 5vw, 64px);   /* home hero headline */
 
   --lh-xs: 16px;
@@ -70,6 +71,7 @@
   --lh-h3: 24px;
   --lh-h2: 32px;
   --lh-title: 1.1;
+  --lh-title-long: 1.18;
   --lh-display: 1.04;
 
   --fw-regular: 400;
@@ -97,6 +99,8 @@
   /* ── Geometry ──────────────────────────────────────────── */
   --measure: 1240px;                 /* content width of .wrap */
   --measure-prose: 72ch;             /* longest comfortable line of prose */
+  --measure-narrow: 68ch;            /* editorial prose (research articles, stories) */
+  --measure-title-long: 34ch;        /* page H1 for long titles (titleSize="long") */
   --gutter: max(20px, 5vw);
   --sidebar-w: 340px;
   --column-gap: clamp(40px, 5vw, 80px);

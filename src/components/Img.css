@@ -14,6 +14,61 @@
   }
 }
 
+/* ratioSmBy="container": ratioSm follows the width of the space the image sits in
+   (a column, a card), not the window. The wrapper is the measured container. */
+.img-cq {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+@container (max-width: 480px) {
+  .img--ratio-cq-480 {
+    aspect-ratio: var(--img-ratio-sm);
+  }
+}
+
+@container (max-width: 560px) {
+  .img--ratio-cq-560 {
+    aspect-ratio: var(--img-ratio-sm);
+  }
+}
+
+@container (max-width: 600px) {
+  .img--ratio-cq-600 {
+    aspect-ratio: var(--img-ratio-sm);
+  }
+}
+
+@container (max-width: 640px) {
+  .img--ratio-cq-640 {
+    aspect-ratio: var(--img-ratio-sm);
+  }
+}
+
+@container (max-width: 720px) {
+  .img--ratio-cq-720 {
+    aspect-ratio: var(--img-ratio-sm);
+  }
+}
+
+/* natural: the file at its own size, never enlarged (a 232×60 logo stays 232×60). */
+.img--natural {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.img--natural .img__el {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* blend: white backgrounds take the colour of the plate behind (the frame's fill, or the page's
+   own plate when frame={false}). Photos barely change. */
+.img--blend .img__el {
+  mix-blend-mode: multiply;
+}
+
 .img--frame {
   background: var(--fill);
 }

@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useSearchParams, Link } from 'react-router';
 import { PageLayout, Pagination, usePagination, SearchField, EmptyState, Button, Chip } from '../../components';
 import alumni from '../../data/alumni.json';
@@ -71,6 +72,7 @@ function AlumnusRow({ row }) {
 }
 
 export default function AlumniPage() {
+  const resultsId = useId();
   const [params, setParams] = useSearchParams();
   const query = params.get('q') || '';
   const q = fold(query.trim());
@@ -97,49 +99,55 @@ export default function AlumniPage() {
       : `${total} alumni`;
 
   return (
-    <PageLayout title="Alumni" className="alumni-page">
+    // A single page of results ends on the list's own hairline, so the stacked sidebar (< 1024px)
+    // drops its rule; above the pagination it keeps it.
+    <PageLayout title="Alumni" className="alumni-page" sidebarRule={pageCount > 1 || !pageItems.length ? 'auto' : false}>
       <div className="alumni-page__tools">
         <SearchField
+          mode="filter"
+          size="md"
           className="alumni-page__filter"
           label="Filter alumni"
           placeholder="Filter by name, position or place"
           value={query}
           onChange={setQuery}
-          onSearch={() => {}}
+          aria-controls={resultsId}
         />
         <p className="alumni-page__status num" aria-live="polite">
           {status}
         </p>
       </div>
 
-      {pageItems.length ? (
-        <div className="alumni-page__table">
-          <div className="alumni-page__head" aria-hidden="true">
-            <div className="alumni-page__who">Name</div>
-            <div className="alumni-page__cells">
-              <div className="alumni-page__cell">Years in lab</div>
-              <div className="alumni-page__cell">Current position</div>
-              <div className="alumni-page__cell">Location</div>
+      <div id={resultsId} className="alumni-page__results">
+        {pageItems.length ? (
+          <div className="alumni-page__table">
+            <div className="alumni-page__head" aria-hidden="true">
+              <div className="alumni-page__who">Name</div>
+              <div className="alumni-page__cells">
+                <div className="alumni-page__cell">Years in lab</div>
+                <div className="alumni-page__cell">Current position</div>
+                <div className="alumni-page__cell">Location</div>
+              </div>
             </div>
+            <ul className="alumni-page__list" aria-label={pageCount > 1 ? `Alumni, page ${page} of ${pageCount}` : 'Alumni'}>
+              {pageItems.map((row) => (
+                <AlumnusRow key={row.slug} row={row} />
+              ))}
+            </ul>
           </div>
-          <ul className="alumni-page__list" aria-label={pageCount > 1 ? `Alumni, page ${page} of ${pageCount}` : 'Alumni'}>
-            {pageItems.map((row) => (
-              <AlumnusRow key={row.slug} row={row} />
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <EmptyState
-          title={`No alumni match “${query.trim()}”`}
-          action={
-            <Button variant="secondary" size="sm" onClick={() => setQuery('')}>
-              Clear filter
-            </Button>
-          }
-        >
-          Try part of a name, a position, an institution or a city.
-        </EmptyState>
-      )}
+        ) : (
+          <EmptyState
+            title={`No alumni match “${query.trim()}”`}
+            action={
+              <Button variant="secondary" size="sm" onClick={() => setQuery('')}>
+                Clear filter
+              </Button>
+            }
+          >
+            Try part of a name, a position, an institution or a city.
+          </EmptyState>
+        )}
+      </div>
 
       <Pagination page={page} pageCount={pageCount} label="Alumni pages" />
     </PageLayout>

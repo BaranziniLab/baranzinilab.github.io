@@ -6,13 +6,28 @@ import {
   Icon,
   NotFoundPage,
   PageLayout,
-  Portrait,
+  Row,
+  RowList,
   SectionHeader,
   SmartLink,
 } from '../../components';
-import { truncate } from '../../lib/text.js';
+import { slashBreaks, truncate } from '../../lib';
 import { isUrl, journalFor, membersFor, publications } from './publicationData.js';
+import { Authors } from './Authors.jsx';
 import './PublicationPage.css';
+
+/** A URL that wraps after the slashes of its path ("…/profile/" then "861344021"), not mid-number. */
+function urlBreaks(text) {
+  const m = /^(https?:\/\/)(.*)$/i.exec(text);
+  return m ? (
+    <>
+      {m[1]}
+      {slashBreaks(m[2])}
+    </>
+  ) : (
+    slashBreaks(text)
+  );
+}
 
 /** An external link that says so (icon + screen-reader note). */
 function ExternalLink({ href, children, className = '' }) {
@@ -22,7 +37,7 @@ function ExternalLink({ href, children, className = '' }) {
   const tail = text ? text.slice(-4) : null;
   return (
     <SmartLink href={href} className={`publication-page__ext${className ? ` ${className}` : ''}`}>
-      {text ? head : children}
+      {text ? urlBreaks(head) : children}
       <span className="publication-page__ext-tail">
         {tail}
         <Icon name="external" size={14} className="publication-page__ext-icon" />
@@ -66,7 +81,7 @@ function CopyCitation({ text }) {
 }
 
 function PagerLink({ pub, direction }) {
-  if (!pub) return <div className="publication-page__pager-empty" aria-hidden="true" />;
+  if (!pub) return null;
   const prev = direction === 'prev';
   return (
     <Card to={pub.route || `/publications/${pub.slug}`} className={`publication-page__pager-card publication-page__pager-card--${direction}`}>
@@ -103,12 +118,15 @@ export default function PublicationPage() {
   return (
     <PageLayout
       title={pub.title}
+      titleSize="long"
       docTitle={pub.title}
       kicker={pub.journal || 'Publication'}
       breadcrumbs={[
         { label: 'Home', to: '/' },
         { label: 'Resources', to: '/resources' },
         { label: 'Publications', to: '/publications' },
+        // The H1 right below carries the full title. Shortened, the trail stays one line from 1440px down
+        // to 641px (the full title takes a line or two of its own at 1024 and 768); phones add an ellipsis.
         { label: truncate(pub.title, 64) },
       ]}
       className="publication-page"
@@ -116,7 +134,7 @@ export default function PublicationPage() {
       {pub.authors ? (
         <p className="publication-page__authors">
           <span className="sr-only">Authors: </span>
-          {pub.authors}
+          <Authors text={pub.authors} />
         </p>
       ) : null}
 
@@ -127,7 +145,10 @@ export default function PublicationPage() {
               <cite>{pub.journal}</cite>
             </Link>
             {pub.journalAbbrev && pub.journalAbbrev !== pub.journal ? (
-              <span className="publication-page__abbrev"> ({pub.journalAbbrev})</span>
+              <>
+                {' '}
+                <span className="publication-page__abbrev">({pub.journalAbbrev})</span>
+              </>
             ) : null}
           </Fact>
         ) : null}
@@ -170,11 +191,6 @@ export default function PublicationPage() {
               {`View on ${l.label}`}
             </Button>
           ))}
-          {pub.journal ? (
-            <Button variant="ghost" to={journalHref}>
-              More in {pub.journal}
-            </Button>
-          ) : null}
         </div>
       ) : null}
 
@@ -189,7 +205,17 @@ export default function PublicationPage() {
         <section className="publication-page__section" aria-labelledby="pub-citation">
           <SectionHeader id="pub-citation" title="Full citation" />
           <Card className="publication-page__cite" padding="md">
-            <p className="publication-page__cite-text">{pub.fullCitation}</p>
+            <p className="publication-page__cite-text">
+              {/* The citation opens with the author list: keep each name whole there too. */}
+              {pub.authors && pub.fullCitation.startsWith(pub.authors) ? (
+                <>
+                  <Authors text={pub.authors} />
+                  {pub.fullCitation.slice(pub.authors.length)}
+                </>
+              ) : (
+                pub.fullCitation
+              )}
+            </p>
           </Card>
           <CopyCitation text={pub.fullCitation} />
         </section>
@@ -198,33 +224,31 @@ export default function PublicationPage() {
       {members.length ? (
         <section className="publication-page__section" aria-labelledby="pub-members">
           <SectionHeader id="pub-members" title="Lab members" />
-          <ul className="publication-page__members">
+          <RowList density="compact">
             {members.map((person) => (
-              <li key={person.slug} className="publication-page__member">
-                <Portrait
-                  src={person.photo}
-                  name={person.name}
-                  alt=""
-                  shape="circle"
-                  size={56}
-                  position={person.photoPosition}
-                />
-                <div className="publication-page__member-text">
-                  <Link to={person.route || `/people/${person.slug}`} className="publication-page__member-link">
-                    {person.name}
-                  </Link>
-                  {person.position ? <p className="publication-page__member-role">{person.position}</p> : null}
-                </div>
-              </li>
+              <Row
+                key={person.slug}
+                to={person.route || `/people/${person.slug}`}
+                title={person.name}
+                meta={person.position || null}
+                thumb={{ name: person.name, src: person.photo, position: person.photoPosition }}
+                thumbShape="circle"
+                thumbSize="sm"
+              />
             ))}
-          </ul>
+          </RowList>
         </section>
       ) : null}
 
-      <nav className="publication-page__pager" aria-label="Previous and next publications">
-        <PagerLink pub={prev} direction="prev" />
-        <PagerLink pub={next} direction="next" />
-      </nav>
+      {prev || next ? (
+        <nav
+          className={`publication-page__pager${prev && next ? '' : ' publication-page__pager--single'}`}
+          aria-label={prev && next ? 'Previous and next publications' : prev ? 'Previous publication' : 'Next publication'}
+        >
+          <PagerLink pub={prev} direction="prev" />
+          <PagerLink pub={next} direction="next" />
+        </nav>
+      ) : null}
 
       <div className="publication-page__back">
         <Button variant="ghost" to="/publications" arrow={false} icon={<Icon name="arrow-left" size={16} />}>

@@ -3,13 +3,15 @@ import { useSearchParams } from 'react-router';
 import {
   Button,
   EmptyState,
+  Field,
   Icon,
+  Kicker,
   PageLayout,
   Pagination,
   Row,
   RowList,
-  Kicker,
   SearchField,
+  Select,
   usePagination,
 } from '../../components';
 import {
@@ -20,6 +22,7 @@ import {
   publications,
   yearOptions,
 } from './publicationData.js';
+import { Authors } from './Authors.jsx';
 import './PublicationsPage.css';
 
 const PAGE_SIZE = 20;
@@ -42,7 +45,13 @@ function PublicationRow({ pub }) {
     <Row
       to={pub.route || `/publications/${pub.slug}`}
       title={pub.title}
-      meta={pub.authors ? <span className="publications-page__authors">{pub.authors}</span> : null}
+      meta={
+        pub.authors ? (
+          <span className="publications-page__authors">
+            <Authors text={pub.authors} />
+          </span>
+        ) : null
+      }
     >
       <p className="publications-page__source">
         {parts.map((part, i) => (
@@ -59,23 +68,6 @@ function PublicationRow({ pub }) {
         ))}
       </p>
     </Row>
-  );
-}
-
-/** A native select on a fill, with a chevron. */
-function FilterSelect({ id, label, value, onChange, children }) {
-  return (
-    <div className="publications-page__field">
-      <label className="publications-page__label" htmlFor={id}>
-        {label}
-      </label>
-      <div className="publications-page__select">
-        <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
-          {children}
-        </select>
-        <Icon name="chevron-down" size={16} className="publications-page__select-icon" />
-      </div>
-    </div>
   );
 }
 
@@ -160,6 +152,23 @@ export default function PublicationsPage() {
   const { page, pageCount, pageItems, start, end, total } = usePagination(filtered, PAGE_SIZE);
   const groups = useMemo(() => groupByYear(pageItems), [pageItems]);
 
+  // usePagination clamps ?page= (0, 999, "abc"); show the page actually displayed in the URL too.
+  const pageParam = params.get('page');
+  useEffect(() => {
+    if (pageParam == null) return;
+    const shown = page > 1 ? String(page) : null;
+    if (pageParam === shown) return;
+    setParams(
+      (prev) => {
+        const out = new URLSearchParams(prev);
+        if (shown) out.set('page', shown);
+        else out.delete('page');
+        return out;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [pageParam, page, setParams]);
+
   const journalName = journal ? journal.name : journalParam;
   const scope = [
     journalParam ? ` in ${journalName}` : '',
@@ -175,20 +184,27 @@ export default function PublicationsPage() {
     >
       <div className="publications-page__main">
         <div className="publications-page__filters" id="publication-filters">
-          <div className="publications-page__field publications-page__field--search">
-            <span className="publications-page__label" aria-hidden="true">
-              Title or author
-            </span>
+          <Field label="Title or author" htmlFor="publication-search" className="publications-page__filter publications-page__filter--search">
             <SearchField
               id="publication-search"
-              label="Search publications by title or author"
+              mode="filter"
+              size="md"
+              label={false}
               placeholder="Search titles and authors"
               value={text}
               onChange={setText}
               onSearch={writeQuery}
+              aria-controls="publication-results"
             />
-          </div>
-          <FilterSelect id="publication-journal" label="Journal" value={journalValue} onChange={(v) => setFilter('journal', v)}>
+          </Field>
+          <Select
+            label="Journal"
+            id="publication-journal"
+            className="publications-page__filter publications-page__filter--journal"
+            value={journalValue}
+            onChange={(v) => setFilter('journal', v)}
+            aria-controls="publication-results"
+          >
             <option value="">All journals</option>
             {journalParam && !journal ? <option value={journalParam}>{journalParam}</option> : null}
             {journalOptions
@@ -198,8 +214,15 @@ export default function PublicationsPage() {
                   {j.name} ({j.count})
                 </option>
               ))}
-          </FilterSelect>
-          <FilterSelect id="publication-year" label="Year" value={yearParam} onChange={(v) => setFilter('year', v)}>
+          </Select>
+          <Select
+            label="Year"
+            id="publication-year"
+            className="publications-page__filter publications-page__filter--year"
+            value={yearParam}
+            onChange={(v) => setFilter('year', v)}
+            aria-controls="publication-results"
+          >
             <option value="">All years</option>
             {yearParam && !knownYear ? <option value={yearParam}>{yearParam}</option> : null}
             {yearOptions.map((y) => (
@@ -207,7 +230,7 @@ export default function PublicationsPage() {
                 {y.year} ({y.count})
               </option>
             ))}
-          </FilterSelect>
+          </Select>
         </div>
 
         <div className="publications-page__status">
@@ -236,16 +259,20 @@ export default function PublicationsPage() {
           ) : null}
         </div>
 
-        {total === 0 ? (
-          <EmptyState
-            title={journalParam && journal && journal.count === 0 ? `No publications from ${journal.name} are listed` : 'No publications match'}
-            action={<Button onClick={reset}>Clear filters</Button>}
-          >
-            Try another word, journal or year, or clear the filters to see all {plural(publications.length, 'publication')}.
-          </EmptyState>
-        ) : (
-          <div className="publications-page__results">
-            {groups.map((group) => (
+        <div className="publications-page__results" id="publication-results">
+          {total === 0 ? (
+            <EmptyState
+              title={journalParam && journal && journal.count === 0 ? `No publications from ${journal.name} are listed` : 'No publications match'}
+              action={
+                <Button variant="secondary" onClick={reset}>
+                  Clear filters
+                </Button>
+              }
+            >
+              Try another word, journal or year, or clear the filters to see all {plural(publications.length, 'publication')}.
+            </EmptyState>
+          ) : (
+            groups.map((group) => (
               <section key={group.year} className="publications-page__year" aria-labelledby={`pub-year-${group.year}`}>
                 <Kicker as="h2" id={`pub-year-${group.year}`} className="publications-page__year-label">
                   <span className="num">{group.year}</span>
@@ -256,9 +283,9 @@ export default function PublicationsPage() {
                   ))}
                 </RowList>
               </section>
-            ))}
-          </div>
-        )}
+            ))
+          )}
+        </div>
 
         <Pagination page={page} pageCount={pageCount} label="Publication pages" scrollTo="#publication-filters" />
       </div>

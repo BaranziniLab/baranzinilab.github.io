@@ -1,6 +1,7 @@
+import { useId } from 'react';
 import { Link, useLocation } from 'react-router';
 import { site, sectionForPath, currentChild, normalizePath } from '../lib/site.js';
-import { formatDate } from '../lib/text.js';
+import { formatDate, slashBreaks } from '../lib/text.js';
 import { Kicker } from './Kicker.jsx';
 import { SmartLink } from './SmartLink.jsx';
 import { Button } from './Button.jsx';
@@ -8,10 +9,9 @@ import { Img } from './Img.jsx';
 import { Icon } from './Icon.jsx';
 import './SidebarBlocks.css';
 
-/** Let long slash-joined labels ("Immunology/Microbiology/Molecular Biology") wrap after each slash. */
-function slashBreaks(text) {
-  if (typeof text !== 'string' || !text.includes('/')) return text;
-  return text.split('/').flatMap((part, i) => (i ? ['/', <wbr key={i} />, part] : [part]));
+/** A heading id unique to this block instance (useId), so a block rendered twice never repeats an id. */
+function useHeadingId(prefix) {
+  return `${prefix}-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 }
 
 /**
@@ -41,7 +41,7 @@ export function SectionNav({ section: sectionProp, title }) {
                 className={`section-nav__link${isCurrent ? ' is-current' : ''}`}
                 aria-current={exact ? 'page' : isCurrent ? 'true' : undefined}
               >
-                {child.label}
+                {slashBreaks(child.label)}
               </Link>
             </li>
           );
@@ -54,9 +54,10 @@ export function SectionNav({ section: sectionProp, title }) {
 /** "Support Our Work" (text only; the lab asked for no donate link). */
 export function SupportBlock() {
   const { support } = site.sidebar;
+  const headingId = useHeadingId('sb-support');
   return (
-    <section className="sidebar-block sidebar-card" aria-labelledby="sb-support">
-      <Kicker as="h2" id="sb-support" className="sidebar-block__kicker">
+    <section className="sidebar-block sidebar-card" aria-labelledby={headingId}>
+      <Kicker as="h2" id={headingId} className="sidebar-block__kicker">
         {support.title}
       </Kicker>
       <p className="sidebar-card__text">{support.text}</p>
@@ -67,9 +68,10 @@ export function SupportBlock() {
 /** "Join Our Team": the open positions from site.json, then a link to all openings. */
 export function JoinBlock() {
   const { join } = site.sidebar;
+  const headingId = useHeadingId('sb-join');
   return (
-    <section className="sidebar-block sidebar-card" aria-labelledby="sb-join">
-      <Kicker as="h2" id="sb-join" className="sidebar-block__kicker">
+    <section className="sidebar-block sidebar-card" aria-labelledby={headingId}>
+      <Kicker as="h2" id={headingId} className="sidebar-block__kicker">
         {join.title}
       </Kicker>
       <ul className="sidebar-links">
@@ -89,15 +91,23 @@ export function JoinBlock() {
   );
 }
 
-/** "Research Projects": Genetics, Immunology, Bioinformatics, then "Learn more". */
-export function ResearchProjectsBlock() {
+/**
+ * "Research Projects": Genetics, Immunology, Bioinformatics, then "Learn more".
+ * <ResearchProjectsBlock />                         ghost "Learn more →" (inner pages)
+ * <ResearchProjectsBlock ctaVariant="primary" />    the home page's light-blue button
+ * Props: ctaVariant ('ghost' | 'primary' | 'secondary'), ctaProps (extra Button props, e.g. { size: 'sm' }).
+ * The button is 'sm' for ghost and 'md' (40px) otherwise, unless ctaProps.size says so.
+ */
+export function ResearchProjectsBlock({ ctaVariant = 'ghost', ctaProps = {} }) {
   const { research } = site.sidebar;
+  const headingId = useHeadingId('sb-research');
+  const { className: ctaClass = '', ...ctaRest } = ctaProps || {};
   return (
-    <section className="sidebar-block sidebar-card" aria-labelledby="sb-research">
-      <Kicker as="h2" id="sb-research" className="sidebar-block__kicker">
+    <section className="sidebar-block sidebar-card" aria-labelledby={headingId}>
+      <Kicker as="h2" id={headingId} className="sidebar-block__kicker">
         {research.title}
       </Kicker>
-      <p className="sidebar-card__text">{research.text}</p>
+      {research.text ? <p className="sidebar-card__text">{research.text}</p> : null}
       <ul className="sidebar-links">
         {research.items.map((item) => (
           <li key={item.href}>
@@ -109,7 +119,13 @@ export function ResearchProjectsBlock() {
         ))}
       </ul>
       {research.cta ? (
-        <Button variant="ghost" size="sm" to={research.cta.href} className="sidebar-card__more">
+        <Button
+          variant={ctaVariant}
+          size={ctaVariant === 'ghost' ? 'sm' : 'md'}
+          to={research.cta.href}
+          {...ctaRest}
+          className={`sidebar-card__more${ctaVariant === 'ghost' ? '' : ' sidebar-card__more--button'}${ctaClass ? ` ${ctaClass}` : ''}`}
+        >
           {research.cta.label}
         </Button>
       ) : null}
@@ -124,10 +140,11 @@ export function ResearchProjectsBlock() {
  * Props: items, title ('Latest news'), moreTo ('/news'), moreLabel ('All news').
  */
 export function LatestNewsBlock({ items = [], title = 'Latest news', moreTo = '/news', moreLabel = 'All news' }) {
+  const headingId = useHeadingId('sb-news');
   if (!items?.length) return null;
   return (
-    <section className="sidebar-block sidebar-card" aria-labelledby="sb-news">
-      <Kicker as="h2" id="sb-news" className="sidebar-block__kicker">
+    <section className="sidebar-block sidebar-card" aria-labelledby={headingId}>
+      <Kicker as="h2" id={headingId} className="sidebar-block__kicker">
         {title}
       </Kicker>
       <ul className="news-mini">
@@ -152,7 +169,7 @@ export function LatestNewsBlock({ items = [], title = 'Latest news', moreTo = '/
                     {slashBreaks(item.title)}
                   </SmartLink>
                 ) : (
-                  <span className="news-mini__title">{item.title}</span>
+                  <span className="news-mini__title">{slashBreaks(item.title)}</span>
                 )}
               </div>
             </li>
@@ -168,14 +185,19 @@ export function LatestNewsBlock({ items = [], title = 'Latest news', moreTo = '/
   );
 }
 
-/** The default inner-page sidebar: section nav, Support Our Work, Join Our Team. */
-export function DefaultSidebar({ before, after }) {
+/**
+ * The default inner-page sidebar: section nav, Support Our Work, Join Our Team.
+ * Props: before / after (extra blocks), omit (keys to leave out: 'nav' | 'support' | 'join'),
+ * e.g. <DefaultSidebar omit={['support']} /> on a page that already shows "Support Our Work".
+ */
+export function DefaultSidebar({ before, after, omit = [] }) {
+  const skip = new Set(Array.isArray(omit) ? omit : [omit]);
   return (
     <>
-      <SectionNav />
+      {skip.has('nav') ? null : <SectionNav />}
       {before}
-      <SupportBlock />
-      <JoinBlock />
+      {skip.has('support') ? null : <SupportBlock />}
+      {skip.has('join') ? null : <JoinBlock />}
       {after}
     </>
   );

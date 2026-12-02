@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { PageLayout, RowList, Row, Pagination, usePagination, Img, Kicker, Button } from '../../components';
-import { stories, NEWS_PAGE_SIZE, byline, paragraphs } from './newsUtils.js';
+import { stories, NEWS_PAGE_SIZE, byline, paragraphs, thumbFor } from './newsUtils.js';
 import './NewsPage.css';
 
 function Summary({ text, className = '' }) {
@@ -27,12 +27,14 @@ function LeadStory({ item }) {
       <div className="news-lead__inner">
         {item.image ? (
           <div className="news-lead__media">
+            {/* 4:3 beside the text, 16:9 when stacked (NewsPage.css). Contain on the plate, blended,
+                so a screenshot or figure keeps its edges and its white turns into the plate. */}
             <Img
               src={item.image}
               alt={item.imageAlt || ''}
               ratio="4/3"
               fit="contain"
-              rounded="container"
+              blend
               className="news-lead__img"
               eager
             />
@@ -74,7 +76,7 @@ export default function NewsPage() {
             title={item.title}
             eyebrow={<StoryDate item={item} />}
             meta={byline(item)}
-            thumb={item.image ? { src: item.image, alt: item.imageAlt || '' } : undefined}
+            thumb={thumbFor(item)}
             thumbSize="md"
           >
             <Summary text={item.summary} />

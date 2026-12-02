@@ -12,7 +12,7 @@
 // The HTML only ever reaches the page through <Prose> (which sanitizes it) or as plain strings
 // passed to React (src, alt, text), so parsing it here with DOMParser is inert.
 
-import { stripHtml, truncate } from '../../lib/text.js';
+import { stripHtml } from '../../lib/text.js';
 
 const BULLET = /^\s*[•·▪◦]\s*/;
 
@@ -186,13 +186,6 @@ export function firstSentence(text) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   const match = clean.match(/^[\s\S]+?[.!?](?=\s+[A-Z(“"]|$)/);
   return match ? match[0] : clean;
-}
-
-/** A topic page's own opening sentence: its lead, or else its first paragraph. */
-export function topicBlurb(page, max = 150) {
-  if (!page) return '';
-  const source = page.lead || stripHtml((String(page.html || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i) || [])[1] || '');
-  return truncate(firstSentence(source), max);
 }
 
 /** Plain text of a caption, for alt text fallbacks. */

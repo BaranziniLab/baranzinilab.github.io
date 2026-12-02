@@ -94,26 +94,35 @@
 }
 
 .alumni-page__cells {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 0;
   margin: var(--space-1) 0 0;
   min-width: 0;
+}
+
+/* The years · location line is inline text: size its line box to the meta type. */
+.alumni-page__row .alumni-page__cells {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
 }
 
 .alumni-page__cell {
   min-width: 0;
 }
 
-/* Stacked: position on its own line, then "years · location". */
+/* Stacked: position on its own line, then "years · location" as one run of text, so a long
+   location wraps word by word and the separator trails the line instead of opening the next. */
 .alumni-page__cell--position {
-  flex: 1 0 100%;
+  margin-bottom: 2px;
+}
+
+.alumni-page__cell--years,
+.alumni-page__cell--location,
+.alumni-page__cell--years dd,
+.alumni-page__cell--location dd {
+  display: inline;
 }
 
 .alumni-page__cell--years + .alumni-page__cell--location:not(.is-empty) dd::before {
-  content: '·';
-  margin: 0 6px;
+  content: '\00a0\00b7\0020';
   color: var(--ghost);
 }
 
@@ -140,7 +149,7 @@
 }
 
 .alumni-page__position + .alumni-page__institution::before {
-  content: ' · ';
+  content: '\00a0\00b7\0020';
   color: var(--ghost);
 }
 
@@ -205,6 +214,15 @@
 
   .alumni-page__cell--years + .alumni-page__cell--location:not(.is-empty) dd::before {
     content: none;
+  }
+
+  .alumni-page__cell--position {
+    margin-bottom: 0;
+  }
+
+  .alumni-page__cell--years dd,
+  .alumni-page__cell--location dd {
+    display: block;
   }
 
   .alumni-page__head .alumni-page__cells {

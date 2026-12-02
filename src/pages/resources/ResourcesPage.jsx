@@ -14,6 +14,17 @@ function anchorFor(title) {
     .replace(/^-+|-+$/g, '');
 }
 
+/** Image alt text in the data that is a file-page caption, not a description. */
+const ALT_FIXES = {
+  '/images/pages/neo4j-logo-color.png': 'Neo4j logo',
+};
+
+function altFor(image, title) {
+  if (ALT_FIXES[image.src]) return ALT_FIXES[image.src];
+  const alt = (image.alt || '').trim();
+  return alt && !/^file:|\.(png|jpe?g|gif|svg|webp)\b/i.test(alt) ? alt : title;
+}
+
 /** One tool: title, its full description (with every inline link), its download link and its figure. */
 function ToolRow({ item }) {
   const id = anchorFor(item.title);
@@ -25,10 +36,10 @@ function ToolRow({ item }) {
           {item.title}
         </h2>
         {image ? (
-          <div className="resources-page__tool-media">
+          <div className={`resources-page__tool-media${/logo/i.test(image.src) ? ' resources-page__tool-media--logo' : ''}`}>
             <Img
               src={image.src}
-              alt={image.alt || item.title}
+              alt={altFor(image, item.title)}
               width={image.width}
               height={image.height}
               fit="contain"

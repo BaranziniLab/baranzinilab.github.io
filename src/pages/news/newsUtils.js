@@ -40,6 +40,40 @@ export function bodyHasImage(html) {
 }
 
 /**
+ * Art direction for the few story images a centred 4:3 crop would spoil (page-local; the data
+ * carries no crop hints). Anything not listed is cropped from the centre.
+ */
+const IMAGE_CROPS = {
+  // 232×60 ACTRIMS-ECTRIMS logo: show it whole on the plate instead of a blown-up "MS".
+  '/images/news/img-9568-0.png': { fit: 'contain' },
+  // Wide banner: keep its "NSF Convergence Accelerator" title, which sits at the left.
+  '/images/news/convergence-accelerator-banner-v07.jpg': { position: '4% 50%' },
+  // Tall two-panel figure: show panel A (the patient timelines) rather than the middle of it.
+  '/images/news/charlottepaper.jpeg': { position: '50% 0%' },
+};
+
+/** Row thumbnail for a story: { src, alt, fit?, position? } or undefined. */
+export function thumbFor(item) {
+  if (!item?.image) return undefined;
+  return { src: item.image, alt: item.imageAlt || '', ...IMAGE_CROPS[item.image] };
+}
+
+/** Story titles above this length set the H1 at the long-title size (two or three lines, not four). */
+const LONG_STORY_TITLE = 40;
+
+export function titleSizeFor(title) {
+  return String(title || '').length > LONG_STORY_TITLE ? 'long' : 'default';
+}
+
+const decodeHref = (href) => String(href || '').replace(/&amp;/g, '&').trim();
+
+/** The story's links that its HTML does not already show (so nothing is listed twice). */
+export function linksOutsideBody(item) {
+  const inBody = new Set([...String(item?.html || '').matchAll(/href="([^"]*)"/gi)].map((m) => decodeHref(m[1])));
+  return (item?.links || []).filter((l) => l?.href && !inBody.has(decodeHref(l.href)));
+}
+
+/**
  * Figures in the old CMS were saved with alt="". They carry the story, so fall back to a
  * description built from the story title (the item name) instead of hiding them from readers.
  */

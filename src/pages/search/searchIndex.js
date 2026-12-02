@@ -132,6 +132,7 @@ function build() {
         text,
         meta: metaFor(src.type, node, route),
         image: node.photo || node.image || node.thumb || node.thumbnail || null,
+        imagePosition: node.photoPosition || null,
         date: node.date || node.year || '',
         foldTitle: fold(title),
         foldText: fold(text),

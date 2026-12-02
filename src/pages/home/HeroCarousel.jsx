@@ -5,6 +5,12 @@ import './HeroCarousel.css';
 const SWIPE_MIN = 48; // px of horizontal travel before a touch counts as a swipe
 
 /**
+ * Photos (JPEG) fill the frame. Figures and screenshots (PNG, SVG, GIF, WebP) are shown whole on a
+ * --fill plate: a Manhattan plot or a graphical abstract loses its meaning when it is cropped.
+ */
+const isPhoto = (src = '') => /\.jpe?g(\?|#|$)/i.test(src);
+
+/**
  * The home hero: a large image on the left, a navy panel on the right (stacked below 960px),
  * and the original site's teal block under the panel.
  *
@@ -77,25 +83,31 @@ export function HeroCarousel({ slides = [], label = 'Highlights' }) {
       onTouchEnd={onTouchEnd}
     >
       <div className="hero-carousel__media">
-        {slides.map((slide, i) => (
-          <div
-            key={slide.image || i}
-            className={`hero-carousel__image${i === index ? ' is-active' : i === prev ? ' is-prev' : ''}`}
-            aria-hidden={i === index ? undefined : true}
-          >
-            <Img
-              src={slide.image}
-              alt={slide.imageAlt || slide.title}
-              ratio="3/2"
-              fit="cover"
-              position="0% 0%"
-              rounded={false}
-              frame={false}
-              eager={i === 0}
-              style={{ height: '100%' }}
-            />
-          </div>
-        ))}
+        {slides.map((slide, i) => {
+          const photo = isPhoto(slide.image);
+          return (
+            <div
+              key={slide.image || i}
+              className={`hero-carousel__image${photo ? '' : ' hero-carousel__image--figure'}${
+                i === index ? ' is-active' : i === prev ? ' is-prev' : ''
+              }`}
+              aria-hidden={i === index ? undefined : true}
+            >
+              <Img
+                src={slide.image}
+                alt={slide.imageAlt || slide.title}
+                ratio="3/2"
+                fit={photo ? 'cover' : 'contain'}
+                position={photo ? '0% 0%' : undefined}
+                rounded={false}
+                frame={false}
+                blend={!photo}
+                eager={i === 0}
+                style={{ height: '100%' }}
+              />
+            </div>
+          );
+        })}
       </div>
 
       <div className="hero-carousel__panel">

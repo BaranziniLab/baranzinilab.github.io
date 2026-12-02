@@ -1,22 +1,50 @@
 import { useParams } from 'react-router';
 import { PageLayout, Portrait, Prose, NotFoundPage, SmartLink, Icon } from '../../components';
 import people from '../../data/people.json';
-import { departmentOf } from './peopleUtils.js';
 import PersonPublications from './PersonPublications.jsx';
 import './PersonPage.css';
 
-// Route /people/:slug (original /people/<slug>): portrait with position and department beside it,
+// Route /people/:slug (original /people/<slug>): portrait with position and contact facts beside it,
 // the full bio, then every publication on the profile.
 export default function PersonPage() {
   const { slug } = useParams();
   const person = people.find((p) => p.slug === slug);
   if (!person) return <NotFoundPage />;
 
-  const department = departmentOf(person);
   const email = person.contact?.email;
   const phone = person.contact?.phone;
   const links = (person.links || []).filter((l) => l && l.href);
   const pubCount = person.publicationList?.length || 0;
+
+  // No department fact: everyone in the lab is in Neurology (owner's decision).
+  const facts = [
+    email && {
+      label: 'Email',
+      value: (
+        <a className="person-page__contact" href={`mailto:${email}`}>
+          <Icon name="mail" size={16} />
+          <span>{email}</span>
+        </a>
+      ),
+    },
+    phone && {
+      label: 'Phone',
+      value: (
+        <a className="person-page__contact" href={`tel:${String(phone).replace(/[^\d+]/g, '')}`}>
+          <Icon name="phone" size={16} />
+          <span>{phone}</span>
+        </a>
+      ),
+    },
+    pubCount && {
+      label: 'Publications',
+      value: (
+        <a href="#publications" className="num">
+          {pubCount} {pubCount === 1 ? 'publication' : 'publications'}
+        </a>
+      ),
+    },
+  ].filter(Boolean);
 
   return (
     <PageLayout title={person.name} docTitle={person.name} className="person-page">
@@ -33,46 +61,16 @@ export default function PersonPage() {
 
         <div className="person-page__facts">
           {person.position ? <p className="person-page__position">{person.position}</p> : null}
-          <dl className="person-page__list">
-            {department ? (
-              <div className="person-page__fact">
-                <dt>Department</dt>
-                <dd>{department}</dd>
-              </div>
-            ) : null}
-            {email ? (
-              <div className="person-page__fact">
-                <dt>Email</dt>
-                <dd>
-                  <a className="person-page__contact" href={`mailto:${email}`}>
-                    <Icon name="mail" size={16} />
-                    <span>{email}</span>
-                  </a>
-                </dd>
-              </div>
-            ) : null}
-            {phone ? (
-              <div className="person-page__fact">
-                <dt>Phone</dt>
-                <dd>
-                  <a className="person-page__contact" href={`tel:${String(phone).replace(/[^\d+]/g, '')}`}>
-                    <Icon name="phone" size={16} />
-                    <span>{phone}</span>
-                  </a>
-                </dd>
-              </div>
-            ) : null}
-            {pubCount ? (
-              <div className="person-page__fact">
-                <dt>Publications</dt>
-                <dd>
-                  <a href="#publications" className="num">
-                    {pubCount} {pubCount === 1 ? 'publication' : 'publications'}
-                  </a>
-                </dd>
-              </div>
-            ) : null}
-          </dl>
+          {facts.length ? (
+            <dl className="person-page__list">
+              {facts.map((fact) => (
+                <div className="person-page__fact" key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
           {links.length ? (
             <ul className="person-page__links">
               {links.map((l) => (

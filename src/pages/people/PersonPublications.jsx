@@ -30,6 +30,7 @@ function Authors({ text, surname }) {
  */
 export default function PersonPublications({ person }) {
   const listId = useId();
+  const resultsId = useId();
   const statusId = useId();
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
@@ -95,12 +96,14 @@ export default function PersonPublications({ person }) {
       {total > INITIAL ? (
         <div className="person-page__pubs-tools">
           <SearchField
+            mode="filter"
+            size="md"
             className="person-page__pubs-filter"
             label="Filter publications"
             placeholder="Filter by title, journal or author"
             value={query}
             onChange={setQuery}
-            onSearch={() => {}}
+            aria-controls={resultsId}
           />
           <p className="person-page__pubs-status num" id={statusId} aria-live="polite">
             {status}
@@ -108,9 +111,16 @@ export default function PersonPublications({ person }) {
         </div>
       ) : null}
 
-      {visible.length ? (
-        <div ref={listRef}>
-          <RowList id={listId} density="compact" className="person-page__pubs-list" aria-describedby={total > INITIAL ? statusId : undefined}>
+      {/* Without the filter bar the list sits right under the section rule: no second hairline. */}
+      <div id={resultsId} ref={listRef}>
+        {visible.length ? (
+          <RowList
+            id={listId}
+            density="compact"
+            flush={total <= INITIAL}
+            className="person-page__pubs-list"
+            aria-describedby={total > INITIAL ? statusId : undefined}
+          >
             {visible.map((it) => (
               <Row
                 key={it.key}
@@ -130,19 +140,19 @@ export default function PersonPublications({ person }) {
               </Row>
             ))}
           </RowList>
-        </div>
-      ) : (
-        <EmptyState
-          title={`No publications match “${query.trim()}”`}
-          action={
-            <Button variant="secondary" size="sm" onClick={() => setQuery('')}>
-              Clear filter
-            </Button>
-          }
-        >
-          Try a word from the title, a journal or an author’s surname.
-        </EmptyState>
-      )}
+        ) : (
+          <EmptyState
+            title={`No publications match “${query.trim()}”`}
+            action={
+              <Button variant="secondary" size="sm" onClick={() => setQuery('')}>
+                Clear filter
+              </Button>
+            }
+          >
+            Try a word from the title, a journal or an author’s surname.
+          </EmptyState>
+        )}
+      </div>
 
       {collapsible ? (
         <div className="person-page__pubs-more">

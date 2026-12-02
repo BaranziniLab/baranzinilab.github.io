@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { PageLayout, Prose, Card, Kicker, RowList, Row, SectionHeader } from '../../components';
-import { site } from '../../lib/site.js';
+import { site, stripHtml as textOf } from '../../lib';
 import pages from '../../data/pages.json';
-import { toCrumbs, textOf, telHref } from './aboutUtils.jsx';
+import { toCrumbs, telHref } from './aboutUtils.js';
 import './ContactPage.css';
 
 const FIELD = { phone: /^(phone|tel|telephone)$/i, fax: /^fax$/i, email: /^e-?mail$/i };
@@ -73,6 +73,8 @@ export default function ContactPage() {
       title={page.title}
       lead={page.lead}
       breadcrumbs={toCrumbs(page.breadcrumbs)}
+      sidebarOmit={['support']}
+      sidebarRule={false}
       className="contact-page"
     >
       <div className="contact-page__details">

@@ -7,6 +7,7 @@
 }
 
 /* ── Filter bar ──────────────────────────────────────── */
+/* Shared Field + SearchField (filter mode) and Select, all 40px; the grid only decides the columns. */
 .publications-page__filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 132px);
@@ -17,78 +18,20 @@
   scroll-margin-top: var(--scroll-offset);
 }
 
-.publications-page__field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.publications-page__field--search {
+.publications-page__filter--search {
   grid-area: search;
 }
 
-.publications-page__field:nth-child(2) {
+.publications-page__filter--journal {
   grid-area: journal;
 }
 
-.publications-page__field:nth-child(3) {
+.publications-page__filter--year {
   grid-area: year;
 }
 
-.publications-page__label {
-  color: var(--muted);
-  font-size: var(--fs-xs);
-  line-height: var(--lh-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tr-caps);
-  text-transform: uppercase;
-}
-
-.publications-page__select {
-  position: relative;
-  min-width: 0;
-}
-
-.publications-page__select select {
-  display: block;
-  width: 100%;
-  height: 38px;
-  padding: 0 36px 0 12px;
-  border: 1px solid transparent;
-  border-radius: var(--r-element);
-  background: var(--fill);
-  color: var(--ink);
-  font-size: var(--fs-md);
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: pointer;
-  appearance: none;
-  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-
-.publications-page__select select:hover {
-  background: var(--fill-strong);
-}
-
-.publications-page__select select:focus-visible {
-  background: var(--paper);
-  border-color: var(--blue);
-  border-radius: var(--r-element);
-}
-
-.publications-page__select-icon {
-  position: absolute;
-  top: 50%;
-  right: 12px;
-  color: var(--muted);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
 /* One row of three controls when the column is wide enough. */
-@container (min-width: 700px) {
+@container (min-width: 640px) {
   .publications-page__filters {
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 132px);
     grid-template-areas: 'search journal year';

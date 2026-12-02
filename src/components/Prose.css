@@ -16,6 +16,10 @@
   max-width: var(--measure-prose);
 }
 
+.prose--measure-narrow {
+  max-width: var(--measure-narrow);
+}
+
 .prose > :first-child {
   margin-top: 0;
 }

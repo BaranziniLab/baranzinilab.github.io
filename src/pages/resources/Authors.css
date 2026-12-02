@@ -1,0 +1,4 @@
+/* One author ("Brilot F") never splits across lines. */
+.publication-author {
+  white-space: nowrap;
+}

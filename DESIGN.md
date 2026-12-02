@@ -6,7 +6,8 @@ Biorouter design language (minimal, calm, precise), set in a National Geographic
 - **Stack:** Vite + React 19 + react-router 7 (`createBrowserRouter`), plain JSX, plain CSS.
 - **Font:** Figtree (self-hosted, `@fontsource-variable/figtree`), the closest open-license match to
   National Geographic's proprietary Geograph. Never reference National Geographic's font files.
-- **Living reference:** `/design` renders every component below with sample content.
+- **Living reference:** `/design` renders every component below with sample content
+  (`/design?layout=long` and `/design?layout=title` show the PageLayout variants).
 
 ```
 src/
@@ -29,7 +30,10 @@ scripts/qa/                   screenshot + layout checks (see QA)
 1. **Calm.** White paper, flat surfaces. Nothing glows, bounces or gradients.
 2. **Fills before lines.** Cards, fields, chips and secondary buttons rest on `--fill` with a
    transparent 1px border, and step to `--fill-strong` on hover. Lines are structural only: row
-   separators, section rules, the header edge, table rules.
+   separators, section rules, the header edge, table rules. **A fill never sits on a fill:** a filled
+   surface (Card, EmptyState, sidebar card) sets `--control-ground: var(--paper)` (and `--control-hover`),
+   and every control (secondary Button, Chip, SearchField, Select) paints `var(--control-ground, var(--fill))`,
+   so controls inside a filled surface rest on paper automatically. Write new controls the same way.
 3. **Rows, not cards, for anything enumerable.** Publications, news, alumni, search results,
    openings: hairline-separated rows (`RowList` + `Row`). A card is for one standalone thing.
    A box never sits inside a box.
@@ -84,6 +88,7 @@ All text tokens pass WCAG AA on `--paper` and `--fill`.
 | `--fs-h3` | 17 / 24 | Row titles, card titles |
 | `--fs-h2` | 24 / 32 | Section titles, prose h2 |
 | `--fs-title` | clamp(30px, 3.2vw, 44px) / 1.1 | Page H1 |
+| `--fs-title-long` | clamp(24px, 2.4vw, 34px) / 1.18 (`--lh-title-long`) | Page H1 of a long title (`titleSize="long"`) |
 | `--fs-display` | clamp(36px, 5vw, 64px) / 1.04 | Home hero headline |
 
 Headlines: weight 600, tracking `--tr-tight` (−0.02em; display −0.03em), `text-wrap: balance`.
@@ -94,7 +99,8 @@ Use `font-variant-numeric: tabular-nums` (`.num`) for years, counts, page number
 
 - Space: `--space-1…9` = 4, 8, 12, 16, 24, 32, 48, 64, 96. `--section-gap` = clamp(56px, 7vw, 96px).
 - Measure: `.wrap` = `min(100% - 2 × --gutter, 1240px)` centred; `--gutter` = max(20px, 5vw).
-  Prose measure `--measure-prose` = 72ch (opt-in via `<Prose measure>`).
+  Prose measure `--measure-prose` = 72ch (`<Prose measure>`), `--measure-narrow` = 68ch for editorial
+  pages (`<Prose measure="narrow">`), `--measure-title-long` = 34ch (long H1).
 - Radii: `--r-inner` 4 (chips' inner, code), `--r-element` 8 (buttons, fields, menu items, row hover),
   `--r-container` 12 (cards, images, dropdown), `--r-surface` 16 (hero images), `--r-full` (circles, pills).
 - Controls: `--h-control` 32, `--h-cta` 40, `--h-touch` 44.
@@ -112,7 +118,7 @@ Use `font-variant-numeric: tabular-nums` (`.num`) for years, counts, page number
 | < 1024 (`max-width: 1023px`) | Sidebar moves under the content (cards in 2 columns); section pages become a chip row under the H1 |
 | < 960 (`max-width: 959px`) | Header becomes one 60px row: wordmark, search link, 44px menu button → full-height menu panel |
 | ≤ 720 | UCSF bar shows logo + 3 compact links (university name is visually hidden) |
-| ≤ 640 | Rows stack their aside; thumbnails shrink to 88px; sidebar cards 1 column; `ratioSm` applies |
+| ≤ 640 | Rows stack their aside (unless `asideInline`); thumbnails shrink to 88px; sidebar cards 1 column; `ratioSm` applies; the current breadcrumb truncates to one line |
 | ≤ 560 | Footer one column |
 
 Write media queries with these numbers (`max-width: 1023px`, `959px`, `640px`).
@@ -161,11 +167,14 @@ export default function AboutPage() {
 
 Renders: breadcrumbs → kicker → H1 (+ optional muted second line) → lead → (chip row < 1024px) →
 optional hero → main column + sidebar. It sets `document.title` to "<title> | Baranzini Lab".
+A string title wraps after slashes in the H1 and the breadcrumbs ("Immunology/Microbiology"), so pages
+no longer need their own `slashBreaks` for it.
 
 | Prop | Default | Meaning |
 |---|---|---|
 | `title` | required | H1 (string or node) |
 | `titleMuted` | – | Second line of the H1 in `--soft` (the two-tone headline) |
+| `titleSize` | `'auto'` | `'auto'` = `'long'` when the title text is over 70 characters · `'default'` · `'long'` = `--fs-title-long` (24–34px) on a 34ch measure, so a 150-character publication or news title runs 3–4 lines instead of 6–7 |
 | `docTitle` | `title` text | `<title>` override (`""` gives just "Baranzini Lab") |
 | `kicker` | section label | Eyebrow above the H1; hidden automatically when it equals the title; `false` hides |
 | `lead` | – | Intro paragraph(s), 20/30 |
@@ -175,8 +184,17 @@ optional hero → main column + sidebar. It sets `document.title` to "<title> | 
 | `headerAside` | – | Node right of the H1 (e.g. a `Button`) |
 | `sidebar` | `true` | `true` = SectionNav + Support + Join; `false` = full width; node = custom sidebar |
 | `sidebarBefore` / `sidebarAfter` | – | Extra blocks around Support/Join (e.g. `LatestNewsBlock`) |
+| `sidebarOmit` | – | Default-sidebar blocks to leave out: array of `'nav'` · `'support'` · `'join'` (e.g. `['support']` on /contact, which prints its own "Support Our Work") |
+| `sidebarStart` | `'content'` | `'title'` starts the sidebar level with the kicker/H1, as on the original site; the H1, lead, chips and hero then sit in the main column (the hero is main-column width) |
+| `sidebarRule` | `'auto'` | Below 1024px the stacked sidebar starts with a hairline. `'auto'` drops it (and its padding) when the main column ends with a `RowList`, whose last row already draws one; `true` keeps it, `false` always drops it |
 | `subnav` | `true` | `false` hides the < 1024px chip row |
 | `className` | – | Your page block name (e.g. `team-page`) |
+
+```jsx
+<PageLayout title={pub.title} titleSize="long">…</PageLayout>          // automatic above 70 characters anyway
+<PageLayout title="Contact Us" sidebarOmit={['support']} sidebarRule={false}>…</PageLayout>
+<PageLayout title="Genetics" lead={lead} sidebarStart="title">…</PageLayout>
+```
 
 Rules: one H1 per page (PageLayout's). Sections inside the main column use `SectionHeader` (h2).
 Space top-level sections with `.page-section` (adds `--section-gap` between siblings). The home page
@@ -196,11 +214,14 @@ A `RowList` directly after it drops its own top hairline.
 
 ### Headline
 `<Headline first="Exploring the genetics" second="of complex diseases." />` · props: `as` ('h1'), `size`
-('display' | 'title'), `first`, `second`. One per page (the home hero). Inner pages use PageLayout's `titleMuted`.
+('display' | 'title'), `first`, `second`, `measure` (max width: a number = `ch`, or any CSS length;
+e.g. `measure={24}` → 24ch, `measure="640px"`). One per page (the home hero). Inner pages use PageLayout's `titleMuted`.
 
 ### Prose
 `<Prose html={record.html} />` renders HTML from the data. Props: `html`, `size` ('md' 16px | 'sm' 14px),
-`measure` (cap at 72ch), `as`, `className`; or children instead of `html`.
+`measure` (`'narrow'` 68ch for editorial pages such as research articles and stories · `'default'` or
+`true` 72ch · `'none'` or `false`, the default: the column's width), `as`, `className`; or children
+instead of `html`. Example: `<Prose html={section.html} measure="narrow" />`.
 - Sanitized with DOMPurify (no scripts/styles/handlers; `class` and `style` attributes are dropped).
   Iframes are kept only from YouTube, Vimeo, Google, UCSF, Box; they become responsive 16:9.
 - Expects plain semantic HTML: `p, h2–h4, ul/ol/li, blockquote, table, figure/figcaption, img, a,
@@ -213,7 +234,8 @@ A `RowList` directly after it drops its own top hairline.
 ### Button
 `variant`: 'primary' (`--cta`, one per view) | 'secondary' (fill) | 'ghost' (blue text + → arrow).
 `size`: 'md' 40px | 'sm' 32px. `to` / `href` make it a link (external → new tab + ↗); otherwise a
-`<button type="button">`. Also `icon`, `arrow`, `block`, `disabled`, `onClick`.
+`<button type="button">`. Also `icon`, `arrow`, `block`, `disabled`, `onClick`. A secondary button
+inside a Card, EmptyState or sidebar card rests on `--paper` automatically (`--control-ground`).
 ```jsx
 <Button to="/openings">See open positions</Button>
 <Button variant="secondary" href={pub.doiUrl} size="sm">DOI</Button>
@@ -223,7 +245,9 @@ A `RowList` directly after it drops its own top hairline.
 ### Card
 One standalone object on `--fill`, radius 12, no border/shadow. `as`, `to`/`href` (whole card is a link,
 hovers to `--fill-strong`), `tone` ('fill' | 'wash-blue' | 'wash-teal' | 'paper'), `padding` ('sm' | 'md' | 'lg').
-Inside a card, `h2/h3` are 17px and `p` is 14px muted. Controls inside a card rest on `--paper` automatically.
+Bare `<h2>`/`<h3>` children are 17px and bare `<p>` children 14px muted; anything with a class (a `Kicker`,
+a page's own `__title`) and nested components (Prose, rows) keep their own styles, so a
+`<Kicker as="h2">` inside a Card stays a kicker. Controls inside a card rest on `--paper` automatically.
 
 ### RowList + Row
 ```jsx
@@ -237,11 +261,19 @@ Inside a card, `h2/h3` are 17px and `p` is 14px muted. Controls inside a card re
 </RowList>
 ```
 RowList: `as` ('ul' | 'ol'), `density` ('default' 24px | 'compact' 16px padding), `flush`, `label`.
-Row: `title` (node), `to`/`href`, `titleAs` ('h3'), `eyebrow` (teal caps label, e.g. journal), `meta`
-(one quiet 13px line), `children` (14px muted description), `thumb` ({ src, alt, ratio?, fit? } or
-{ name, src } for people), `thumbSize` ('sm' 64 | 'md' 128 | 'lg' 200), `thumbShape` ('rect' | 'square' |
-'circle' → Portrait with initials), `aside` (right column; drops under on phones), `stretched` (whole row
-clickable; nested links in meta/children/aside still work). Hover = a neutral fill behind the row.
+Row: `title` (node; a string wraps after slashes), `to`/`href`, `titleAs` ('h3'), `eyebrow` (teal caps
+label, e.g. journal), `meta` (one quiet 13px line), `children` (14px muted description), `thumb`
+({ src, alt, ratio?, fit?, position? } or { name, src, position? } for people), `thumbSize` ('sm' 64 |
+'md' 128 | 'lg' 200), `thumbShape` ('rect' | 'square' | 'circle' → Portrait with initials), `aside` (right
+column; drops under the body on phones), `asideInline` (keep the aside at the right on phones too: for a
+small trailing icon, arrow or year), `stretched` (whole row clickable; nested links in
+meta/children/aside still work). Hover = a neutral fill behind the row.
+`thumb.position` is the crop's object-position, for square, rect **and** circle thumbs:
+```jsx
+<Row to={p.route} title={p.name} meta={p.position} thumbShape="circle" thumbSize="sm"
+     thumb={{ name: p.name, src: p.photo, position: p.photoPosition }} />
+<Row href={link.href} title={link.label} aside={<Icon name="external" />} asideInline />
+```
 
 ### Chip / ChipRow
 `<ChipRow label="Filter by journal">…</ChipRow>` wraps (never overflows).
@@ -256,9 +288,25 @@ clickable; nested links in meta/children/aside still work). Hover = a neutral fi
 
 ### Img
 `<Img src alt ratio="16/9" />` — lazy, fixed aspect ratio (no layout shift), removed if it fails.
-Props: `src`, `alt` (required; `""` if decorative), `ratio` or `width`+`height`, `ratioSm` (< 640px),
-`fit` ('cover' | 'contain'), `position`, `rounded` (true 12 | 'surface' 16 | 'element' 8 | false),
-`caption`, `credit`, `eager` (above the fold), `frame` (fill behind letterboxing), `className`.
+Props: `src`, `alt` (required; `""` if decorative), `ratio` or `width`+`height`, `ratioSm` (narrow
+ratio), `ratioSmBy` ('viewport' = window ≤ 640px, the default · 'container' = the space the image sits in
+is ≤ `ratioSmAt` px), `ratioSmAt` (480 | 560 | 600 | 640 default | 720; container mode only), `fit`
+('cover' | 'contain'), `position`, `rounded` (true 12 | 'surface' 16 | 'element' 8 | false; default
+true, false when `natural`), `caption`, `credit`, `eager` (above the fold), `frame` (fill behind
+letterboxing; default true, false when `natural`), `natural`, `maxHeight`, `blend`, `className`
+(image box), `imgClassName`.
+- `natural`: the file at its own size, never enlarged (`width: auto; max-width: 100%`); ignores
+  `ratio`. Pass the file's `width`/`height` so its space is reserved. `maxHeight` (px number or CSS
+  length) caps a tall one.
+- `blend`: `mix-blend-mode: multiply`, so a white-background figure takes the colour of the plate
+  behind it: the frame's `--fill`, or your own fill plate when `frame={false}`.
+- `ratioSmBy="container"`: the narrow ratio follows the column/card the image is in (container query
+  on a wrapper that fills the parent), not the window. Give the parent a definite width in a flex row.
+```jsx
+<Img src="/images/news/img-9568-0.png" alt="MS Virtual 2020 …" width={232} height={60} natural />
+<Img src={fig.src} alt={fig.alt} width={fig.width} height={fig.height} blend />
+<Img src={n.image} alt="" ratio="4/3" ratioSm="16/9" ratioSmBy="container" ratioSmAt={600} />
+```
 Root-relative `src` gets the deploy base automatically (also in Portrait, Row thumbs, Prose).
 
 ### Pagination + usePagination
@@ -272,18 +320,62 @@ ellipsis after 7 pages, scrolls `#main` into view on change. Props: `param` ('pa
 
 ### SearchField
 `<SearchField />` (header size) · `<SearchField size="lg" value={q} onChange={setQ} onSearch={run} />`.
-Without `onSearch` it navigates to `/search?q=`. Props: `size` ('sm' | 'lg'), `label` (visually hidden),
-`placeholder`, `defaultValue`, `value`/`onChange`, `onSearch`, `autoFocus`, `id`. Use it for list filters too.
+Without `onSearch` it navigates to `/search?q=`. Props: `mode` ('search' | 'filter'), `size` ('sm' 38px |
+'md' 40px | 'lg' 52px), `label` (visually hidden; `false` when a `<Field htmlFor>` labels it),
+`placeholder`, `defaultValue`, `value`/`onChange(value)`, `onSearch`, `autoFocus`, `id`; other props
+(`aria-controls`, `aria-describedby`, …) go on the input.
+
+**Filter mode** (in-page list filters): no form, no submit button, never navigates; typing calls
+`onChange(value)`, Escape clears it (`onChange('')`), Enter calls `onSearch(q)` if given; a decorative
+search icon sits at the left. Use `size="md"` so it lines up with `Select` and `Button`.
+```jsx
+<SearchField mode="filter" size="md" label="Filter alumni" placeholder="Filter by name, position or place"
+             value={query} onChange={setQuery} aria-controls="alumni-list" />
+```
+
+### Select and Field (filter bars)
+`Select` is a native `<select>` in the field style: `--fill` (or the surface's `--control-ground`),
+`--fill-strong` on hover, paper with a blue edge on focus (plus the cyan ring for keyboard focus),
+chevron at the right, 40px (`size="sm"`: 32px). `onChange` receives the **value** first, like SearchField.
+Props: `label` (visible label via `Field`), `value`, `defaultValue`, `onChange(value, event)`, `size`
+('md' | 'sm'), `id` (auto), `hint`, `disabled`, `name`, `className` (outer element); other props
+(`aria-*`, `required`) go on the `<select>`.
+`Field` puts a visible 12px caps label over any control: `label`, `htmlFor` (the control's id; renders a
+real `<label>`), `hint`, `as`, `className`.
+```jsx
+<div className="publications-page__filters">            {/* page grid decides the columns */}
+  <Field label="Title or author" htmlFor="pub-q">
+    <SearchField id="pub-q" mode="filter" size="md" label={false} value={text} onChange={setText} />
+  </Field>
+  <Select label="Journal" value={journal} onChange={(v) => setFilter('journal', v)}>
+    <option value="">All journals</option>
+    {journals.map((j) => <option key={j.slug} value={j.slug}>{j.name} ({j.count})</option>)}
+  </Select>
+  <Select label="Year" value={year} onChange={(v) => setFilter('year', v)}>…</Select>
+</div>
+```
 
 ### Sidebar blocks
 `SectionNav` (section pages with a teal rail on the current one; auto from the URL; `section`, `title`),
 `SupportBlock` (text only, no donate link), `JoinBlock` (positions from `site.sidebar.join`),
-`ResearchProjectsBlock`, `LatestNewsBlock({ items, title, moreTo, moreLabel })` (items: `{ title,
-route|to|href|slug, date, image, imageAlt }`), `DefaultSidebar({ before, after })`.
+`ResearchProjectsBlock({ ctaVariant, ctaProps })` (`ctaVariant`: 'ghost' default "Learn more →" ·
+'primary' the light-blue button, as on the home page · 'secondary'; solid variants are 40px unless
+`ctaProps={{ size: 'sm' }}`; `ctaProps` = any extra Button props), `LatestNewsBlock({ items, title,
+moreTo, moreLabel })` (items: `{ title, route|to|href|slug, date, image, imageAlt }`),
+`DefaultSidebar({ before, after, omit })` (`omit`: array of 'nav' | 'support' | 'join').
+Each block's heading id comes from `useId()` (`sb-join-…`), so a block can appear twice on a page.
+Blocks set `--control-ground: var(--paper)` like Card. Labels wrap after slashes.
+```jsx
+<ResearchProjectsBlock ctaVariant="primary" />        // home: replaces pages/home/HomeResearchBlock.jsx
+```
 
 ### Others
-- `Breadcrumbs({ items })` — PageLayout makes these; use directly only outside PageLayout.
-- `EmptyState({ title, children, action, icon })` — "no results" box on `--fill`.
+- `Breadcrumbs({ items, label })` — PageLayout makes these; use directly only outside PageLayout
+  (`label` = the nav's accessible name, default "Breadcrumb"). Separators trail their crumb, so a wrapped
+  line never starts with "/"; labels wrap at slashes; below 640px the current crumb is one line with an
+  ellipsis and its full text in `title` (pages no longer need their own truncation CSS).
+- `EmptyState({ title, children, action, icon })` — "no results" box on `--fill`; a secondary Button,
+  Chip or field inside rests on `--paper`.
 - `Reveal({ as, delay })` — 8px rise + fade on first scroll into view. Not for above-the-fold content.
 - `SmartLink({ to | href })` — one link for data hrefs: internal → router Link, files → base-prefixed `<a>`,
   external → new tab. Use it whenever an href comes from JSON.
@@ -294,7 +386,10 @@ route|to|href|slug, date, image, imageAlt }`), `DefaultSidebar({ before, after }
 `useDocumentTitle(title)`, `sectionForPath(pathname)`, `sectionByKey(key)`, `currentChild(section, pathname)`,
 `site` (site.json), `asset(path)`, `isExternal(href)`, `toInternal(href)`, `stripHtml(html)`,
 `truncate(text, n)`, `initials(name)`, `fold(text)` (accent-insensitive compare), `formatDate('2026-04-27')`
-→ "April 27, 2026", `titleFromSlug(slug)`.
+→ "April 27, 2026", `titleFromSlug(slug)`, `slashBreaks(text)` (a `<wbr>` after every "/" so
+"Immunology/Microbiology/Molecular Biology" wraps at slashes; returns non-strings unchanged, so it is safe
+to call twice: `import { slashBreaks } from '../../lib'`). PageLayout's H1, Breadcrumbs, Row titles and the
+sidebar link lists already apply it.
 
 ## 6. Writing a page
 
@@ -366,6 +461,9 @@ without 24px clearance, widths ≤ 480; inline links in sentences exempt), `cons
 `request-failed`, and with `--redirects` the legacy redirects in `routes.json`. `--json -` prints the JSON
 to stdout; `--ignore type1,type2` skips types; `--quiet` prints only the summary. Mark intentional
 decorative overlaps with `data-qa-ignore` (sparingly).
+
+Keep your own QA outputs and helper scripts (crop scripts and the like) in a folder of your own;
+never overwrite another person's or agent's helper.
 
 `scripts/qa/routes.json`: `static` (every static route), `dynamic` (2 samples per `/:slug` route),
 `extra` (a 404), `redirects` (legacy path → expected target). Update it when you add routes.

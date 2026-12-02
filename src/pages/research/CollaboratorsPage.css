@@ -1,17 +1,13 @@
-/* /collaborators: group photo, then the collaborating groups as link rows. */
+/* /collaborators: group photo (the layout's hero), then the collaborating groups as link rows. */
 
 .collab-page__flow > * + * {
   margin-top: var(--space-7);
 }
 
-.collab-page__prose {
-  max-width: 68ch;
-}
-
+/* The external-link mark at the right of each row: teal like every arrow, nudged on hover. */
 .collab-page__ext {
-  display: inline-block;
-  margin-left: 6px;
-  vertical-align: -2px;
+  display: block;
+  margin-top: 3px;
   color: var(--teal-dark);
   transition: transform var(--dur-fast) var(--ease);
 }

@@ -39,6 +39,14 @@
   max-width: 28ch;
 }
 
+/* titleSize="long" (or 'auto' with a title over 70 characters): a 150-character publication or news
+   title runs three or four lines instead of seven. */
+.page-layout .page-layout__title--long {
+  max-width: var(--measure-title-long);
+  font-size: var(--fs-title-long);
+  line-height: var(--lh-title-long);
+}
+
 .page-layout__title-soft {
   display: block;
   color: var(--soft);
@@ -96,6 +104,20 @@
   min-width: 0;
 }
 
+/* sidebarStart="title": header = breadcrumbs only; the H1, lead, chips and hero open the main
+   column, and the sidebar starts level with the kicker. */
+.page-layout--start-title .page-layout__body {
+  margin-top: 0;
+}
+
+.page-layout--start-title .page-layout__aside {
+  margin-top: var(--space-6);
+}
+
+.page-layout--start-title .page-layout__content {
+  margin-top: var(--space-7);
+}
+
 @media (max-width: 1240px) {
   .page-layout--sidebar .page-layout__body {
     grid-template-columns: minmax(0, 1fr) 300px;
@@ -128,6 +150,27 @@
 
   .page-layout__aside > .sidebar-block + .sidebar-block {
     margin-top: 0;
+  }
+
+  .page-layout--start-title .page-layout__aside {
+    margin-top: 0;
+  }
+
+  /* No double hairline: when the main column ends with a RowList (its last row already draws a
+     hairline), the stacked sidebar drops its own rule and the padding under it. sidebarRule={true}
+     keeps the rule; sidebarRule={false} always drops it. */
+  .page-layout:not(.page-layout--rule) .page-layout__main:has(> .row-list:last-child) + .page-layout__aside,
+  .page-layout:not(.page-layout--rule) .page-layout__main:has(> :last-child > .row-list:last-child) + .page-layout__aside,
+  .page-layout:not(.page-layout--rule) .page-layout__main:has(> :last-child > :last-child > .row-list:last-child) + .page-layout__aside,
+  .page-layout:not(.page-layout--rule)
+    .page-layout__main:has(> :last-child > :last-child > :last-child > .row-list:last-child)
+    + .page-layout__aside,
+  .page-layout:not(.page-layout--rule)
+    .page-layout__main:has(> :last-child > :last-child > :last-child > :last-child > .row-list:last-child)
+    + .page-layout__aside,
+  .page-layout--no-rule .page-layout__aside {
+    padding-top: 0;
+    border-top: 0;
   }
 }
 

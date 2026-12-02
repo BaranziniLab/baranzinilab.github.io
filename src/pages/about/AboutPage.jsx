@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { PageLayout, Img, Prose, RowList, Row, SectionHeader, Icon } from '../../components';
-import { site } from '../../lib/site.js';
+import { PageLayout, Prose, RowList, Row, SectionHeader, Icon } from '../../components';
 import pages from '../../data/pages.json';
-import { toCrumbs, hostOf, textOf, TrailingIcon } from './aboutUtils.jsx';
+import { stripHtml as textOf } from '../../lib';
+import { toCrumbs, hostOf } from './aboutUtils.js';
 import './AboutPage.css';
 
 /**
@@ -19,39 +19,24 @@ function splitMembership(html = '') {
   });
   return {
     intro: html.slice(0, match.index).trim(),
-    heading: textOf(match[1]).replace(/[\s:]+$/, ''),
+    // Verbatim, colon included: the line introduces the list below it.
+    heading: textOf(match[1]),
     links,
     after: html.slice(match.index + match[0].length).trim(),
   };
 }
 
+/**
+ * /about. No hero: the old group photo is retired (owner's decision), so the page opens on the
+ * title and lead, then the intro line and the "member of" institutions as external link rows.
+ */
 export default function AboutPage() {
   const page = pages['/about'];
   const { intro, heading, links, after } = useMemo(() => splitMembership(page.html), [page.html]);
-  const hero = page.heroImage;
 
   return (
-    <PageLayout
-      title={page.title}
-      lead={page.lead}
-      breadcrumbs={toCrumbs(page.breadcrumbs)}
-      className="about-page"
-      hero={
-        hero ? (
-          <Img
-            src={hero.src}
-            alt={hero.alt || `${site.labName} members on a group hike`}
-            ratio="21/8"
-            ratioSm="4/3"
-            position="center 12%"
-            rounded="surface"
-            eager
-            className="about-page__hero"
-          />
-        ) : null
-      }
-    >
-      {intro ? <Prose html={intro} className="about-page__intro" /> : null}
+    <PageLayout title={page.title} lead={page.lead} breadcrumbs={toCrumbs(page.breadcrumbs)} className="about-page">
+      {intro ? <Prose html={intro} measure className="about-page__intro" /> : null}
 
       {links.length ? (
         <section className="about-page__members" aria-labelledby={heading ? 'about-members' : undefined}>
@@ -63,14 +48,10 @@ export default function AboutPage() {
                   key={link.href}
                   href={link.href}
                   titleAs="p"
-                  title={
-                    <TrailingIcon
-                      text={link.label}
-                      className="about-page__nowrap"
-                      icon={<Icon name="external" size={15} className="about-page__ext" />}
-                    />
-                  }
+                  title={link.label}
                   meta={hostOf(link.href)}
+                  aside={<Icon name="external" size={16} className="about-page__ext" />}
+                  asideInline
                   className="about-page__member"
                 />
               ) : (
@@ -81,7 +62,7 @@ export default function AboutPage() {
         </section>
       ) : null}
 
-      {after ? <Prose html={after} className="about-page__after" /> : null}
+      {after ? <Prose html={after} measure className="about-page__after" /> : null}
     </PageLayout>
   );
 }

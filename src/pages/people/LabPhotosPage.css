@@ -1,6 +1,7 @@
 /* Lab Photos (/lab-photos): a short photo essay. Each photo keeps its own proportions and is never
-   taller than ~72% of the viewport. Wide column: portraits sit beside their caption; landscapes
-   run the full column with the caption below. Narrow column: everything stacks. */
+   taller than ~72% of the viewport. Every caption is the same block (count, title, text). Wide
+   column: portraits sit beside their caption, top-aligned; landscapes run the full column with the
+   caption below. Narrow column: everything stacks. */
 
 .lab-photos-page__intro {
   margin-bottom: var(--space-7);
@@ -59,37 +60,22 @@
   text-wrap: pretty;
 }
 
-@container lab-photos (min-width: 640px) {
+@container lab-photos (min-width: 540px) {
+  /* Portraits: the caption sits beside the photo, its count level with the photo's top edge.
+     Landscapes keep the same caption block (count, title, text) under the photo. */
   .lab-photos-page__item--portrait .lab-photos-page__figure {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: var(--space-6);
-    align-items: end;
+    align-items: start;
   }
 
   .lab-photos-page__item--portrait .lab-photos-page__frame {
-    width: min(60cqi, calc(var(--photo-ratio) * 72vh));
-    width: min(60cqi, calc(var(--photo-ratio) * 72svh));
+    width: min(56cqi, calc(var(--photo-ratio) * 68vh));
+    width: min(56cqi, calc(var(--photo-ratio) * 68svh));
   }
 
   .lab-photos-page__item--portrait .lab-photos-page__caption {
-    margin-top: 0;
-    padding-bottom: var(--space-2);
-  }
-
-  .lab-photos-page__item--landscape .lab-photos-page__caption {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: var(--space-6);
-    align-items: baseline;
-    max-width: none;
-  }
-
-  .lab-photos-page__item--landscape .lab-photos-page__count {
-    grid-column: 1 / -1;
-  }
-
-  .lab-photos-page__item--landscape .lab-photos-page__text {
     margin-top: 0;
   }
 }

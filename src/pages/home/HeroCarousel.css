@@ -37,6 +37,14 @@
   opacity: 0;
 }
 
+/* Figures and screenshots: the whole artwork, contained on a quiet plate; its white ground
+   multiplies into the fill (Img blend), so there is no white box inside the grey one. */
+.hero-carousel__image--figure {
+  isolation: isolate;
+  padding: clamp(12px, 2.4vw, 32px);
+  background: var(--fill);
+}
+
 /* The incoming image fades in on top of the outgoing one, so the page never shows through. */
 .hero-carousel__image.is-prev {
   z-index: 1;
@@ -76,7 +84,7 @@
   height: var(--h-touch);
   padding: 0;
   border: 1px solid var(--on-navy-subtle);
-  border-radius: var(--r-full);
+  border-radius: var(--r-element); /* icon buttons are rounded squares, never circles */
   background: transparent;
   color: var(--on-navy);
   transition:
@@ -96,7 +104,7 @@
 
 .hero-carousel__control:focus-visible {
   outline-offset: 3px;
-  border-radius: var(--r-full);
+  border-radius: var(--r-element);
 }
 
 /* Every slide's text shares one grid cell: the panel is as tall as the longest slide. */

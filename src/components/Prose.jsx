@@ -21,9 +21,12 @@ import './Prose.css';
  *  4. Iframes are wrapped in a responsive 16:9 box; tables in a horizontal scroller.
  *  5. Clicks on internal links navigate client-side (no full reload).
  *
- * Props: html (string), size ('md' 16px | 'sm' 14px), measure (true: cap line length at ~72ch),
+ * Props: html (string), size ('md' 16px | 'sm' 14px), measure (line-length cap: 'narrow' 68ch for
+ * editorial pages | 'default' or true 72ch | 'none' or false, the default: the column's width),
  * as ('div'), className, children.
  */
+
+const MEASURES = { narrow: 'narrow', default: 'default', true: 'default' };
 
 const IFRAME_HOSTS = /^(https?:)?\/\/([a-z0-9-]+\.)*(youtube\.com|youtube-nocookie\.com|youtu\.be|vimeo\.com|google\.com|ucsf\.edu|box\.com|spoke\.rbvi\.ucsf\.edu)\//i;
 
@@ -139,7 +142,10 @@ export function Prose({ html, size = 'md', measure = false, as: Tag = 'div', cla
     return () => node.removeEventListener('error', onError, true);
   }, [markup]);
 
-  const cls = ['prose', `prose--${size}`, measure ? 'prose--measure' : '', className].filter(Boolean).join(' ');
+  const m = MEASURES[String(measure)];
+  const cls = ['prose', `prose--${size}`, m ? 'prose--measure' : '', m === 'narrow' ? 'prose--measure-narrow' : '', className]
+    .filter(Boolean)
+    .join(' ');
 
   if (markup == null) {
     return (

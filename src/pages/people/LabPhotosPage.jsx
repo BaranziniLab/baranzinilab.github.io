@@ -4,8 +4,8 @@ import './LabPhotosPage.css';
 
 // Original: /lab-photos (node/51), a three-photo slideshow with a title and caption per photo.
 // Here every photo is shown at its own proportions (never cropped, never taller than the
-// viewport), numbered "1 of 3" like the original slides: portraits sit beside their caption,
-// landscapes run the full column with the caption below.
+// viewport), numbered "1 of 3" like the original slides: portraits sit beside their caption
+// (top-aligned), landscapes run the full column with the caption below.
 const page = pages['/lab-photos'];
 
 function galleryImages(blocks = []) {

@@ -1,0 +1,233 @@
+/* The lab's research map (LabNetworkDiagram.jsx).
+   Biorouter's language on the UCSF palette: each domain is a soft wash zone with no outline, nodes rest
+   on paper inside it (a fill never sits on a fill), connectors are thin domain-colour curves ending
+   in small rounded-square markers. Two layouts, chosen by the width of the figure itself. */
+
+.lnd {
+  container: lnd / inline-size;
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-body); /* so 72ch below is the prose measure */
+
+  --lnd-trunk: color-mix(in srgb, var(--navy) 34%, var(--paper));
+}
+
+/* Domain colours: --lnd-c draws (lines, markers, kicker bar), --lnd-ink writes (≥ 4.5:1 on paper and
+   on the wash), --lnd-wash is the zone. */
+.lnd__d--genetics {
+  --lnd-c: var(--blue);
+  --lnd-ink: var(--blue);
+  --lnd-wash: var(--wash-blue);
+}
+
+.lnd__d--immunology {
+  --lnd-c: var(--teal-dark);
+  --lnd-ink: var(--teal-ink); /* teal-dark is 4.1:1 on the teal wash; teal-ink 5.4:1 */
+  --lnd-wash: var(--wash-teal);
+}
+
+.lnd__d--data-science {
+  --lnd-c: var(--cyan);
+  --lnd-ink: color-mix(in srgb, var(--cyan) 70%, var(--navy)); /* 5.7:1 on paper, 5.0:1 on the cyan wash */
+  --lnd-wash: var(--wash-cyan);
+}
+
+/* ── Layout switch ─────────────────────────────────────── */
+.lnd__svg {
+  display: block;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lnd__svg--wide {
+  width: 100%;
+  max-width: var(--measure-prose);
+  height: auto;
+  text-rendering: geometricPrecision; /* scale glyphs linearly with the viewBox */
+}
+
+.lnd__svg--narrow {
+  width: 100%;
+  overflow: hidden; /* the full-width zones end at the column edge */
+}
+
+@container lnd (width < 600px) {
+  .lnd__svg--wide {
+    display: none;
+  }
+}
+
+@container lnd (width >= 600px) {
+  .lnd__svg--narrow {
+    display: none;
+  }
+}
+
+/* ── Artwork ───────────────────────────────────────────── */
+.lnd__d {
+  transition: opacity var(--dur-menu) var(--ease);
+}
+
+.lnd__zone {
+  cursor: pointer;
+  outline: none;
+}
+
+.lnd__zone-fill {
+  fill: var(--lnd-wash);
+}
+
+.lnd__node {
+  fill: var(--paper);
+  pointer-events: none;
+}
+
+.lnd__center {
+  fill: var(--navy);
+  pointer-events: none;
+}
+
+.lnd__conn {
+  fill: none;
+  stroke: color-mix(in srgb, var(--lnd-c) 55%, var(--paper));
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  pointer-events: none;
+}
+
+.lnd__conn--trunk {
+  stroke-width: 2;
+}
+
+.lnd__conn--shared {
+  stroke: var(--lnd-trunk);
+  stroke-width: 2;
+}
+
+.lnd__marker {
+  fill: var(--lnd-c);
+  pointer-events: none;
+}
+
+/* ── Labels ────────────────────────────────────────────── */
+.lnd__label {
+  pointer-events: none;
+}
+
+.lnd__label--center {
+  fill: var(--on-navy);
+}
+
+.lnd__label--hub {
+  fill: var(--lnd-ink);
+}
+
+.lnd__label--leaf {
+  fill: var(--ink-2);
+}
+
+/* The domain label: the site's Kicker (12px caps, .2em, 700, a bar), in the domain colour. */
+.lnd__kicker,
+.lnd__kicker:hover {
+  cursor: pointer;
+  outline: none; /* the ring below is the focus indicator */
+  text-decoration: none; /* the site's link underline is drawn as .lnd__underline instead */
+}
+
+.lnd__kicker-hit {
+  fill: transparent;
+}
+
+.lnd__kicker-bar {
+  fill: var(--lnd-c);
+}
+
+.lnd__kicker-text {
+  fill: var(--lnd-ink);
+}
+
+.lnd__underline {
+  stroke: var(--cyan);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.lnd__kicker:hover .lnd__underline {
+  opacity: 1;
+}
+
+.lnd__ring {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.lnd__kicker:focus-visible .lnd__ring {
+  opacity: 1;
+}
+
+/* Hovering or focusing a domain softly dims the other two. */
+.lnd__svg:has(.lnd__d--genetics :is(.lnd__zone:hover, .lnd__kicker:hover, .lnd__kicker:focus-visible))
+  .lnd__d:not(.lnd__d--genetics),
+.lnd__svg:has(.lnd__d--immunology :is(.lnd__zone:hover, .lnd__kicker:hover, .lnd__kicker:focus-visible))
+  .lnd__d:not(.lnd__d--immunology),
+.lnd__svg:has(.lnd__d--data-science :is(.lnd__zone:hover, .lnd__kicker:hover, .lnd__kicker:focus-visible))
+  .lnd__d:not(.lnd__d--data-science) {
+  opacity: 0.4;
+}
+
+/* ── Draw-in ───────────────────────────────────────────── */
+/* Connectors carry pathLength="1": a dash of 1 offset by 1 is undrawn, offset 0 is drawn. */
+.lnd[data-draw='pending'] .lnd__conn {
+  stroke-dashoffset: 1;
+}
+
+.lnd[data-draw='pending'] .lnd__marker {
+  opacity: 0;
+}
+
+.lnd[data-draw='go'] .lnd__conn {
+  transition: stroke-dashoffset var(--dur-slow) var(--ease) var(--lnd-delay, 0ms);
+}
+
+.lnd[data-draw='go'] .lnd__marker {
+  transition: opacity var(--dur-menu) var(--ease) var(--lnd-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lnd .lnd__conn {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .lnd .lnd__marker {
+    opacity: 1;
+    transition: none;
+  }
+
+  .lnd__d {
+    transition: none;
+  }
+}
+
+@media print {
+  .lnd .lnd__conn {
+    stroke-dashoffset: 0;
+  }
+
+  .lnd .lnd__marker {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .lnd__ring {
+    stroke: Highlight;
+  }
+}

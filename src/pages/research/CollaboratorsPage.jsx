@@ -1,7 +1,6 @@
 import { Icon, Img, PageLayout, Prose, Row, RowList } from '../../components';
 import { isExternal } from '../../lib/url.js';
 import pages from '../../data/pages.json';
-import { TrailingIcon } from './ResearchArticle.jsx';
 import './CollaboratorsPage.css';
 
 /** "imsms.org" from "http://imsms.org/?page_id=21". */
@@ -20,7 +19,10 @@ function imageOf(image, name) {
   return image.src ? { src: image.src, alt: image.alt || name, fit: 'contain' } : undefined;
 }
 
-/** One collaborator: title (linked, new tab when external), the site's host, optional logo and text. */
+/**
+ * One collaborator: title (linked, new tab when external), the site's host, optional logo and text.
+ * An external link ends in a small ↗ that stays at the right of the row on every width.
+ */
 function CollaboratorRow({ item }) {
   const href = item.link?.href;
   const label = item.link?.label;
@@ -39,16 +41,12 @@ function CollaboratorRow({ item }) {
     <Row
       href={href}
       titleAs="p"
-      title={
-        external ? (
-          <TrailingIcon text={item.title} icon={<Icon name="external" size={15} className="collab-page__ext" />} />
-        ) : (
-          item.title
-        )
-      }
+      title={item.title}
       meta={meta}
       thumb={imageOf(item.image, item.title)}
       thumbSize="sm"
+      aside={external ? <Icon name="external" size={18} className="collab-page__ext" /> : null}
+      asideInline
       className="collab-page__row"
     >
       {item.html ? <Prose html={item.html} size="sm" /> : null}
@@ -66,13 +64,14 @@ function Block({ block }) {
       </RowList>
     );
   }
-  if (block?.html) return <Prose html={block.html} className="collab-page__prose" />;
+  if (block?.html) return <Prose html={block.html} measure="narrow" />;
   return null;
 }
 
 /**
- * /collaborators: lead, the group photo, then the collaborating groups as link rows
+ * /collaborators: lead and the group photo, then the collaborating groups as link rows
  * (pages['/collaborators'].blocks, placed before or after the page HTML per blocksPosition).
+ * The sidebar starts beside the title, so the short page reads as one block.
  */
 export default function CollaboratorsPage() {
   const page = pages['/collaborators'];
@@ -82,9 +81,13 @@ export default function CollaboratorsPage() {
   const blocksFirst = page.blocksPosition === 'before';
 
   return (
-    <PageLayout title={page.title} lead={page.lead} className="collab-page">
-      <div className="collab-page__flow">
-        {photo ? (
+    <PageLayout
+      title={page.title}
+      lead={page.lead}
+      sidebarStart="title"
+      className="collab-page"
+      hero={
+        photo ? (
           <Img
             src={photo.src}
             alt={photo.alt || page.title}
@@ -97,9 +100,12 @@ export default function CollaboratorsPage() {
             eager
             className="collab-page__photo"
           />
-        ) : null}
+        ) : null
+      }
+    >
+      <div className="collab-page__flow">
         {blocksFirst ? blocks : null}
-        {html ? <Prose html={html} className="collab-page__prose" /> : null}
+        {html ? <Prose html={html} measure="narrow" /> : null}
         {blocksFirst ? null : blocks}
       </div>
     </PageLayout>

@@ -1,13 +1,6 @@
 /* One publication: byline (authors), a facts list, actions, full citation,
    lab members, then previous/next. */
 
-/* Publication titles run to 180 characters. PageLayout caps the H1 at 22ch, which stacks a
-   long title six or seven lines deep; give it a wider measure on this page only.
-   (Workaround: PageLayout has no long-title variant yet.) */
-.publication-page .page-layout__title {
-  max-width: 36ch;
-}
-
 .publication-page__authors {
   max-width: var(--measure-prose);
   margin: 0;
@@ -58,6 +51,7 @@
 
 .publication-page__abbrev {
   color: var(--subtle);
+  white-space: nowrap;
 }
 
 .publication-page__ext {
@@ -121,74 +115,17 @@
   line-height: var(--lh-sm);
 }
 
-/* ── Lab members ─────────────────────────────────────── */
-.publication-page__members {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--space-2) var(--space-5);
-  /* The hover fill reaches 8px past the text column, so portraits line up with the text edge. */
-  margin: 0 calc(-1 * var(--space-2));
-  padding: 0;
-  list-style: none;
-}
-
-.publication-page__member {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-width: 0;
-  padding: var(--space-2);
-  border-radius: var(--r-container);
-  transition: background-color var(--dur-fast) var(--ease);
-}
-
-.publication-page__member:hover,
-.publication-page__member:focus-within {
-  background: var(--fill);
-}
-
-.publication-page__member .portrait {
-  flex: none;
-}
-
-.publication-page__member-text {
-  min-width: 0;
-}
-
-.publication-page__member-link {
-  color: var(--navy);
-  font-size: var(--fs-h3);
-  line-height: var(--lh-h3);
-  font-weight: var(--fw-semibold);
-  overflow-wrap: anywhere;
-}
-
-/* The name's link covers the whole entry. */
-.publication-page__member-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-container);
-}
-
-.publication-page__member-link:hover {
-  color: var(--blue);
-}
-
-.publication-page__member-role {
-  margin: 2px 0 0;
-  color: var(--subtle);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-sm);
-}
-
 /* ── Previous / next ─────────────────────────────────── */
 .publication-page__pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin-top: var(--space-8);
+}
+
+/* Only one neighbour (the first or the last publication): its card takes the whole row. */
+.publication-page__pager--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .publication-page__pager-card {
@@ -255,9 +192,5 @@
 
   .publication-page__pager {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .publication-page__pager-empty {
-    display: none;
   }
 }

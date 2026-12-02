@@ -1,27 +1,34 @@
 import { Link } from 'react-router';
+import { slashBreaks } from '../lib/text.js';
 import './Breadcrumbs.css';
 
 /**
  * Home › Section › Page. The last item is the current page (not a link).
  * <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Research', to: '/research' }, { label: 'Genetics' }]} />
  * PageLayout builds these automatically; pass `breadcrumbs` to PageLayout only to override.
+ *
+ * Props: items ([{ label, to }]), label (the nav's accessible name, 'Breadcrumb'), className.
+ * Separators trail each crumb, so a wrapped line never starts with a lone "/". Labels wrap after
+ * slashes ("Immunology/Microbiology"). Below 640px the current crumb is one line with an ellipsis
+ * (its full text is in the title attribute and stays in the accessible name).
  */
-export function Breadcrumbs({ items = [], className = '' }) {
+export function Breadcrumbs({ items = [], label = 'Breadcrumb', className = '' }) {
   if (!items.length) return null;
   return (
-    <nav className={`breadcrumbs${className ? ` ${className}` : ''}`} aria-label="Breadcrumb">
+    <nav className={`breadcrumbs${className ? ` ${className}` : ''}`} aria-label={label}>
       <ol className="breadcrumbs__list">
         {items.map((item, i) => {
           const last = i === items.length - 1;
+          const text = typeof item.label === 'string' ? item.label : undefined;
           return (
-            <li key={`${item.label}-${i}`} className="breadcrumbs__item">
+            <li key={`${text ?? 'crumb'}-${i}`} className="breadcrumbs__item">
               {last || !item.to ? (
-                <span className="breadcrumbs__current" aria-current={last ? 'page' : undefined}>
-                  {item.label}
+                <span className="breadcrumbs__current" aria-current={last ? 'page' : undefined} title={last ? text : undefined}>
+                  {slashBreaks(item.label)}
                 </span>
               ) : (
                 <Link className="breadcrumbs__link" to={item.to}>
-                  {item.label}
+                  {slashBreaks(item.label)}
                 </Link>
               )}
             </li>

@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router';
 import { sectionForPath, sectionByKey, currentChild, normalizePath } from '../lib/site.js';
 import { useDocumentTitle } from '../lib/useDocumentTitle.js';
+import { slashBreaks } from '../lib/text.js';
 import { Breadcrumbs } from './Breadcrumbs.jsx';
 import { Kicker } from './Kicker.jsx';
 import { Chip, ChipRow } from './Chip.jsx';
@@ -30,6 +31,9 @@ function autoCrumbs(pathname, section, title) {
   return crumbs;
 }
 
+/** Titles longer than this (in characters) get the long-title size when titleSize is 'auto'. */
+const LONG_TITLE_CHARS = 70;
+
 /**
  * The inner-page template: breadcrumbs, kicker, H1 (optionally two-tone), lead, optional hero,
  * then a main column (~2/3) and a sidebar (~1/3). Below 1024px the sidebar moves under the
@@ -39,27 +43,41 @@ function autoCrumbs(pathname, section, title) {
  * <PageLayout title="Lab Team" sidebarBefore={<LatestNewsBlock items={…} />}>…</PageLayout>
  * <PageLayout title="Publications" sidebar={false}>…</PageLayout>          full width
  * <PageLayout title="About Us" hero={<Img src=… alt=… ratio="21/9" eager />}>…</PageLayout>
+ * <PageLayout title={pub.title} titleSize="long">…</PageLayout>             150-character title
+ * <PageLayout title="Contact Us" sidebarOmit={['support']}>…</PageLayout>  page shows its own "Support"
+ * <PageLayout title="Genetics" lead="…" sidebarStart="title">…</PageLayout> sidebar beside the title
  *
  * Props
  *   title         H1 (string or node). Also the document title unless docTitle is given.
+ *                 A string title wraps after slashes ("Immunology/Microbiology").
  *   titleMuted    optional second line of the H1 in the muted ink (the two-tone headline)
+ *   titleSize     'auto' (default: 'long' when the title text is over 70 characters) | 'default' | 'long'
+ *                 'long' = a smaller H1 (--fs-title-long, 24–34px) on a wider measure (34ch)
  *   docTitle      string for <title> when the H1 is a node or should differ
  *   kicker        eyebrow above the H1; defaults to the section name (hidden when equal to the title);
  *                 pass false to hide, or any string/node
  *   lead          intro paragraph under the H1 (string or node)
  *   breadcrumbs   array of { label, to } to override the automatic trail; false hides it
  *   section       section key override ('about' | 'people' | 'research' | 'collaborators' | 'resources' | 'news-events')
- *   hero          node rendered full-measure between the header and the columns (e.g. <Img eager …/>)
+ *   hero          node rendered between the header and the columns (e.g. <Img eager …/>): full measure,
+ *                 or main-column width with sidebarStart="title"
  *   headerAside   node at the right of the H1 row (e.g. a Button); wraps under it on phones
  *   sidebar       true (default sidebar) | false (full width) | node (replaces the sidebar)
  *   sidebarBefore node(s) inserted after the section nav, before "Support Our Work"
  *   sidebarAfter  node(s) appended after "Join Our Team"
+ *   sidebarOmit   default-sidebar blocks to leave out: array of 'nav' | 'support' | 'join'
+ *   sidebarStart  'content' (default: the sidebar starts level with the content, under the header)
+ *                 | 'title' (the sidebar starts level with the kicker/H1, as on the original site;
+ *                 the H1, lead, chips and hero sit in the main column)
+ *   sidebarRule   below 1024px the stacked sidebar starts with a hairline. 'auto' (default) drops it
+ *                 when the main column already ends with a RowList's hairline; true | false force it.
  *   subnav        false hides the chip row of section pages shown below 1024px
  *   className     extra class on the root (use your page's block name, e.g. "team-page")
  */
 export function PageLayout({
   title,
   titleMuted,
+  titleSize = 'auto',
   docTitle,
   kicker,
   lead,
@@ -70,6 +88,9 @@ export function PageLayout({
   sidebar = true,
   sidebarBefore,
   sidebarAfter,
+  sidebarOmit,
+  sidebarStart = 'content',
+  sidebarRule = 'auto',
   subnav = true,
   className = '',
   children,
@@ -84,50 +105,88 @@ export function PageLayout({
     kicker === false ? null : kicker ?? (section && section.label.toLowerCase() !== titleText.toLowerCase() ? section.label : null);
 
   const hasSidebar = sidebar !== false;
-  const sidebarContent = sidebar === true ? <DefaultSidebar before={sidebarBefore} after={sidebarAfter} /> : sidebar;
+  const sidebarContent =
+    sidebar === true ? <DefaultSidebar before={sidebarBefore} after={sidebarAfter} omit={sidebarOmit} /> : sidebar;
   const current = currentChild(section, pathname);
   const showChips = hasSidebar && subnav && section?.children?.length > 1;
+  const long = titleSize === 'long' || (titleSize === 'auto' && titleText.length > LONG_TITLE_CHARS);
+  const startAtTitle = hasSidebar && sidebarStart === 'title';
+
+  const rootClass = [
+    'page-layout',
+    hasSidebar ? 'page-layout--sidebar' : 'page-layout--full',
+    startAtTitle ? 'page-layout--start-title' : '',
+    sidebarRule === true ? 'page-layout--rule' : sidebarRule === false ? 'page-layout--no-rule' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const heading = (
+    <div className="page-layout__heading">
+      {kickerContent ? <Kicker className="page-layout__kicker">{kickerContent}</Kicker> : null}
+      <div className="page-layout__title-row">
+        <h1 className={`page-layout__title${long ? ' page-layout__title--long' : ''}`}>
+          {slashBreaks(title)}
+          {titleMuted ? (
+            <>
+              {' '}
+              <span className="page-layout__title-soft">{titleMuted}</span>
+            </>
+          ) : null}
+        </h1>
+        {headerAside ? <div className="page-layout__header-aside">{headerAside}</div> : null}
+      </div>
+      {lead ? <div className="page-layout__lead">{typeof lead === 'string' ? <p>{lead}</p> : lead}</div> : null}
+    </div>
+  );
+
+  const chips = showChips ? (
+    <ChipRow className="page-layout__subnav" label={`${section.label} pages`}>
+      {section.children.map((child) => (
+        <Chip key={child.href} to={child.href} active={current === child}>
+          {child.label}
+        </Chip>
+      ))}
+    </ChipRow>
+  ) : null;
+
+  const aside = hasSidebar ? (
+    <aside className="page-layout__aside" aria-label="More from the lab">
+      {sidebarContent}
+    </aside>
+  ) : null;
+
+  if (startAtTitle) {
+    return (
+      <div className={rootClass}>
+        <div className="wrap page-layout__header">{crumbs ? <Breadcrumbs items={crumbs} /> : null}</div>
+        <div className="wrap page-layout__body">
+          <div className="page-layout__main">
+            {heading}
+            {chips}
+            {hero ? <div className="page-layout__hero">{hero}</div> : null}
+            <div className="page-layout__content">{children}</div>
+          </div>
+          {aside}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className={`page-layout${hasSidebar ? ' page-layout--sidebar' : ' page-layout--full'}${className ? ` ${className}` : ''}`}>
+    <div className={rootClass}>
       <div className="wrap page-layout__header">
         {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-        <div className="page-layout__heading">
-          {kickerContent ? <Kicker className="page-layout__kicker">{kickerContent}</Kicker> : null}
-          <div className="page-layout__title-row">
-            <h1 className="page-layout__title">
-              {title}
-              {titleMuted ? (
-                <>
-                  {' '}
-                  <span className="page-layout__title-soft">{titleMuted}</span>
-                </>
-              ) : null}
-            </h1>
-            {headerAside ? <div className="page-layout__header-aside">{headerAside}</div> : null}
-          </div>
-          {lead ? <div className="page-layout__lead">{typeof lead === 'string' ? <p>{lead}</p> : lead}</div> : null}
-        </div>
-        {showChips ? (
-          <ChipRow className="page-layout__subnav" label={`${section.label} pages`}>
-            {section.children.map((child) => (
-              <Chip key={child.href} to={child.href} active={current === child}>
-                {child.label}
-              </Chip>
-            ))}
-          </ChipRow>
-        ) : null}
+        {heading}
+        {chips}
       </div>
 
       {hero ? <div className="wrap page-layout__hero">{hero}</div> : null}
 
       <div className="wrap page-layout__body">
         <div className="page-layout__main">{children}</div>
-        {hasSidebar ? (
-          <aside className="page-layout__aside" aria-label="More from the lab">
-            {sidebarContent}
-          </aside>
-        ) : null}
+        {aside}
       </div>
     </div>
   );

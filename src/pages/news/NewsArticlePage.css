@@ -20,16 +20,16 @@
   color: var(--ghost);
 }
 
-/* Lead figure: shown at its own size (never upscaled), capped in height. */
-.news-article__figure {
-  margin-bottom: var(--space-6);
+/* One column for the whole story (figure, text, links, newer/older tiles): the editorial
+   measure, so every right edge lines up. */
+.news-article,
+.news-article__footer {
+  max-width: var(--measure-narrow);
 }
 
-.news-article .news-article__figure-img {
-  width: auto;
-  max-width: 100%;
-  max-height: 520px;
-  border-radius: var(--r-container);
+/* Lead figure (Img natural: its own size, never upscaled, capped in height). */
+.news-article__figure {
+  margin-bottom: var(--space-6);
 }
 
 /* Figures placed straight in the story body (not inside a paragraph) get room below. */
@@ -39,7 +39,6 @@
 }
 
 .news-article__links {
-  max-width: var(--measure-prose);
   margin-top: var(--space-7);
 }
 
@@ -77,6 +76,11 @@
 
 .news-pager__item--older {
   grid-column: 2;
+}
+
+/* The newest and the oldest story have one neighbour: its tile takes the whole row. */
+.news-pager__item:only-child {
+  grid-column: 1 / -1;
 }
 
 .news-pager__link {
@@ -172,22 +176,5 @@
 
   .news-article__footer {
     margin-top: var(--space-7);
-  }
-}
-
-/* Workaround (see report): on phones the long story title in the breadcrumb trail wrapped onto
-   its own lines with a hanging separator. Keep the trail on one line; the H1 below carries the
-   full title. */
-@media (max-width: 640px) {
-  .news-article-page .breadcrumbs__item:last-child {
-    flex: 1 1 0;
-    min-width: 6ch;
-  }
-
-  .news-article-page .breadcrumbs__current {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 }

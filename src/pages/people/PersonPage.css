@@ -38,10 +38,6 @@
   border-top: 1px solid var(--line);
 }
 
-.person-page__list:empty {
-  display: none;
-}
-
 .person-page__fact {
   min-width: 0;
 }

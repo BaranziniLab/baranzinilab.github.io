@@ -197,7 +197,10 @@ hr {
   .card,
   .button--secondary,
   .chip,
-  .search-field__box {
+  .search-field__box,
+  .select__el,
+  .empty-state,
+  .sidebar-card {
     border: 1px solid CanvasText;
   }
 }

@@ -1,6 +1,16 @@
 import { Link, useParams } from 'react-router';
 import { PageLayout, Prose, Img, RowList, Row, SectionHeader, Button, Icon, NotFoundPage } from '../../components';
-import { stories, byline, hostOf, capitalize, bodyHasImage, withImageAlt, listHrefFor } from './newsUtils.js';
+import {
+  stories,
+  byline,
+  hostOf,
+  capitalize,
+  bodyHasImage,
+  withImageAlt,
+  listHrefFor,
+  linksOutsideBody,
+  titleSizeFor,
+} from './newsUtils.js';
 import './NewsArticlePage.css';
 
 /** Newer / older story tiles, in the order of the news list (newest first). */
@@ -55,11 +65,13 @@ export default function NewsArticlePage() {
   // (or another figure standing in for it).
   const showLeadImage = Boolean(item.image) && !item.imageInBody && !bodyHasImage(item.html);
   const html = withImageAlt(item.html, item.imageAlt || item.title);
-  const links = (item.links || []).filter((l) => l?.href);
+  // Only links the story text does not already carry (today every link is in the text).
+  const links = linksOutsideBody(item);
 
   return (
     <PageLayout
       title={item.title}
+      titleSize={titleSizeFor(item.title)}
       kicker="News"
       className="news-article-page"
       lead={
@@ -80,18 +92,18 @@ export default function NewsArticlePage() {
             src={item.image}
             alt={item.imageAlt || item.title}
             className="news-article__figure"
-            imgClassName="news-article__figure-img"
-            rounded={false}
-            frame={false}
+            natural
+            maxHeight={600}
+            rounded
             eager
           />
         ) : null}
 
-        <Prose html={html} measure className="news-article__body" />
+        <Prose html={html} measure="narrow" className="news-article__body" />
 
         {links.length ? (
           <section className="news-article__links" aria-labelledby="story-links">
-            <SectionHeader title="Links in this story" id="story-links" />
+            <SectionHeader title="Related links" id="story-links" />
             <RowList density="compact">
               {links.map((link, i) => (
                 <Row

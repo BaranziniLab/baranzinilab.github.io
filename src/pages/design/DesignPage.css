@@ -68,7 +68,7 @@
 
 .design-page__cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: var(--space-4);
 }
 
@@ -83,8 +83,125 @@
   margin-top: var(--space-6);
 }
 
+.design-page__title--long {
+  max-width: var(--measure-title-long);
+  font-size: var(--fs-title-long);
+  line-height: var(--lh-title-long);
+}
+
+.design-page__row--flush {
+  margin: var(--space-4) 0;
+}
+
+.design-page__card-title {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+
+.design-page__card-text {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--fs-md);
+  line-height: var(--lh-md);
+}
+
+.design-page__code {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--r-element);
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+/* Filter bar: search on its own row, then the two selects; one row when the column is wide. */
+.design-page__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-3);
+}
+
+.design-page__filter-q {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1280px) {
+  .design-page__filters {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 120px);
+  }
+
+  .design-page__filter-q {
+    grid-column: auto;
+  }
+}
+
+.design-page__status {
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.design-page__images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.design-page__images > * {
+  min-width: 0;
+}
+
+.design-page__images--cq {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.design-page__narrow {
+  margin-top: var(--space-3);
+}
+
+.design-page__crumbs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.design-page__crumbs > p {
+  margin: 0;
+}
+
+.design-page__slash {
+  max-width: 16ch;
+  margin: 0;
+  color: var(--navy);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-semibold);
+}
+
+.design-page__blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* In a grid the gap spaces the blocks (as in PageLayout's stacked sidebar). */
+.design-page__blocks > .sidebar-block + .sidebar-block {
+  margin-top: 0;
+}
+
 @media (max-width: 640px) {
   .design-page__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .design-page__images,
+  .design-page__images--cq,
+  .design-page__blocks {
     grid-template-columns: minmax(0, 1fr);
   }
 

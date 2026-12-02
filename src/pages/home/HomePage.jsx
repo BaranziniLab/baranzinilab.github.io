@@ -1,9 +1,18 @@
-import { Headline, Img, JoinBlock, Kicker, LatestNewsBlock, Prose, Reveal, SupportBlock } from '../../components';
+import {
+  Headline,
+  Img,
+  JoinBlock,
+  Kicker,
+  LatestNewsBlock,
+  Prose,
+  ResearchProjectsBlock,
+  Reveal,
+  SupportBlock,
+} from '../../components';
 import { site, useDocumentTitle } from '../../lib';
 import home from '../../data/home.json';
 import news from '../../data/news.json';
 import { HeroCarousel } from './HeroCarousel.jsx';
-import { HomeResearchBlock } from './HomeResearchBlock.jsx';
 import './HomePage.css';
 
 /**
@@ -45,7 +54,7 @@ export default function HomePage() {
         <div className="home-page__main">
           <header className="home-page__intro">
             <Kicker className="home-page__kicker">{site.contact.address[0]}</Kicker>
-            <Headline as="h1" size="title" first={first} second={second} className="home-page__headline" />
+            <Headline as="h1" size="title" first={first} second={second} measure={24} />
           </header>
 
           <Prose html={home.intro.html} measure className="home-page__prose" />
@@ -72,7 +81,7 @@ export default function HomePage() {
           </div>
           <div className="home-page__aside-col">
             <JoinBlock />
-            <HomeResearchBlock />
+            <ResearchProjectsBlock ctaVariant="primary" />
           </div>
         </aside>
       </div>

@@ -1,7 +1,6 @@
-/* /about: team photo banner, lead, intro, and the "member of" link rows. */
+/* /about: lead, intro line, and the "member of" institutions as external link rows. */
 
 .about-page__intro {
-  max-width: var(--measure-prose);
   color: var(--ink-2);
 }
 
@@ -9,23 +8,14 @@
   margin-top: var(--space-7);
 }
 
-.about-page__intro + .about-page__members {
-  margin-top: var(--space-7);
-}
-
 .about-page__members:first-child {
   margin-top: 0;
 }
 
-/* The last word and the arrow travel together, so the arrow never wraps onto a line alone. */
-.about-page__nowrap {
-  white-space: nowrap;
-}
-
+/* The trailing external-link mark sits level with the title's first line and nudges on hover. */
 .about-page__ext {
-  display: inline-block;
-  margin-left: 6px;
-  vertical-align: -2px;
+  display: block;
+  margin-top: 4px;
   color: var(--teal-dark);
   transition: transform var(--dur-fast) var(--ease);
 }

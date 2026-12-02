@@ -1,3 +1,5 @@
+import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import {
   PageLayout,
   Headline,
@@ -16,15 +18,21 @@ import {
   usePagination,
   EmptyState,
   SearchField,
+  Select,
+  Field,
+  Breadcrumbs,
   LatestNewsBlock,
   ResearchProjectsBlock,
-  SupportBlock,
+  JoinBlock,
+  Icon,
   Reveal,
 } from '../../components';
+import { fold, slashBreaks } from '../../lib';
 import './DesignPage.css';
 
 // Living reference for the design system (route /design, not linked from the nav).
 // Uses sample content only, so it never depends on the data files.
+// ?layout=long shows PageLayout's long-title size; ?layout=title starts the sidebar at the title.
 
 const SWATCHES = [
   ['--navy', '#052049'],
@@ -56,22 +64,122 @@ const SAMPLE_HTML = `
 <figure><img src="/images/home/baranzini.jpg" alt="Research areas of the lab" width="900" height="677"><figcaption>Genetics, immunology and data science meet in the lab’s work.</figcaption></figure>
 <ol><li>Collect samples</li><li>Sequence</li><li>Analyse</li></ol>`;
 
+const NARROW_HTML = `<p>Gene expression profiling is a powerful tool to understand the activation of cellular pathways and can be used to classify patients by severity, response to therapeutic drugs or disease subtype. We employ a variety of techniques to interrogate gene expression from blood, brain, and other cells or tissues of interest.</p>`;
+
 const NEWS = [
   { title: 'BioRouter v1.60.0 released!', date: '2026-04-27', route: '/news', image: '/images/home/image001.png' },
   { title: 'Supercharging large language models using the KG-RAG framework', date: '2024-09-22', route: '/news' },
   { title: 'National MS Society awards Dr. Sergio Baranzini the Barancik Prize for Innovation in MS Research', date: '2024-02-01', route: '/news', image: '/images/home/baranzini-home6.jpg' },
 ];
 
+const PUBS = [
+  { title: 'Use of animal models to understand CNS neuroimmunology - guidance from the International Society for Neuroimmunology White Paper Task Force.', journal: 'Nature reviews. Neurology', year: '2026' },
+  { title: 'Myelin injury precedes axonal injury and symptomatic onset in multiple sclerosis.', journal: 'Nature medicine', year: '2025' },
+  { title: 'An autoantibody signature predictive for multiple sclerosis.', journal: 'Nature medicine', year: '2024' },
+  { title: 'Gut microbiome of multiple sclerosis patients and paired household healthy controls reveal associations with disease risk and course.', journal: 'Cell', year: '2022' },
+  { title: 'The role of the gut microbiota in multiple sclerosis.', journal: 'Nature reviews. Neurology', year: '2022' },
+  { title: 'Astrocyte-encoded positional cues maintain sensorimotor circuit integrity.', journal: 'Nature', year: '2014' },
+];
+const JOURNALS = [...new Set(PUBS.map((p) => p.journal))].sort();
+const YEARS = [...new Set(PUBS.map((p) => p.year))].sort().reverse();
+
+const LONG_TITLE = PUBS[0].title;
+const SLASH_TITLE = 'Postdoctoral Fellow: Immunology/Microbiology/Molecular Biology';
+
 const FAKE = Array.from({ length: 47 }, (_, i) => i + 1);
+
+function Code({ children }) {
+  return <pre className="design-page__code">{children}</pre>;
+}
+
+function FilterDemo() {
+  const [q, setQ] = useState('');
+  const [journal, setJournal] = useState('');
+  const [year, setYear] = useState('');
+  const items = useMemo(
+    () =>
+      PUBS.filter(
+        (p) => (!q || fold(`${p.title} ${p.journal}`).includes(fold(q))) && (!journal || p.journal === journal) && (!year || p.year === year),
+      ),
+    [q, journal, year],
+  );
+  const reset = () => {
+    setQ('');
+    setJournal('');
+    setYear('');
+  };
+  return (
+    <>
+      <div className="design-page__filters">
+        <Field label="Title or journal" htmlFor="design-filter-q" className="design-page__filter-q">
+          <SearchField
+            id="design-filter-q"
+            mode="filter"
+            size="md"
+            label={false}
+            placeholder="Filter the sample list"
+            value={q}
+            onChange={setQ}
+            aria-controls="design-filter-list"
+          />
+        </Field>
+        <Select label="Journal" value={journal} onChange={setJournal} aria-controls="design-filter-list">
+          <option value="">All journals</option>
+          {JOURNALS.map((j) => (
+            <option key={j} value={j}>
+              {j}
+            </option>
+          ))}
+        </Select>
+        <Select label="Year" value={year} onChange={setYear} aria-controls="design-filter-list">
+          <option value="">All years</option>
+          {YEARS.map((y) => (
+            <option key={y} value={y}>
+              {y}
+            </option>
+          ))}
+        </Select>
+      </div>
+      <p className="design-page__meta design-page__status" aria-live="polite">
+        {items.length} of {PUBS.length} publications
+      </p>
+      <div id="design-filter-list">
+        {items.length ? (
+          <RowList density="compact">
+            {items.map((p) => (
+              <Row key={p.title} eyebrow={p.journal} title={p.title} aside={<span className="num">{p.year}</span>} />
+            ))}
+          </RowList>
+        ) : (
+          <EmptyState
+            title="No publications match"
+            action={
+              <Button variant="secondary" onClick={reset}>
+                Clear filters
+              </Button>
+            }
+          >
+            Try another word, journal or year.
+          </EmptyState>
+        )}
+      </div>
+    </>
+  );
+}
 
 export default function DesignPage() {
   const { page, pageCount, pageItems } = usePagination(FAKE, 10);
+  const [params] = useSearchParams();
+  const layout = params.get('layout');
+
   return (
     <PageLayout
-      title="Design system"
-      titleMuted="Components in use"
+      title={layout === 'long' ? LONG_TITLE : 'Design system'}
+      titleMuted={layout === 'long' ? undefined : 'Components in use'}
+      docTitle="Design system"
       kicker="Reference"
       lead="Every token and component of the Baranzini Lab site on one page. Page code should look like the examples here."
+      sidebarStart={layout === 'title' ? 'title' : 'content'}
       hero={
         <Img
           src="/images/home/baranzini-home6.jpg"
@@ -84,13 +192,13 @@ export default function DesignPage() {
           caption="The hero slot: a full-measure image with a clean caption, between the title and the columns."
         />
       }
-      sidebar={
+      sidebarBefore={
         <>
           <LatestNewsBlock items={NEWS} />
           <ResearchProjectsBlock />
-          <SupportBlock />
         </>
       }
+      sidebarOmit={['join']}
       className="design-page"
     >
       <section className="page-section">
@@ -99,10 +207,15 @@ export default function DesignPage() {
         <div className="design-page__type">
           <Kicker>Kicker · latest news</Kicker>
           <p className="design-page__title">Title 44 / semibold / −0.02em</p>
+          <p className="design-page__title design-page__title--long">Long title 34 / 1.18, on a 34ch measure</p>
           <h2 className="design-page__h2">Section title 24 / 32</h2>
           <h3 className="design-page__h3">Row and card title 17 / 24</h3>
           <p>Body 16 / 26. The Baranzini Lab studies the genetics and molecular mechanisms underlying complex diseases.</p>
           <p className="design-page__meta">Meta 13 / 20 · April 27, 2026 · By Wanjun Gu</p>
+        </div>
+        <div className="design-page__gap">
+          <Headline as="p" size="title" first="Exploring the genetics and molecular mechanisms" second="underlying complex diseases." measure={24} />
+          <Code>{'<Headline size="title" first={a} second={b} measure={24} />   // max-width 24ch (or "640px")'}</Code>
         </div>
       </section>
 
@@ -150,6 +263,18 @@ export default function DesignPage() {
           <Chip to="/research/genetics">Genetics</Chip>
           <Chip size="sm">2024</Chip>
         </ChipRow>
+        <Card className="design-page__gap" padding="md">
+          <h3>On a filled surface</h3>
+          <p>Inside a Card, an EmptyState or a sidebar card, secondary buttons, chips and fields rest on the page colour: a fill never sits on a fill.</p>
+          <div className="cluster design-page__row design-page__row--flush">
+            <Button variant="secondary" size="sm">
+              Secondary
+            </Button>
+            <Chip onClick={() => {}}>Chip</Chip>
+            <Chip active>Active</Chip>
+          </div>
+          <SearchField mode="filter" size="md" label="Sample field on a card" placeholder="Field on a card" />
+        </Card>
       </section>
 
       <section className="page-section">
@@ -161,8 +286,12 @@ export default function DesignPage() {
           </Card>
           <Card to="/research/immunology">
             <Kicker>Research</Kicker>
-            <h3 style={{ marginTop: 12 }}>Immunology</h3>
+            <h3 className="design-page__card-title">Immunology</h3>
             <p>The gut microbiome and its role in multiple sclerosis.</p>
+          </Card>
+          <Card>
+            <Kicker as="h3">Address</Kicker>
+            <p className="design-page__card-text">A Kicker inside a Card keeps its own type: card styles apply to bare h2, h3 and p only.</p>
           </Card>
         </div>
       </section>
@@ -192,8 +321,49 @@ export default function DesignPage() {
             thumbShape="circle"
             thumbSize="sm"
           />
+          <Row
+            to="/people/gianmarco-bellucci-md"
+            title="Gianmarco Bellucci, MD"
+            meta="thumb.position = people[].photoPosition ('2% 50%'), circle"
+            thumb={{ name: 'Gianmarco Bellucci, MD', src: '/images/people/gianmarco-bellucci-md.jpg', position: '2% 50%' }}
+            thumbShape="circle"
+            thumbSize="sm"
+          />
+          <Row
+            to="/people/gianmarco-bellucci-md"
+            title="Gianmarco Bellucci, MD"
+            meta="The same photo without a position: the centre of the frame"
+            thumb={{ name: 'Gianmarco Bellucci, MD', src: '/images/people/gianmarco-bellucci-md.jpg' }}
+            thumbShape="circle"
+            thumbSize="sm"
+          />
+          <Row
+            to="/people/gianmarco-bellucci-md"
+            title="Gianmarco Bellucci, MD"
+            meta="Square thumb with thumb.position"
+            thumb={{ src: '/images/people/gianmarco-bellucci-md.jpg', alt: '', position: '2% 50%' }}
+            thumbShape="square"
+            thumbSize="sm"
+          />
+          <Row to="/openings" title={SLASH_TITLE} meta="String titles wrap after each slash" aside={<Icon name="arrow-right" size={16} />} asideInline />
+          <Row
+            href="https://imsgc.net"
+            title="International MS Genetics Consortium"
+            meta="asideInline keeps a small trailing icon at the right on phones"
+            aside={<Icon name="external" size={16} />}
+            asideInline
+          />
         </RowList>
       </Reveal>
+
+      <section className="page-section">
+        <SectionHeader title="Filters and fields" description="SearchField in filter mode, Select and Field: 40px controls on the fill, for in-page list filters." />
+        <FilterDemo />
+        <Code>{`<Field label="Title or journal" htmlFor="q">
+  <SearchField id="q" mode="filter" size="md" label={false} value={q} onChange={setQ} />
+</Field>
+<Select label="Journal" value={journal} onChange={setJournal}>…options</Select>`}</Code>
+      </section>
 
       <section className="page-section">
         <SectionHeader title="Portraits and images" />
@@ -205,11 +375,104 @@ export default function DesignPage() {
         <div className="design-page__gap">
           <Img src="/images/home/baranzini-home6.jpg" alt="Two researchers at a lab bench" ratio="16/9" caption="Images sit in fixed-ratio boxes with a clean caption below." credit="UCSF" />
         </div>
+        <div className="design-page__images design-page__gap">
+          <div>
+            <Img
+              src="/images/news/img-9568-0.png"
+              alt="MS Virtual 2020, 8th Joint ACTRIMS-ECTRIMS Meeting, September 11–13"
+              width={232}
+              height={60}
+              natural
+              caption="natural: a 232 × 60 logo at its own size, never enlarged."
+            />
+          </div>
+          <div>
+            <Img
+              src="/images/pages/spoke-0.jpg"
+              alt="SPOKE knowledge graph: node and relationship types"
+              width={800}
+              height={620}
+              blend
+              caption="blend: the figure’s white takes the fill of its frame."
+            />
+          </div>
+        </div>
+        <div className="design-page__images design-page__images--cq design-page__gap">
+          <div>
+            <Img
+              src="/images/home/baranzini-home6.jpg"
+              alt="Two researchers at a lab bench"
+              ratio="16/9"
+              ratioSm="1/1"
+              ratioSmBy="container"
+              ratioSmAt={480}
+              caption="ratioSmBy container: 1/1 here, because this column is under 480px, at any window width."
+            />
+          </div>
+          <div>
+            <Img
+              src="/images/home/baranzini-home6.jpg"
+              alt="Two researchers at a lab bench"
+              ratio="16/9"
+              ratioSm="1/1"
+              caption="Default ratioSm: follows the window (≤ 640px)."
+            />
+          </div>
+        </div>
       </section>
 
       <section className="page-section">
         <SectionHeader title="Prose" description="HTML from the data files, sanitized, with internal links routed client-side." />
         <Prose html={SAMPLE_HTML} />
+        <div className="design-page__gap">
+          <Kicker>measure="narrow" · 68ch</Kicker>
+          <Prose html={NARROW_HTML} measure="narrow" className="design-page__narrow" />
+        </div>
+      </section>
+
+      <section className="page-section">
+        <SectionHeader title="Page template" description="PageLayout options. The links below re-render this page with each one." />
+        <ChipRow label="PageLayout variants">
+          <Chip to="/design" active={!layout}>
+            Default
+          </Chip>
+          <Chip to="/design?layout=long" active={layout === 'long'}>
+            Long title
+          </Chip>
+          <Chip to="/design?layout=title" active={layout === 'title'}>
+            Sidebar from the title
+          </Chip>
+        </ChipRow>
+        <Code>{`<PageLayout title={pub.title} titleSize="long">            // auto above 70 characters
+<PageLayout title="Contact Us" sidebarOmit={['support']}>   // 'nav' | 'support' | 'join'
+<PageLayout title="Genetics" sidebarStart="title">          // sidebar level with the H1
+<PageLayout … sidebarRule={false}>                          // stacked sidebar without its top rule`}</Code>
+        <div className="design-page__gap design-page__crumbs">
+          <Breadcrumbs
+            label="Breadcrumb example"
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'About Us', to: '/about' },
+              { label: 'Openings', to: '/openings' },
+              { label: SLASH_TITLE },
+            ]}
+          />
+          <p className="design-page__meta">
+            Separators trail their crumb; below 640px the current crumb is one line with an ellipsis (full text in its title).
+          </p>
+          <p className="design-page__slash">{slashBreaks('Immunology/Microbiology/Molecular Biology')}</p>
+          <Code>{"import { slashBreaks } from '../../lib';   // <h3>{slashBreaks(title)}</h3>: wraps after each “/”"}</Code>
+        </div>
+      </section>
+
+      <section className="page-section">
+        <SectionHeader title="Sidebar blocks" description="Each block takes its heading id from useId, so two copies never share an id." />
+        <div className="design-page__blocks">
+          <ResearchProjectsBlock ctaVariant="primary" />
+          <JoinBlock />
+        </div>
+        <Code>{`<ResearchProjectsBlock ctaVariant="primary" />   // 'ghost' | 'primary' | 'secondary'
+<ResearchProjectsBlock ctaVariant="primary" ctaProps={{ size: 'sm' }} />`}</Code>
       </section>
 
       <section className="page-section">
