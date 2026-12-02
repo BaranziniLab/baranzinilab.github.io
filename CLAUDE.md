@@ -13,6 +13,10 @@ npm run qa:layout -- --all --redirects --widths 1440,1024,768,390,320
 npm run qa:shots -- --routes /,/publications --widths 1440,390
 ```
 
+## Deploy
+
+The live site is https://broccolito.github.io/baranzini-lab-website/. Every push to `main` deploys it through `.github/workflows/deploy.yml` (GitHub Pages, built with `BASE_PATH=/baranzini-lab-website/`). Paths in the data stay root-relative ("/images/...", "/people/..."); components pass them through `asset()` and the router's basename, so never hard-code the sub-path. Before pushing a change that adds links or images, check a sub-path build: `BASE_PATH=/baranzini-lab-website/ npm run build`, serve it with the same `BASE_PATH` and `npx vite preview`, then run `npm run qa:layout -- --base http://localhost:4173/baranzini-lab-website --all --redirects`.
+
 ## Where things live
 
 - `src/data/*.json`: all content (pages, people, alumni, publications, journals, news, jobs, site chrome, legacy redirects). Page code reads it; it never hard-codes content.
