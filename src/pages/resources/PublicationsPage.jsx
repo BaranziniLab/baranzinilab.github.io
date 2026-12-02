@@ -17,7 +17,10 @@ import {
 import {
   findJournal,
   groupByYear,
+  journalLabel,
   journalOptions,
+  listCitation,
+  listDate,
   matchesQuery,
   publications,
   yearOptions,
@@ -35,11 +38,14 @@ function plural(n, word) {
 /** One publication: title (to its page), authors, then journal · date · citation. */
 function PublicationRow({ pub }) {
   // journal · date · citation. A separator stays at the end of the part before it, so a wrapped
-  // line never starts with a dot; the date and the citation never split.
+  // line never starts with a dot; the date and the citation never split. The date always belongs to
+  // the year group the row sits in (listDate).
+  const date = listDate(pub);
+  const citation = listCitation(pub);
   const parts = [
-    pub.journal ? { key: 'journal', node: <cite className="publications-page__journal">{pub.journal}</cite> } : null,
-    pub.date || pub.year ? { key: 'date', node: <span className="publications-page__part num">{pub.date || pub.year}</span> } : null,
-    pub.citation ? { key: 'citation', node: <span className="publications-page__part num">{pub.citation}</span> } : null,
+    pub.journal ? { key: 'journal', node: <cite className="publications-page__journal">{journalLabel(pub.journal)}</cite> } : null,
+    date ? { key: 'date', node: <span className="publications-page__part num">{date}</span> } : null,
+    citation ? { key: 'citation', node: <span className="publications-page__part num">{citation}</span> } : null,
   ].filter(Boolean);
   return (
     <Row
@@ -169,7 +175,7 @@ export default function PublicationsPage() {
     );
   }, [pageParam, page, setParams]);
 
-  const journalName = journal ? journal.name : journalParam;
+  const journalName = journal ? journalLabel(journal.name) : journalParam;
   const scope = [
     journalParam ? ` in ${journalName}` : '',
     yearParam ? ` from ${yearParam}` : '',
@@ -179,7 +185,7 @@ export default function PublicationsPage() {
   return (
     <PageLayout
       title="Publications"
-      docTitle={journal ? `${journal.name} · Publications` : 'Publications'}
+      docTitle={journal ? `${journalLabel(journal.name)} · Publications` : 'Publications'}
       className="publications-page"
     >
       <div className="publications-page__main">
@@ -211,7 +217,7 @@ export default function PublicationsPage() {
               .filter((j) => j.count > 0 || j.slug === journalValue)
               .map((j) => (
                 <option key={j.slug} value={j.slug}>
-                  {j.name} ({j.count})
+                  {journalLabel(j.name)} ({j.count})
                 </option>
               ))}
           </Select>
@@ -262,7 +268,7 @@ export default function PublicationsPage() {
         <div className="publications-page__results" id="publication-results">
           {total === 0 ? (
             <EmptyState
-              title={journalParam && journal && journal.count === 0 ? `No publications from ${journal.name} are listed` : 'No publications match'}
+              title={journalParam && journal && journal.count === 0 ? `No publications from ${journalLabel(journal.name)} are listed` : 'No publications match'}
               action={
                 <Button variant="secondary" onClick={reset}>
                   Clear filters

@@ -94,9 +94,11 @@
   }
 }
 
-/* A logo shown whole (thumbFor: fit contain) keeps a margin inside its plate. */
+/* A logo or figure shown whole (thumbFor: fit contain) sits on the thumbnail's --fill tile with a
+   margin, blended so its white background becomes the tile (as the lead story's image does). */
 .news-page__list .row__thumb .img__el--contain {
   padding: var(--space-2);
+  mix-blend-mode: multiply;
 }
 
 /* ── Rows on small phones ────────────────────────────── */

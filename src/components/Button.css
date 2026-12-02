@@ -57,12 +57,12 @@
 /* primary: the one call to action of a view */
 .button--primary {
   background: var(--cta);
-  color: #fff;
+  color: var(--on-navy);
 }
 
 .button--primary:hover {
   background: var(--cta-hover);
-  color: #fff;
+  color: var(--on-navy);
 }
 
 /* secondary: fills before lines. On a filled surface (Card, EmptyState, sidebar card) the surface

@@ -27,9 +27,27 @@
   max-width: var(--measure-narrow);
 }
 
-/* Lead figure (Img natural: its own size, never upscaled, capped in height). */
+/* Lead figure on a --fill plate, the way the lead story on /news shows it: the image is blended
+   (a screenshot's or figure's white turns into the plate), centred, at its own size at most
+   (Img natural: never enlarged, capped in height). The plate spans the story column, so its edges
+   line up with the text and the tiles below. */
 .news-article__figure {
   margin-bottom: var(--space-6);
+}
+
+.news-article__figure.img--natural {
+  width: 100%;
+  padding: var(--space-5);
+}
+
+.news-article__figure .img__el {
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .news-article__figure.img--natural {
+    padding: var(--space-4);
+  }
 }
 
 /* Figures placed straight in the story body (not inside a paragraph) get room below. */

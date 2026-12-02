@@ -8,7 +8,7 @@
   width: 100%;
   height: var(--h-cta);
   padding: 0 36px 0 12px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line-control); /* visible boundary at 3:1+ (WCAG 1.4.11), like SearchField */
   border-radius: var(--r-element);
   background: var(--control-ground, var(--fill));
   color: var(--ink);

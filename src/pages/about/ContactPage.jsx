@@ -8,9 +8,33 @@ import './ContactPage.css';
 const FIELD = { phone: /^(phone|tel|telephone)$/i, fax: /^fax$/i, email: /^e-?mail$/i };
 
 /**
+ * A request for gifts. The site carries no giving or donation calls (owner decision), and the old
+ * page's "Support Our Work" section asked for donations to two UCSF Giving funds whose links are
+ * gone, so such a section is left out. The sidebar's own "Support Our Work" (open science, text
+ * only) shows instead, as on every other inner page.
+ */
+const GIVING = /\b(donat\w*|giving|gifts?|pledges?)\b/i;
+
+/** "<h2>A</h2>…<h2>B</h2>…" -> [{ title: 'A', html: '…' }, …]; text before the first <h2> has no title. */
+function splitSections(html = '') {
+  const sections = [];
+  const re = /<h2[^>]*>([\s\S]*?)<\/h2>/gi;
+  let title = null;
+  let start = 0;
+  let m;
+  while ((m = re.exec(html))) {
+    sections.push({ title, html: html.slice(start, m.index).trim() });
+    title = textOf(m[1]);
+    start = re.lastIndex;
+  }
+  sections.push({ title, html: html.slice(start).trim() });
+  return sections.filter((s) => s.title || textOf(s.html));
+}
+
+/**
  * The page HTML opens with the address lines and "Phone: … / Fax: … / Email: …" separated by <br>,
- * followed by an <h2> section ("Support Our Work"). Split it into address lines, labelled fields and
- * the rest, so the contact details can be laid out while every line of the data is still shown.
+ * followed by <h2> sections. Split it into address lines, labelled fields and the sections, so the
+ * contact details can be laid out while every line of the data is still shown (giving appeals aside).
  */
 function parseContact(html = '') {
   const cut = html.search(/<h2[\s>]/i);
@@ -37,13 +61,8 @@ function parseContact(html = '') {
     }
   }
 
-  const h2 = rest.match(/^\s*<h2[^>]*>([\s\S]*?)<\/h2>/i);
-  return {
-    address,
-    fields,
-    restTitle: h2 ? textOf(h2[1]) : null,
-    restHtml: (h2 ? rest.slice(h2[0].length) : rest).trim(),
-  };
+  const sections = splitSections(rest).filter((s) => !GIVING.test(textOf(`${s.title || ''} ${s.html}`)));
+  return { address, fields, sections };
 }
 
 /** site.json's address (the full one, as in the footer) plus any line only the page has. */
@@ -68,12 +87,15 @@ export default function ContactPage() {
     email && { key: 'email', label: email.label, value: email.value, href: email.href },
   ].filter(Boolean);
 
+  // The sidebar's "Support Our Work" stays unless the page prints a section of that name itself.
+  const ownsSupport = parsed.sections.some((s) => /^support our work$/i.test(s.title || ''));
+
   return (
     <PageLayout
       title={page.title}
       lead={page.lead}
       breadcrumbs={toCrumbs(page.breadcrumbs)}
-      sidebarOmit={['support']}
+      sidebarOmit={ownsSupport ? ['support'] : undefined}
       sidebarRule={false}
       className="contact-page"
     >
@@ -111,12 +133,15 @@ export default function ContactPage() {
         </div>
       </div>
 
-      {parsed.restTitle || parsed.restHtml ? (
-        <section className="contact-page__more" aria-labelledby={parsed.restTitle ? 'contact-more' : undefined}>
-          {parsed.restTitle ? <SectionHeader id="contact-more" title={parsed.restTitle} variant="title" /> : null}
-          {parsed.restHtml ? <Prose html={parsed.restHtml} measure className="contact-page__prose" /> : null}
-        </section>
-      ) : null}
+      {parsed.sections.map((section, i) => {
+        const id = section.title ? `contact-more-${i}` : undefined;
+        return (
+          <section key={id || `contact-more-${i}`} className="contact-page__more" aria-labelledby={id}>
+            {section.title ? <SectionHeader id={id} title={section.title} variant="title" /> : null}
+            {section.html ? <Prose html={section.html} measure className="contact-page__prose" /> : null}
+          </section>
+        );
+      })}
     </PageLayout>
   );
 }

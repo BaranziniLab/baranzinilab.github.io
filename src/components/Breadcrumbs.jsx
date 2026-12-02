@@ -8,7 +8,8 @@ import './Breadcrumbs.css';
  * PageLayout builds these automatically; pass `breadcrumbs` to PageLayout only to override.
  *
  * Props: items ([{ label, to }]), label (the nav's accessible name, 'Breadcrumb'), className.
- * Separators trail each crumb, so a wrapped line never starts with a lone "/". Labels wrap after
+ * Separators lead each crumb and the one at the start of a wrapped line is clipped away, so no line
+ * ends or starts with a stranded "/" (separators are hidden from screen readers). Labels wrap after
  * slashes ("Immunology/Microbiology"). Below 640px the current crumb is one line with an ellipsis
  * (its full text is in the title attribute and stays in the accessible name).
  */

@@ -107,9 +107,12 @@
   border-radius: var(--r-element);
 }
 
-/* Every slide's text shares one grid cell: the panel is as tall as the longest slide. */
+/* Every slide's text shares one grid cell: the panel is as tall as the longest slide.
+   The cell takes the panel's free height, and a shorter slide sits in its middle, so the room a
+   short slide leaves is shared above and below its text instead of pooling over the counter. */
 .hero-carousel__slides {
   display: grid;
+  flex: 1 0 auto;
   margin-top: var(--space-6);
   outline: none;
 }
@@ -122,7 +125,7 @@
 
 .hero-carousel__slide {
   grid-area: 1 / 1;
-  align-self: start;
+  align-self: center;
   min-width: 0;
   opacity: 0;
   visibility: hidden;

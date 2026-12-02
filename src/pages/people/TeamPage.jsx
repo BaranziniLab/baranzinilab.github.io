@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
-import { PageLayout, Portrait, Button } from '../../components';
+import { PageLayout, Button } from '../../components';
 import people from '../../data/people.json';
 import { teaserOf } from './peopleUtils.js';
+import PersonPortrait from './PersonPortrait.jsx';
 import './TeamPage.css';
 
 // Original: /lab-team-view ("Lab Team"). One hairline row per member, in data order. Every
@@ -16,14 +17,7 @@ function MemberRow({ person }) {
     <li className={`team-page__member${featured ? ' team-page__member--featured' : ''}`}>
       {/* The portrait repeats the name link for pointer users; keyboard and screen readers use the name. */}
       <Link to={person.route} className="team-page__photo" tabIndex={-1} aria-hidden="true">
-        <Portrait
-          src={person.photo}
-          name={person.name}
-          alt={person.photoAlt || person.name}
-          position={person.photoPosition || undefined}
-          ratio={featured ? '4/5' : '1/1'}
-          eager={featured}
-        />
+        <PersonPortrait person={person} ratio={featured ? '4/5' : '1/1'} eager={featured} />
       </Link>
 
       <div className="team-page__head">

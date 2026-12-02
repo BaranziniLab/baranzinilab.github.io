@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router';
 import { SkipLink } from './SkipLink.jsx';
 import { ScrollToTop } from './ScrollToTop.jsx';
+import { RouteAnnouncer } from './RouteAnnouncer.jsx';
 import { UcsfBar } from './UcsfBar.jsx';
 import { SiteHeader } from './SiteHeader.jsx';
 import { Footer } from './Footer.jsx';
@@ -12,7 +13,10 @@ export function PageFallback() {
   return <div className="page-fallback" aria-busy="true" />;
 }
 
-/** The app shell: skip link, UCSF bar, sticky header, <main id="main">, footer. */
+/**
+ * The app shell: skip link, UCSF bar, sticky header, <main id="main">, footer. After a client-side
+ * navigation ScrollToTop moves focus to <main> and RouteAnnouncer reads the new page title.
+ */
 export function Layout() {
   return (
     <div className="site">
@@ -26,6 +30,7 @@ export function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <RouteAnnouncer />
     </div>
   );
 }

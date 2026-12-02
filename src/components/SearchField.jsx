@@ -19,7 +19,8 @@ import './SearchField.css';
  * mode="filter": no form, no submit button, never navigates. Typing calls onChange(value); Escape
  * clears the field (onChange('')); Enter calls onSearch(q) if given. The search icon is decoration.
  *
- * Rests on --fill (or the --control-ground of the surface it sits on); no outline.
+ * Rests on --fill (or the --control-ground of the surface it sits on) with a 1px --line-control edge
+ * (3:1, so the field's boundary is visible); focus turns it paper with a blue edge.
  */
 export function SearchField({
   mode = 'search',

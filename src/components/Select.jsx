@@ -4,8 +4,8 @@ import { Field } from './Field.jsx';
 import './Select.css';
 
 /**
- * A native <select> in the site's field style: rests on --fill (or the surface's --control-ground),
- * steps to --fill-strong on hover, turns paper with a blue edge on focus, chevron at the right.
+ * A native <select> in the site's field style: rests on --fill (or the surface's --control-ground)
+ * with a 1px --line-control edge (3:1), steps to --fill-strong on hover, turns paper with a blue edge on focus, chevron at the right.
  * 40px tall like a button, so it lines up with <SearchField size="md"> and <Button> in a filter bar.
  *
  * <Select label="Journal" value={journal} onChange={setJournal}>

@@ -30,6 +30,7 @@
   --line: #e1e5ea;        /* the hairline: row separators, section rules, header edge */
   --line-2: #cbd2da;      /* stronger structural rule (table heads) */
   --line-on-navy: rgba(255, 255, 255, 0.16);
+  --line-control: #808999; /* field edge (SearchField, Select): 3.5:1 on paper, 3.2:1 on fill (WCAG 1.4.11) */
 
   /* ── Ink (all pass WCAG AA on --paper and --fill) ──────── */
   --ink: #1d2433;         /* body text (15.5:1) */
@@ -46,6 +47,7 @@
 
   /* ── State ─────────────────────────────────────────────── */
   --focus: var(--cyan);
+  --focus-on-navy: #7fd3f0; /* focus ring on navy grounds (UCSF bar, footer) */
   --selection: rgba(23, 140, 203, 0.2);
   --danger: #b3261e;
 

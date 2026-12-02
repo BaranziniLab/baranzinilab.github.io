@@ -1,4 +1,4 @@
-import { PageLayout, Prose, RowList, Row, Icon } from '../../components';
+import { PageLayout, Prose, RowList, Row, Icon, Button } from '../../components';
 import pages from '../../data/pages.json';
 import { stripHtml as textOf } from '../../lib';
 import { toCrumbs } from './aboutUtils.js';
@@ -12,17 +12,30 @@ function Description({ html }) {
   return text ? <p>{text}</p> : null;
 }
 
-/** One opening. Items without a page (link: null) are plain text, never a dead link. */
+/**
+ * One opening. A linked one is a stretched row with a trailing arrow. An item without a page
+ * (link: null; on the old site its link went to a page that no longer exists) is never a dead
+ * link: its title stays plain text and the arrow's place holds "Contact us", pointing to the
+ * lab's Contact Us page, so the row still has a way forward. On phones that link wraps under
+ * the summary instead of squeezing the title.
+ */
 function Opening({ item }) {
   const href = item.link?.href || null;
+  const aside = href ? (
+    <Icon name="arrow-right" size={16} className="openings-page__arrow" />
+  ) : (
+    <Button variant="ghost" size="sm" to="/contact" className="openings-page__ask">
+      Contact us<span className="sr-only"> about this position</span>
+    </Button>
+  );
   return (
     <Row
       to={href || undefined}
       titleAs="h2"
       className={`openings-page__item${href ? '' : ' openings-page__item--static'}`}
       title={item.title}
-      aside={href ? <Icon name="arrow-right" size={16} className="openings-page__arrow" /> : undefined}
-      asideInline
+      aside={aside}
+      asideInline={Boolean(href)}
       thumb={item.image ? { src: item.image.src || item.image, alt: item.image.alt || item.title } : undefined}
     >
       <Description html={item.html} />

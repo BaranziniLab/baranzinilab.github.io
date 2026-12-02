@@ -1,4 +1,5 @@
-/* /contact: the address on a fill card beside phone / fax / email rows, then "Support Our Work". */
+/* /contact: the address on a fill card beside phone / fax / email rows, then any further page
+   sections (the old giving appeal is left out; the sidebar shows "Support Our Work"). */
 
 /* The grid answers to the main column's width (which depends on the sidebar), not the viewport. */
 .contact-page__details {

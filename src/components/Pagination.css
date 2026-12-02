@@ -38,7 +38,7 @@
 .pagination__link.is-current,
 .pagination__link.is-current:hover {
   background: var(--navy);
-  color: #fff;
+  color: var(--on-navy);
 }
 
 .pagination__link--step {

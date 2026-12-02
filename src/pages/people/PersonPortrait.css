@@ -1,0 +1,12 @@
+/* PersonPortrait: a framed (zoomed) headshot. The frame clips; the photo scales about its origin. */
+
+.person-portrait {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-container);
+}
+
+.person-portrait__zoomed {
+  scale: var(--portrait-zoom, 1);
+  transform-origin: var(--portrait-origin, 50% 50%);
+}

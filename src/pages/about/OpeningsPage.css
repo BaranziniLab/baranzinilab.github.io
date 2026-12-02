@@ -1,4 +1,5 @@
-/* /openings: the open positions as hairline rows; linked ones carry a trailing arrow. */
+/* /openings: the open positions as hairline rows; linked ones carry a trailing arrow, one without
+   a page carries a "Contact us" text link in the same place. */
 
 .openings-page__intro {
   margin-bottom: var(--space-6);
@@ -24,4 +25,11 @@
 
 .openings-page__item p {
   margin: 0;
+}
+
+/* "Contact us" (32px tall) is centred on the title's first line (24px), like the arrows above. */
+@media (min-width: 641px) {
+  .openings-page__ask {
+    margin-top: -4px;
+  }
 }

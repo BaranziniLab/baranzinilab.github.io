@@ -2,6 +2,12 @@
   max-width: 720px;
 }
 
+/* Safety net for enlarged text or zoom: a hint that still does not fit ends in an ellipsis
+   instead of being cut mid-word. */
+.search-page__field .search-field__input {
+  text-overflow: ellipsis;
+}
+
 .search-page__summary {
   margin: var(--space-4) 0 0;
   color: var(--subtle);

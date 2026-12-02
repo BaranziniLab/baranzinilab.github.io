@@ -63,7 +63,7 @@ button.chip {
 .chip.is-active,
 .chip.is-active:hover {
   background: var(--navy);
-  color: #fff;
+  color: var(--on-navy);
 }
 
 .chip.is-active .chip__count {

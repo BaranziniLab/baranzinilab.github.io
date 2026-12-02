@@ -1,9 +1,20 @@
+/* Separators lead each crumb ("/ News"), and the list is pulled left by one separator width under
+   a horizontal clip: the separator of whichever crumb starts a line lands in the clipped strip.
+   So a wrapped trail never ends a line with a stranded "/" nor starts one with it.
+   The 4px inline padding (cancelled by the negative margin) keeps link focus rings unclipped. */
+.breadcrumbs {
+  --crumb-sep: 24px;
+  overflow-x: clip;
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
 .breadcrumbs__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 0;
-  margin: 0;
+  margin: 0 0 0 calc(-1 * var(--crumb-sep));
   padding: 0;
   list-style: none;
   font-size: var(--fs-sm);
@@ -17,13 +28,19 @@
   max-width: 100%;
 }
 
-/* The separator trails its crumb, so when the trail wraps the "/" ends a line
-   instead of hanging alone at the start of the next one. */
-.breadcrumbs__item:not(:last-child)::after {
+.breadcrumbs__item::before {
   content: '/';
+  content: '/' / '';
   flex: none;
-  margin: 0 10px;
+  width: var(--crumb-sep);
   color: var(--ghost);
+  text-align: center;
+}
+
+/* The first crumb keeps an empty separator box: it sits in the clipped strip, so "Home" starts at
+   the content edge like every other line-start crumb. */
+.breadcrumbs__item:first-child::before {
+  content: '';
 }
 
 .breadcrumbs__link {
@@ -49,7 +66,7 @@
 @media (max-width: 640px) {
   .breadcrumbs__item:last-child {
     flex: 1 1 0;
-    min-width: min(12ch, 100%);
+    min-width: min(calc(var(--crumb-sep) + 12ch), 100%);
   }
 
   .breadcrumbs__item:last-child .breadcrumbs__current {

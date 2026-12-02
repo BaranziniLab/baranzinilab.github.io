@@ -5,7 +5,7 @@ import {
   byline,
   hostOf,
   capitalize,
-  bodyHasImage,
+  leadImageFor,
   withImageAlt,
   listHrefFor,
   linksOutsideBody,
@@ -61,9 +61,7 @@ export default function NewsArticlePage() {
   const newer = stories[index - 1];
   const older = stories[index + 1];
   const author = byline(item);
-  // The lead image is shown on its own only when the story body does not already show it
-  // (or another figure standing in for it).
-  const showLeadImage = Boolean(item.image) && !item.imageInBody && !bodyHasImage(item.html);
+  const lead = leadImageFor(item);
   const html = withImageAlt(item.html, item.imageAlt || item.title);
   // Only links the story text does not already carry (today every link is in the text).
   const links = linksOutsideBody(item);
@@ -87,14 +85,17 @@ export default function NewsArticlePage() {
       }
     >
       <article className="news-article" aria-label={item.title}>
-        {showLeadImage ? (
+        {/* On a --fill plate, blended, as the lead story on /news shows it (NewsArticlePage.css). */}
+        {lead ? (
           <Img
-            src={item.image}
-            alt={item.imageAlt || item.title}
+            src={lead.src}
+            alt={lead.alt}
             className="news-article__figure"
             natural
             maxHeight={600}
             rounded
+            frame
+            blend
             eager
           />
         ) : null}

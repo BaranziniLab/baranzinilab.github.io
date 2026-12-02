@@ -1,5 +1,5 @@
 .ucsf-bar {
-  --focus: #7fd3f0;
+  --focus: var(--focus-on-navy);
   background: var(--navy);
   color: var(--on-navy);
   font-size: var(--fs-sm);

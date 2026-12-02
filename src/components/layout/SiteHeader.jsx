@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { site } from '../../lib/site.js';
 import { Icon } from '../Icon.jsx';
@@ -13,7 +13,8 @@ const MOBILE_QUERY = '(max-width: 959px)';
  * The site header. Desktop (≥960px): wordmark + search on the first row, main nav on the second.
  * It is sticky with a negative top, so once scrolled only the nav row stays, gains a compact
  * wordmark and a hairline. Below 960px: one row with the wordmark, a search link and a 44px
- * menu button that opens <MobileNav>.
+ * menu button that opens <MobileNav>. While the menu is open, everything in the shell outside the
+ * header (skip link, UCSF bar, <main>, footer) is inert, so Tab stays in the header and the panel.
  */
 export function SiteHeader() {
   const { pathname, search } = useLocation();
@@ -49,8 +50,16 @@ export function SiteHeader() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // Close on navigation and when the viewport grows past the mobile breakpoint.
-  useEffect(() => closeMenu(), [pathname, search, closeMenu]);
+  // Close on navigation, in the same render as the new location: the commit that shows the new
+  // page then also lifts the inert below, before ScrollToTop moves focus to <main>.
+  const locationKey = `${pathname}${search}`;
+  const [menuLocation, setMenuLocation] = useState(locationKey);
+  if (menuLocation !== locationKey) {
+    setMenuLocation(locationKey);
+    setMenuOpen(false);
+  }
+
+  // Close when the viewport grows past the mobile breakpoint.
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
     const onChange = () => {
@@ -59,6 +68,21 @@ export function SiteHeader() {
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, [closeMenu]);
+
+  // While open: everything outside the header is inert (a layout effect, so the cleanup that lifts
+  // it runs in the commit's mutation phase, before any layout effect such as ScrollToTop's).
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!menuOpen || !header?.parentElement) return undefined;
+    const outside = [...header.parentElement.children].filter((el) => el !== header && !el.inert);
+    outside.forEach((el) => {
+      el.inert = true;
+    });
+    return () =>
+      outside.forEach((el) => {
+        el.inert = false;
+      });
+  }, [menuOpen]);
 
   // While open: lock page scroll, close on Escape.
   useEffect(() => {

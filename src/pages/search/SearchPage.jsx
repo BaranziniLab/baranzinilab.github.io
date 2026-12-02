@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'react-router';
 import {
   PageLayout,
@@ -17,6 +17,20 @@ import './SearchPage.css';
 
 const PER_GROUP = 8;
 
+// The long hint needs ~345px at the field's 17px size; on phones (the 640px row breakpoint) the
+// input has 190–330px, so it would be cut mid-word. Below that width a short hint is used.
+const NARROW = '(max-width: 640px)';
+const PLACEHOLDER = 'Search people, research, news, publications…';
+const PLACEHOLDER_SHORT = 'Search the site';
+
+function subscribeNarrow(onChange) {
+  const mq = window.matchMedia?.(NARROW);
+  if (!mq) return () => {};
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+}
+const isNarrow = () => Boolean(window.matchMedia?.(NARROW).matches);
+
 function Highlight({ text, query }) {
   return highlightParts(text, query).map((p, i) => (p.hit ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>));
 }
@@ -28,6 +42,7 @@ export default function SearchPage() {
   const [query, setQuery] = useState(urlQuery);
   const [expanded, setExpanded] = useState({});
   const timer = useRef(0);
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrow, () => false);
 
   // Keep the field in step with Back/Forward and with header searches.
   useEffect(() => setQuery(urlQuery), [urlQuery]);
@@ -66,7 +81,7 @@ export default function SearchPage() {
             writeUrl(q);
           }}
           label="Search the Baranzini Lab site"
-          placeholder="Search people, research, news, publications…"
+          placeholder={narrow ? PLACEHOLDER_SHORT : PLACEHOLDER}
           autoFocus={!urlQuery}
         />
       </div>

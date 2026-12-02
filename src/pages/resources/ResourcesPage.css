@@ -72,6 +72,11 @@
   max-width: 220px;
 }
 
+/* A square mark (the tkoi logo) stays at the original page's 177px. */
+.resources-page__tool-media.resources-page__tool-media--square {
+  max-width: 177px;
+}
+
 .resources-page__tool-body {
   grid-area: body;
   min-width: 0;

@@ -3,10 +3,12 @@
   min-width: 0;
 }
 
+/* The field rests on its fill with a --line-control edge (3:1 or better on paper and on fill), so its
+   boundary is visible (WCAG 1.4.11); focus swaps both for paper and a firm blue edge. */
 .search-field__box {
   display: flex;
   align-items: center;
-  border: 1px solid transparent;
+  border: 1px solid var(--line-control);
   border-radius: var(--r-element);
   background: var(--control-ground, var(--fill));
   transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);

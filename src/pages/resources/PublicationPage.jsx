@@ -12,7 +12,7 @@ import {
   SmartLink,
 } from '../../components';
 import { slashBreaks, truncate } from '../../lib';
-import { isUrl, journalFor, membersFor, publications } from './publicationData.js';
+import { dateInYear, isUrl, journalFor, journalLabel, membersFor, publications } from './publicationData.js';
 import { Authors } from './Authors.jsx';
 import './PublicationPage.css';
 
@@ -92,7 +92,7 @@ function PagerLink({ pub, direction }) {
       </span>
       <span className="publication-page__pager-title">{pub.title}</span>
       <span className="publication-page__pager-meta">
-        {pub.journal ? <cite>{pub.journal}</cite> : null}
+        {pub.journal ? <cite>{journalLabel(pub.journal)}</cite> : null}
         {pub.year ? <span className="publication-page__pager-year num">{pub.journal ? `\u00a0· ${pub.year}` : pub.year}</span> : null}
       </span>
     </Card>
@@ -114,13 +114,21 @@ export default function PublicationPage() {
   const pubmedHref = links.find((l) => /pubmed/i.test(l.label) || /pubmed|ncbi\.nlm\.nih\.gov/i.test(l.href))?.href
     || (pub.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${pub.pmid}/` : null);
   const extra = Object.entries(pub.extra || {}).filter(([, v]) => v != null && String(v).trim() !== '');
+  // "Published" is the year the publication is listed under (on /publications, people pages and search).
+  // When the PubMed issue date falls in another year (online 2025, issue "2026 Feb"), that date moves
+  // into the citation, as the full citation writes it: "2026 Feb; 32(2):151-162".
+  const sameYear = dateInYear(pub);
+  const published = sameYear ? pub.date : pub.year != null ? String(pub.year) : pub.date || null;
+  const citation = !sameYear && pub.date && pub.year != null
+    ? [pub.date, pub.citation].filter(Boolean).join('; ')
+    : pub.citation;
 
   return (
     <PageLayout
       title={pub.title}
       titleSize="long"
       docTitle={pub.title}
-      kicker={pub.journal || 'Publication'}
+      kicker={journalLabel(pub.journal) || 'Publication'}
       breadcrumbs={[
         { label: 'Home', to: '/' },
         { label: 'Resources', to: '/resources' },
@@ -142,7 +150,7 @@ export default function PublicationPage() {
         {pub.journal ? (
           <Fact label="Journal">
             <Link to={journalHref} className="publication-page__journal">
-              <cite>{pub.journal}</cite>
+              <cite>{journalLabel(pub.journal)}</cite>
             </Link>
             {pub.journalAbbrev && pub.journalAbbrev !== pub.journal ? (
               <>
@@ -152,14 +160,14 @@ export default function PublicationPage() {
             ) : null}
           </Fact>
         ) : null}
-        {pub.date || pub.year ? (
+        {published ? (
           <Fact label="Published">
-            <span className="num">{pub.date || pub.year}</span>
+            <span className="num">{published}</span>
           </Fact>
         ) : null}
-        {pub.citation ? (
+        {citation ? (
           <Fact label="Citation">
-            <span className="num">{pub.citation}</span>
+            <span className="num">{citation}</span>
           </Fact>
         ) : null}
         {pub.pmid ? (

@@ -17,7 +17,8 @@ const isPhoto = (src = '') => /\.jpe?g(\?|#|$)/i.test(src);
  * - No autoplay. Prev/next buttons, ArrowLeft/ArrowRight while focus is inside, swipe on touch.
  * - Images crossfade (--dur-slow, --ease); text fades out quickly and the next one fades in.
  * - Every slide's text sits in the same grid cell, so the panel is always as tall as the
- *   longest slide: nothing jumps and nothing overflows when the slide changes.
+ *   longest slide: nothing jumps and nothing overflows when the slide changes. A shorter slide is
+ *   centred between the controls and the counter, so its spare room never pools in one place.
  * - The image box has a fixed aspect ratio and stretches with the panel when the text is taller.
  * - aria-roledescription carousel / slide, a polite live region for the "1 of 4" counter.
  *

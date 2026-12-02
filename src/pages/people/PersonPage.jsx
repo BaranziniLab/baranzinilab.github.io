@@ -1,7 +1,8 @@
 import { useParams } from 'react-router';
-import { PageLayout, Portrait, Prose, NotFoundPage, SmartLink, Icon } from '../../components';
+import { PageLayout, Prose, NotFoundPage, SmartLink, Icon } from '../../components';
 import people from '../../data/people.json';
 import PersonPublications from './PersonPublications.jsx';
+import PersonPortrait from './PersonPortrait.jsx';
 import './PersonPage.css';
 
 // Route /people/:slug (original /people/<slug>): portrait with position and contact facts beside it,
@@ -50,13 +51,7 @@ export default function PersonPage() {
     <PageLayout title={person.name} docTitle={person.name} className="person-page">
       <div className="person-page__profile">
         <div className="person-page__photo">
-          <Portrait
-            src={person.photo}
-            name={person.name}
-            alt={person.photoAlt || person.name}
-            position={person.photoPosition || undefined}
-            eager
-          />
+          <PersonPortrait person={person} eager />
         </div>
 
         <div className="person-page__facts">

@@ -6,7 +6,7 @@
   padding: 10px 14px;
   border-radius: var(--r-element);
   background: var(--navy);
-  color: #fff;
+  color: var(--on-navy);
   font-size: var(--fs-md);
   font-weight: var(--fw-semibold);
   transform: translateY(calc(-100% - 24px));
@@ -16,7 +16,7 @@
 .skip-link:focus,
 .skip-link:focus-visible {
   transform: none;
-  color: #fff;
+  color: var(--on-navy);
   text-decoration: none;
   outline-color: var(--cyan);
 }

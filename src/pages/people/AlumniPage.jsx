@@ -15,7 +15,7 @@ const ROTATION_FIELD = 'iPQB Rotation Program Only';
 
 const ROWS = alumni.map((a) => {
   const fields = a.fields || {};
-  const institution = fields.Institution || null;
+  const institution = fields.Institution ? fieldValue(fields.Institution) : null;
   const rotation = a.rotation ?? fields[ROTATION_FIELD] ?? null;
   return {
     slug: a.slug,

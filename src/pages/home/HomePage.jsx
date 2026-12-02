@@ -13,7 +13,21 @@ import home from '../../data/home.json';
 import news from '../../data/news.json';
 import { HeroCarousel } from './HeroCarousel.jsx';
 import LabNetworkDiagram from './LabNetworkDiagram.jsx';
+import biorouterThumb from './biorouter-v1-94-6-thumb.png';
 import './HomePage.css';
+
+/**
+ * Art direction for the sidebar's 64px square news thumbnails (page-local; news.json carries no
+ * thumbnail crops). A story image listed here is shown through a square crop of the same picture.
+ * The Biorouter story's image is a wide, mostly white screenshot of biorouter.ucsf.edu: its centre
+ * at 64px is blank paper with a few specks of text, so the crop keeps the page's headline and
+ * download button instead.
+ */
+const NEWS_THUMBS = {
+  '/images/news/biorouter-v1-94-6.png': biorouterThumb,
+};
+
+const withNewsThumb = (item) => (NEWS_THUMBS[item.image] ? { ...item, image: NEWS_THUMBS[item.image] } : item);
 
 /**
  * Split the intro sentence into the two tones of the page's one two-tone headline, at the
@@ -41,7 +55,7 @@ function latestNews(items, n) {
 export default function HomePage() {
   useDocumentTitle('');
   const [first, second] = splitHeadline(home.intro.headline);
-  const newsItems = latestNews(news, home.newsCount || 3);
+  const newsItems = latestNews(news, home.newsCount || 3).map(withNewsThumb);
 
   return (
     <div className="home-page">

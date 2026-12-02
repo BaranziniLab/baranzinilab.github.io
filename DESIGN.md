@@ -30,7 +30,9 @@ scripts/qa/                   screenshot + layout checks (see QA)
 1. **Calm.** White paper, flat surfaces. Nothing glows, bounces or gradients.
 2. **Fills before lines.** Cards, fields, chips and secondary buttons rest on `--fill` with a
    transparent 1px border, and step to `--fill-strong` on hover. Lines are structural only: row
-   separators, section rules, the header edge, table rules. **A fill never sits on a fill:** a filled
+   separators, section rules, the header edge, table rules. The one exception is the field edge:
+   text fields and selects (SearchField, Select) carry a 1px `--line-control` border (3:1 or better
+   on paper and on fill), because a field's boundary must be visible (WCAG 1.4.11). **A fill never sits on a fill:** a filled
    surface (Card, EmptyState, sidebar card) sets `--control-ground: var(--paper)` (and `--control-hover`),
    and every control (secondary Button, Chip, SearchField, Select) paints `var(--control-ground, var(--fill))`,
    so controls inside a filled surface rest on paper automatically. Write new controls the same way.
@@ -67,13 +69,15 @@ Use the custom properties, never raw hex, in page CSS.
 | `--wash-cyan` | `#E2F4FC` | Informational note, search highlight |
 | `--wash-teal` | `#E8F6F8` | "New" mark, teal-accented note |
 | `--line` / `--line-2` | `#E1E5EA` / `#CBD2DA` | Hairline / table-head rule |
+| `--line-control` | `#808999` | Resting edge of SearchField and Select (3.5:1 on paper, 3.2:1 on fill) |
 | `--ink` | `#1D2433` | Body text (15.5:1) |
 | `--ink-2` | `#3A4356` | Secondary prose, nav labels |
 | `--muted` | `#4F586B` | Descriptions, captions (7.1:1) |
 | `--subtle` | `#5B6477` | Meta lines, dates, placeholders (5.9:1; 5.4:1 on fill) |
 | `--soft` | `#6B7486` | Second line of a two-tone headline (4.7:1) |
 | `--ghost` | `#9AA3B2` | Decoration only (separators), never text |
-| `--on-navy`, `--on-navy-muted`, `--on-navy-subtle` | white, 78%, 64% | Text on navy |
+| `--on-navy`, `--on-navy-muted`, `--on-navy-subtle` | white, 78%, 64% | Text on navy (and white text on `--cta`) |
+| `--focus` / `--focus-on-navy` | `--cyan` / `#7FD3F0` | Focus ring on light grounds / on navy (UCSF bar, footer) |
 
 All text tokens pass WCAG AA on `--paper` and `--fill`.
 
@@ -125,7 +129,14 @@ Write media queries with these numbers (`max-width: 1023px`, `959px`, `640px`).
 
 ## 3. The shell (already wired in `App.jsx`; pages never render it)
 
-`Layout` = `SkipLink` → `UcsfBar` → `SiteHeader` (sticky) → `<main id="main">` → `Footer`, plus `ScrollToTop`.
+`Layout` = `SkipLink` → `UcsfBar` → `SiteHeader` (sticky) → `<main id="main">` → `Footer`, plus `ScrollToTop`
+and `RouteAnnouncer`.
+
+- **After a client-side navigation** (a followed link, not Back/Forward, not a query-string change):
+  `ScrollToTop` scrolls to the top and moves focus to `<main>` (tabIndex −1, no ring), so the next Tab
+  starts on the new page; a page that focuses a field itself (`autoFocus`) still wins. `RouteAnnouncer`
+  (a visually hidden polite live region) then reads the new `document.title`, also on Back/Forward.
+  Neither acts on the first page load. Pages need nothing for this beyond `PageLayout`/`useDocumentTitle`.
 
 - **UcsfBar:** navy 40px; UCSF logo (`/images/brand/ucsf-logo.svg`, text "UCSF" fallback) +
   "University of California San Francisco"; right: UCSF Health, Search UCSF, About UCSF. No "Give".
@@ -136,9 +147,13 @@ Write media queries with these numbers (`max-width: 1023px`, `959px`, `640px`).
   ArrowUp/Down/Home/End move inside; Escape or an outside click closes and returns focus. Active section
   = teal 3px underline; current page in a menu = teal rail.
 - **MobileNav (< 960px):** full-width panel under the header: search, accordion sections (current one
-  open), UCSF links. Closes on navigation, Escape, or resizing to desktop. Locks page scroll.
-- **Footer:** navy; "Baranzini Lab at UCSF" + tagline; Visit (address); Contact (phone, fax, email →
-  /contact); hairline; © + legal links.
+  open), UCSF links. Closes on navigation, Escape, or resizing to desktop. Locks page scroll, and while
+  open everything in the shell outside the header (skip link, UCSF bar, `<main>`, footer) is `inert`, so
+  Tab cycles through the header row and the panel only.
+- **Footer:** navy; "Baranzini Lab at UCSF" + tagline; Visit (address, verbatim from the original
+  footer, including its "Box 3206, 675 Nelson Rising Lane, 215" line); Contact (phone, fax, email →
+  /contact, all three values in `--on-navy-muted` like the address; links brighten and underline on
+  hover); hairline; © + legal links.
 - **Sections** (`lib/site.js` → `sectionForPath(pathname)`): about = /about, /news, /openings, /contact ·
   people = /people, /alumni, /lab-photos · research = /research/** · collaborators · resources =
   /resources, /publications/** · news-events = /news-events. (/news belongs to About Us, as on the
@@ -334,8 +349,8 @@ search icon sits at the left. Use `size="md"` so it lines up with `Select` and `
 ```
 
 ### Select and Field (filter bars)
-`Select` is a native `<select>` in the field style: `--fill` (or the surface's `--control-ground`),
-`--fill-strong` on hover, paper with a blue edge on focus (plus the cyan ring for keyboard focus),
+`Select` is a native `<select>` in the field style: `--fill` (or the surface's `--control-ground`) with a
+1px `--line-control` edge, `--fill-strong` on hover, paper with a blue edge on focus (plus the cyan ring for keyboard focus),
 chevron at the right, 40px (`size="sm"`: 32px). `onChange` receives the **value** first, like SearchField.
 Props: `label` (visible label via `Field`), `value`, `defaultValue`, `onChange(value, event)`, `size`
 ('md' | 'sm'), `id` (auto), `hint`, `disabled`, `name`, `className` (outer element); other props
@@ -371,9 +386,10 @@ Blocks set `--control-ground: var(--paper)` like Card. Labels wrap after slashes
 
 ### Others
 - `Breadcrumbs({ items, label })` — PageLayout makes these; use directly only outside PageLayout
-  (`label` = the nav's accessible name, default "Breadcrumb"). Separators trail their crumb, so a wrapped
-  line never starts with "/"; labels wrap at slashes; below 640px the current crumb is one line with an
-  ellipsis and its full text in `title` (pages no longer need their own truncation CSS).
+  (`label` = the nav's accessible name, default "Breadcrumb"). Separators lead their crumb and the one
+  at the start of a wrapped line is clipped away, so no line ends or starts with a stranded "/" (the
+  separators are hidden from screen readers); labels wrap at slashes; below 640px the current crumb is
+  one line with an ellipsis and its full text in `title` (pages no longer need their own truncation CSS).
 - `EmptyState({ title, children, action, icon })` — "no results" box on `--fill`; a secondary Button,
   Chip or field inside rests on `--paper`.
 - `Reveal({ as, delay })` — 8px rise + fade on first scroll into view. Not for above-the-fold content.

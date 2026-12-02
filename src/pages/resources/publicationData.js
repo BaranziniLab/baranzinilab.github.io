@@ -49,7 +49,7 @@ export function journalFor(pub) {
 
 /** Folded text a title/author search runs against. */
 const haystack = new Map(
-  publications.map((p) => [p.slug, fold([p.title, p.authors, p.journal, p.journalAbbrev].filter(Boolean).join(' '))]),
+  publications.map((p) => [p.slug, fold([p.title, p.authors, p.journal, journalLabel(p.journal), p.journalAbbrev].filter(Boolean).join(' '))]),
 );
 
 /** Every word of the query must appear in the title, authors or journal. */
@@ -66,6 +66,50 @@ export function membersFor(slug) {
     (person) =>
       (person.publications || []).includes(slug) || (person.publicationList || []).some((entry) => entry && entry.slug === slug),
   );
+}
+
+/**
+ * A journal title as shown: NLM writes the registered mark as "(R)" ("Neurology(R) neuroimmunology &
+ * neuroinflammation"); show the mark itself. The data, the filter keys and the search keep the NLM text.
+ */
+export function journalLabel(name) {
+  return name ? String(name).replace(/\(R\)/g, '®') : name;
+}
+
+/** "2026 Feb" -> "2026"; null when the text does not start with a year. */
+function leadingYear(text) {
+  const m = /^(\d{4})\b/.exec(String(text || '').trim());
+  return m ? m[1] : null;
+}
+
+/**
+ * True when the PubMed date falls in the publication's year. `year` is the year the original site
+ * listed (the online year); `date` is the PubMed issue date, which for papers published online late in
+ * a year can fall in the next one (year 2025, date "2026 Feb").
+ */
+export function dateInYear(pub) {
+  if (!pub.date) return false;
+  if (pub.year == null) return true;
+  const y = leadingYear(pub.date);
+  return !y || y === String(pub.year);
+}
+
+/**
+ * The date shown next to the year groups: the PubMed date when it falls in the publication's year,
+ * otherwise the year itself, so a row never shows a date from another year than its group.
+ */
+export function listDate(pub) {
+  if (dateInYear(pub)) return pub.date;
+  return pub.year != null ? String(pub.year) : pub.date || null;
+}
+
+/**
+ * The volume(issue):pages part, or null when PubMed has none: an article ahead of print carries its
+ * bare article number there ("13524585261447695"), which reads as noise in a list row.
+ */
+export function listCitation(pub) {
+  const c = pub.citation ? String(pub.citation).trim() : '';
+  return c && !/^\d{9,}$/.test(c) ? c : null;
 }
 
 /** Publications grouped under their year, keeping the data order. */

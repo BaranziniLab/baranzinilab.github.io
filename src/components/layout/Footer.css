@@ -1,5 +1,5 @@
 .site-footer {
-  --focus: #7fd3f0;
+  --focus: var(--focus-on-navy);
   margin-top: auto;
   background: var(--navy);
   color: var(--on-navy);
@@ -59,9 +59,13 @@
   margin: 0;
 }
 
+/* Every row is 24px (a link's tap height) with label and value centred, so the plain fax row lines
+   up and spaces like the phone and email links. */
 .site-footer__contact > div {
   display: grid;
   grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  min-height: 24px;
   gap: var(--space-3);
 }
 
@@ -69,6 +73,8 @@
   color: var(--on-navy-subtle);
 }
 
+/* Phone, fax and email values share one colour (the address column's), whether or not they are
+   links; a link brightens and underlines on hover like the legal links. */
 .site-footer__contact dd {
   margin: 0;
   color: var(--on-navy-muted);
@@ -78,6 +84,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 24px;
+  color: inherit;
 }
 
 .site-footer__legal {
