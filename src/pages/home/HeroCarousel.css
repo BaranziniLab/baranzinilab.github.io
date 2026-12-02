@@ -63,6 +63,8 @@
 /* Full hero height, flush with the image. The bottom padding adds the teal block's height, so the
    counter keeps a full --hero-pad of navy between it and the block. */
 .hero-carousel__panel {
+  position: relative;
+  overflow: hidden; /* clips the teal progress block to the panel's rounded corner */
   display: flex;
   flex-direction: column;
   grid-column: 2;
@@ -182,18 +184,31 @@
   letter-spacing: var(--tr-caps);
 }
 
-/* ── Teal block on the panel's bottom-left edge ────────── */
-/* It shares the panel's last row and paints over it (it follows the panel in the DOM, and z-index
-   lifts it explicitly). Its bottom edge is the hero's bottom edge and its left end sits on the
-   panel's square corner (against the image here, the hero's outer corner when stacked), so it is a
-   flat segment cut into the panel's edge, like the teal segment on a SectionRule. */
+/* ── Teal progress block on the panel's bottom edge ───── */
+/* A faint track along the panel's bottom edge holds one segment per slide. The teal segment sits
+   under the current slide's position and slides there when the slide changes (the original's teal
+   block, now telling you where you are). The panel clips it to its rounded corner. */
+.hero-carousel__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hero-accent-h);
+  background: color-mix(in srgb, var(--on-navy) 8%, transparent);
+}
+
 .hero-carousel__accent {
-  z-index: 1;
-  grid-column: 2;
-  grid-row: 2;
-  width: 30%;
-  min-width: var(--space-9);
+  width: calc(100% / var(--hero-count, 1));
+  height: 100%;
   background: var(--teal);
+  transform: translateX(calc(var(--hero-index, 0) * 100%));
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel__accent {
+    transition: none;
+  }
 }
 
 /* ── Narrower desktops: give the panel a little more room ── */
@@ -226,11 +241,6 @@
     grid-column: 1;
     grid-row: 2 / 4;
     border-radius: 0 0 var(--r-surface) 0;
-  }
-
-  .hero-carousel__accent {
-    grid-column: 1;
-    grid-row: 3;
   }
 
   .hero-carousel__text {

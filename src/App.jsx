@@ -24,7 +24,6 @@ const PublicationsPage = lazy(() => import('./pages/resources/PublicationsPage.j
 const PublicationPage = lazy(() => import('./pages/resources/PublicationPage.jsx'));
 const NewsPage = lazy(() => import('./pages/news/NewsPage.jsx'));
 const NewsArticlePage = lazy(() => import('./pages/news/NewsArticlePage.jsx'));
-const NewsEventsPage = lazy(() => import('./pages/news/NewsEventsPage.jsx'));
 const SearchPage = lazy(() => import('./pages/search/SearchPage.jsx'));
 const DesignPage = lazy(() => import('./pages/design/DesignPage.jsx'));
 
@@ -68,7 +67,6 @@ export const routes = [
 
           { path: 'news', element: <NewsPage /> },
           { path: 'news/:slug', element: <NewsArticlePage /> },
-          { path: 'news-events', element: <NewsEventsPage /> },
 
           { path: 'search', element: <SearchPage /> },
           { path: 'design', element: <DesignPage /> }, // living design-system reference (unlinked)

@@ -35,6 +35,9 @@ The live site is https://broccolito.github.io/baranzini-lab-website/. Every push
 - The home page lab diagram is a native SVG component (`src/pages/home/LabNetworkDiagram.jsx`), not an image.
 - List bullets are small rounded squares in the UCSF teal (the Biorouter marker style), never round dots.
 - Shapes are square, not circular: icon buttons (carousel ‹ ›, pagination, menu), markers and avatar thumbnails use rounded squares (radius tokens), never circles.
+- Headlines are one colour. Never split a single sentence or subject into two tones; the two-tone style is only for two separate thoughts.
+- The home carousel's teal block is a progress indicator: one segment per slide, moving with the current slide.
+- There is no "News & Events" tab: the lab's own news lives under About Us > News (/news). /news-events redirects there.
 - People pages do not show a department tag: everyone in the lab is in Neurology, so the tag is redundant.
 
 ## News

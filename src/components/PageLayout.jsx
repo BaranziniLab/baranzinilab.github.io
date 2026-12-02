@@ -59,7 +59,7 @@ const LONG_TITLE_CHARS = 70;
  *                 pass false to hide, or any string/node
  *   lead          intro paragraph under the H1 (string or node)
  *   breadcrumbs   array of { label, to } to override the automatic trail; false hides it
- *   section       section key override ('about' | 'people' | 'research' | 'collaborators' | 'resources' | 'news-events')
+ *   section       section key override ('about' | 'people' | 'research' | 'collaborators' | 'resources')
  *   hero          node rendered under the title and lead (e.g. <Img eager …/>): main-column width,
  *                 or the full measure between the header and the columns with sidebarStart="content"
  *   headerAside   node at the right of the H1 row (e.g. a Button); wraps under it on phones

@@ -70,7 +70,7 @@
   "/node/1906": "/news/national-multiple-sclerosis-society-awards-dr-sergio-baranzini-the-barancik",
   "/node/1996": "/news/supercharging-large-language-models-using-kg-rag-framework",
   "/data-science": "/research/data-science",
-  "/node/1231": "/news-events",
+  "/node/1231": "/news",
   "/node/1321": "/openings",
   "/node/36": "/about",
   "/node/51": "/lab-photos",
@@ -299,5 +299,6 @@
   "/publications/a-predictive-autoantibody-signature-in-multiple-sclerosis": "/publications/an-autoantibody-signature-predictive-for-multiple-sclerosis",
   "/publications/recirculating-intestinal-iga-producing-cells-regulate-neuroinflammation-via-il-10": "/publications/recirculating-intestinal-iga-producing-cells-regulate-neuroinflammation-via-il-10-381",
   "/publications/correction-peroxisome-proliferator-activated-receptor-ppar-a-expression-in-t-cells-mediates": "/publications/peroxisome-proliferator-activated-receptor-ppar-alpha-expression-in-t-cells-mediates-gender",
-  "/news/biorouter-v1-60-0-released": "/news/biorouter-v1-94-6-a-browser-the-agent-can-use"
+  "/news/biorouter-v1-60-0-released": "/news/biorouter-v1-94-6-a-browser-the-agent-can-use",
+  "/news-events": "/news"
 }

@@ -14,7 +14,7 @@ function knownRoutes(root) {
   const routes = new Set([
     '/about', '/openings', '/contact', '/people', '/alumni', '/lab-photos',
     '/research', '/research/genetics', '/research/immunology', '/research/data-science',
-    '/collaborators', '/resources', '/publications', '/news', '/news-events', '/search', '/design',
+    '/collaborators', '/resources', '/publications', '/news', '/search', '/design',
     ...Object.keys(data('pages.json')),
   ]);
   for (const file of ['people.json', 'alumni.json', 'news.json', 'publications.json', 'jobs.json']) {

@@ -168,9 +168,16 @@ export function HeroCarousel({ slides = [], label = 'Highlights' }) {
             {index + 1} of {count}
           </p>
         ) : null}
-      </div>
 
-      <div className="hero-carousel__accent" aria-hidden="true" />
+        {/* The teal block marks the current slide: one segment per slide, sliding along the
+            panel's bottom edge as the slides change ("1 of 4" sits at the first quarter). */}
+        <div className="hero-carousel__progress" aria-hidden="true">
+          <div
+            className="hero-carousel__accent"
+            style={{ '--hero-count': Math.max(count, 1), '--hero-index': index }}
+          />
+        </div>
+      </div>
     </section>
   );
 }

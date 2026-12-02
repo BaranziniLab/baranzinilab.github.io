@@ -18,7 +18,7 @@ function useHeadingId(prefix) {
  * The current section's pages (from site.json), current page marked by a teal rail.
  * <SectionNav />                      section from the URL
  * <SectionNav section={sectionByKey('research')} />
- * Renders nothing for sections without children (Collaborators, News & Events).
+ * Renders nothing for sections without children (Collaborators).
  */
 export function SectionNav({ section: sectionProp, title }) {
   const { pathname } = useLocation();

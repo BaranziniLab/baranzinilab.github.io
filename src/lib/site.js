@@ -6,7 +6,8 @@ export const SITE_NAME = site.labName || 'Baranzini Lab';
 
 /**
  * Which top-level nav section a path belongs to.
- * The original site files News under "About Us"; "News & Events" (/news-events) is its own tab.
+ * News lives under "About Us", as on the original site. The old "News & Events" tab (UCSF-wide
+ * feeds) was removed by the owner; /news-events redirects to /news.
  */
 const SECTION_RULES = [
   { key: 'about', href: '/about', prefixes: ['/about', '/news', '/openings', '/contact'] },
@@ -14,7 +15,6 @@ const SECTION_RULES = [
   { key: 'research', href: '/research', prefixes: ['/research'] },
   { key: 'collaborators', href: '/collaborators', prefixes: ['/collaborators'] },
   { key: 'resources', href: '/resources', prefixes: ['/resources', '/publications'] },
-  { key: 'news-events', href: '/news-events', prefixes: ['/news-events'] },
 ];
 
 const SECTIONS = SECTION_RULES.map((rule) => {

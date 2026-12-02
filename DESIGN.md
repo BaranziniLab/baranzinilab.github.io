@@ -43,7 +43,7 @@ scripts/qa/                   screenshot + layout checks (see QA)
    kicker bars, section-rule segment). `--cta` blue marks *the* primary action. Hover is neutral.
    No coloured section backgrounds, no decorative colour.
 5. **Shadows only on floating things:** the nav dropdown. Nothing else casts a shadow.
-6. **One headline per page hero is two-tone:** first line navy, second line `--soft`.
+6. **A headline is one colour.** The two-tone treatment (first line navy, second `--soft`) is only for two genuinely separate thoughts; never split one sentence or one subject across two colours (the owner found it read as two things). The home headline is single-tone navy.
 7. **Everything reachable, everything visible when focused:** 2px cyan focus ring, keyboard dropdowns,
    skip link, 24px minimum tap targets on phones.
 8. **No overlap, no overflow** at any width from 320px up. `npm run qa:layout` enforces it.
@@ -158,8 +158,9 @@ and `RouteAnnouncer`.
   hover); hairline; © + legal links.
 - **Sections** (`lib/site.js` → `sectionForPath(pathname)`): about = /about, /news, /openings, /contact ·
   people = /people, /alumni, /lab-photos · research = /research/** · collaborators · resources =
-  /resources, /publications/** · news-events = /news-events. (/news belongs to About Us, as on the
-  original site.)
+  /resources, /publications/**. (/news belongs to About Us, as on the original site. The original's
+  "News & Events" tab, which only carried UCSF-wide feeds, was removed by the owner; /news-events and
+  /node/1231 redirect to /news.)
 
 ## 4. Page template: `PageLayout`
 
