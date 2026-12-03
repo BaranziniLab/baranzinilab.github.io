@@ -1,11 +1,14 @@
 import { Link, NavLink } from 'react-router';
-import { asset, isExternal, isFilePath, isInternalPath, toInternal } from '../lib/url.js';
+import { asset, isExternal, isFilePath, isInternalPath, isSiblingSite, siblingHref, toInternal } from '../lib/url.js';
 
 /**
  * One link component for data-driven hrefs.
- * - "/about", "/news/x?y=1"           -> client-side <Link>
- * - "https://baranzinilab.ucsf.edu/x" -> treated as internal "/x"
- * - "/files/x.pdf", "/images/x.jpg"   -> plain <a> with the deploy base applied
+ * - "/about", "/news/x?y=1"            -> client-side <Link>
+ * - "https://baranzinilab.ucsf.edu/x"  -> treated as internal "/x"
+ * - "/files/x.pdf", "/images/x.jpg"    -> plain <a> with the deploy base applied
+ * - "/pkoi/", "/tkoi/", "/MedCP/", …   -> the org's other Pages sites on our host (isSiblingSite):
+ *                                         <a target="_blank">, never a router <Link> (that would show the
+ *                                         not-found page); /pkoi/ gets the deploy base (it is in dist/)
  * - "https://…"                        -> <a target="_blank" rel="noopener noreferrer">
  * - "mailto:", "tel:", "#hash"         -> plain <a>
  * Pass `to` or `href` (same thing). `nav` renders a NavLink (aria-current on match).
@@ -24,7 +27,7 @@ export function SmartLink({ to, href, nav = false, end, children, newTab, ...res
 
   if (isExternal(target) || newTab) {
     return (
-      <a href={target} target="_blank" rel="noopener noreferrer" {...rest}>
+      <a href={isSiblingSite(target) ? siblingHref(target) : target} target="_blank" rel="noopener noreferrer" {...rest}>
         {children}
       </a>
     );

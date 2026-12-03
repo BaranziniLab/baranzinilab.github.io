@@ -3,11 +3,11 @@ import { isExternal } from '../../lib/url.js';
 import pages from '../../data/pages.json';
 import './CollaboratorsPage.css';
 
-/** "imsms.org" from "http://imsms.org/?page_id=21". */
+/** "imsms.org" from "http://imsms.org/?page_id=21" (this site's host for a sibling site such as "/tkoi/"). */
 function hostOf(href) {
   if (!href || !isExternal(href)) return null;
   try {
-    return new URL(href, 'https://example.invalid').hostname.replace(/^www\./, '');
+    return new URL(href, window.location.href).hostname.replace(/^www\./, '');
   } catch {
     return null;
   }

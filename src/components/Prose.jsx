@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import DOMPurify from 'dompurify';
-import { asset, isExternal, isFilePath, isInternalPath, stripBase, toInternal } from '../lib/url.js';
+import { asset, isExternal, isFilePath, isInternalPath, isSiblingSite, siblingHref, stripBase, toInternal } from '../lib/url.js';
 import './Prose.css';
 
 /**
@@ -15,7 +15,8 @@ import './Prose.css';
  *  1. Sanitizes it (DOMPurify): scripts, styles, event handlers and unknown iframes are removed.
  *     Iframes are kept only from YouTube, Vimeo, Google (Maps/Docs/Drive), UCSF and Box.
  *  2. Links: https://baranzinilab.ucsf.edu/x becomes /x; internal links get the deploy base;
- *     external links open in a new tab with rel="noopener noreferrer".
+ *     external links, and the org's other Pages sites (/pkoi/, /tkoi/, /MedCP/, …; see siblingHref),
+ *     open in a new tab with rel="noopener noreferrer".
  *  3. Images: root-relative src gets the deploy base; loading="lazy", decoding="async"; an image
  *     that fails to load is hidden (its figure too, if it is alone in it).
  *  4. Iframes are wrapped in a responsive 16:9 box; tables in a horizontal scroller.
@@ -64,7 +65,7 @@ function transform(html) {
       a.removeAttribute('target');
       if (!isFilePath(href)) a.setAttribute('data-internal', '');
     } else if (isExternal(href)) {
-      a.setAttribute('href', href);
+      a.setAttribute('href', isSiblingSite(href) ? siblingHref(href) : href);
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener noreferrer');
     }

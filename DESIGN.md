@@ -258,8 +258,10 @@ instead of `html`. Example: `<Prose html={section.html} measure="narrow" />`.
   strong/em, iframe, hr, dl`. Do not put an `h1` in data HTML (PageLayout owns it). Tables get a
   horizontal scroller; images are responsive, rounded 12px, lazy, and hidden if they fail to load.
 - Links: root-relative (`/people/x`) and old absolute links (`https://baranzinilab.ucsf.edu/x`) navigate
-  client-side; `/images/…` and `/files/…` get the deploy base; external links open in a new tab with
-  `rel="noopener noreferrer"`. Legacy paths (`/node/36`) are fine: the router redirects them.
+  client-side; `/images/…` and `/files/…` get the deploy base;
+  external links and the org's other Pages sites (`/pkoi/`, `/tkoi/`, `/MedCP/`,
+  `/biorouter-usage-dashboard/`) open in a new tab with `rel="noopener noreferrer"`. Legacy paths
+  (`/node/36`) are fine: the router redirects them.
 
 ### Button
 `variant`: 'primary' (`--cta`, one per view) | 'secondary' (fill) | 'ghost' (blue text + → arrow).
@@ -417,14 +419,18 @@ Blocks set `--control-ground: var(--paper)` like Card. Labels wrap after slashes
   Chip or field inside rests on `--paper`.
 - `Reveal({ as, delay })` — 8px rise + fade on first scroll into view. Not for above-the-fold content.
 - `SmartLink({ to | href })` — one link for data hrefs: internal → router Link, files → base-prefixed `<a>`,
-  external → new tab. Use it whenever an href comes from JSON.
+  external → new tab. The org's other Pages sites on our host (`/pkoi/`, `/tkoi/`, `/MedCP/`,
+  `/biorouter-usage-dashboard/`) are full-page links in a new tab, never a router Link; link to them
+  host-relative so they work on baranzinilab.github.io and baranzinilab.ucsf.edu alike. Use it whenever
+  an href comes from JSON.
 - `Icon({ name, size })` — search, chevron-*, arrow-*, external, menu, close, mail, phone, pin, file, calendar, user.
 - `NotFoundPage` — render it from a detail page when the slug is unknown (`if (!item) return <NotFoundPage />`).
 
 ### Hooks and helpers (`src/lib`)
 `useDocumentTitle(title)`, `useMediaQuery(query)` (true while a CSS media query matches),
 `sectionForPath(pathname)`, `sectionByKey(key)`, `currentChild(section, pathname)`,
-`site` (site.json), `asset(path)`, `isExternal(href)`, `toInternal(href)`, `stripHtml(html)`,
+`site` (site.json), `asset(path)`, `isExternal(href)`, `toInternal(href)`, `isSiblingSite(href)` and
+`siblingHref(href)` (the org's other Pages sites; `/pkoi/` takes the deploy base), `stripHtml(html)`,
 `truncate(text, n)`, `initials(name)`, `fold(text)` (accent-insensitive compare), `formatDate('2026-04-27')`
 → "April 27, 2026", `titleFromSlug(slug)`, `slashBreaks(text)` (a `<wbr>` after every "/" so
 "Immunology/Microbiology/Molecular Biology" wraps at slashes; returns non-strings unchanged, so it is safe

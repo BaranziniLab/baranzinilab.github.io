@@ -302,7 +302,27 @@
                 },
                 {
                   "label": "Documentation",
-                  "href": "https://baranzinilab.github.io/MedCP/"
+                  "href": "/MedCP/"
+                }
+              ]
+            },
+            {
+              "key": "pkoi",
+              "name": "pKOI",
+              "fullName": "Proteomics Knowledge-Graph Omics Integration for Human Pathway Analysis",
+              "since": "2025",
+              "html": "<p>A network enrichment tool for integrating proteomic data with a human-specific heterogeneous biological knowledge graph. It supports advanced analyses such as network-guided protein prioritization, pathway enrichment, and multi-ontology annotation. Key features include personalized PageRank-based propagation of differential protein signals, null model simulations based on network topology, and flexible visualization of enriched biological contexts. The package is designed for users in proteomics and systems biology to derive mechanistic insights from large-scale protein quantification data.</p>",
+              "image": {
+                "src": "/images/resources/pkoi.png",
+                "alt": "pKOI logo",
+                "width": 1025,
+                "height": 1072,
+                "kind": "logo"
+              },
+              "links": [
+                {
+                  "label": "pKOI website",
+                  "href": "/pkoi/"
                 }
               ]
             },
@@ -315,14 +335,14 @@
               "image": {
                 "src": "/images/resources/tkoi.png",
                 "alt": "tKOI logo",
-                "width": 512,
-                "height": 512,
+                "width": 1024,
+                "height": 1024,
                 "kind": "logo"
               },
               "links": [
                 {
                   "label": "tKOI website",
-                  "href": "https://baranzinilab.github.io/tkoi/"
+                  "href": "/tkoi/"
                 },
                 {
                   "label": "GitHub",
