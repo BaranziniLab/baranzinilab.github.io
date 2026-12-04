@@ -59,7 +59,6 @@ Keep the `pkoi/` and `tkoi/` folders as they are. The deploy workflow copies the
 
 - **Publications.** The last check against Sergio Baranzini's Google Scholar profile was on 2026-12-01 (see the log in `scripts/publications/README.md`). Check it again for new work with the scripts in `scripts/publications/`.
 - **Biorouter news.** The Biorouter news item tracks the newest Biorouter release. Update it from the Updates list on https://biorouter.ucsf.edu/ with each release.
-- **Repository description.** The GitHub description of this repository still reads "Redirects to the Baranzini Lab UCSF main website", from before the rebuild.
 
 ## Develop
 
