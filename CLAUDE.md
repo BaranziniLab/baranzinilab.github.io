@@ -1,6 +1,6 @@
 # Baranzini Lab website
 
-A React rebuild of https://baranzinilab.ucsf.edu/ (Vite + React 19 + react-router 7, plain JSX and plain CSS). The content follows the original site. The look follows the Biorouter design language on the UCSF palette, set in Figtree. `DESIGN.md` is the design system and the reference for every component; read it before changing any page.
+A React rebuild of the lab's former Drupal site, now served at https://baranzinilab.ucsf.edu/ (Vite + React 19 + react-router 7, plain JSX and plain CSS). The content follows the original site. The look follows the Biorouter design language on the UCSF palette, set in Figtree. `DESIGN.md` is the design system and the reference for every component; read it before changing any page.
 
 ## Commands
 
@@ -15,7 +15,7 @@ npm run qa:shots -- --routes /,/publications --widths 1440,390
 
 ## Deploy
 
-The live site is https://baranzinilab.github.io/, published from the BaranziniLab organization repo `BaranziniLab/baranzinilab.github.io` (git remote `origin`). Every push to `main` deploys it through `.github/workflows/deploy.yml` (GitHub Pages, source: GitHub Actions). An organization site is served from the root, so the build uses `BASE_PATH=/`; the workflow switches to `/<repo>/` automatically if the code is ever deployed from a project repo. Paths in the data stay root-relative ("/images/...", "/people/..."); components pass them through `asset()` and the router's basename, so never hard-code a base path.
+The live site is https://baranzinilab.ucsf.edu/, published from the BaranziniLab organization repo `BaranziniLab/baranzinilab.github.io` (git remote `origin`). The UCSF name is a custom domain on GitHub Pages: a CNAME to baranzinilab.github.io (which redirects there), verified in the organization's Pages settings and set in the repo's Pages settings, not in a `CNAME` file. Keep the domain verified; without it any GitHub account can claim the name. Every push to `main` deploys it through `.github/workflows/deploy.yml` (GitHub Pages, source: GitHub Actions). An organization site is served from the root, so the build uses `BASE_PATH=/`; the workflow switches to `/<repo>/` automatically if the code is ever deployed from a project repo. Paths in the data stay root-relative ("/images/...", "/people/..."); components pass them through `asset()` and the router's basename, so never hard-code a base path.
 
 The repo also holds package documentation that is published with the site, unchanged: `pkoi/` (served at /pkoi/) and `tkoi/` (older tkoi docs; /tkoi/ is now served by the tkoi repo's own Pages site). Never delete or rewrite these folders; the deploy workflow copies them into `dist/`.
 
