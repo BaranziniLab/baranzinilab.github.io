@@ -2,45 +2,33 @@
 
 The Baranzini Lab website at UCSF, rebuilt in React (Vite, React 19, React Router 7, plain JSX and CSS). The text follows the lab's original Drupal site at baranzinilab.ucsf.edu. The look follows the Biorouter design language on the UCSF palette (navy, blue, and teal), set in Figtree.
 
-**Live site:** https://baranzinilab.github.io/
-
-**Planned address:** https://baranzinilab.ucsf.edu/ (in progress, see [Status](#status))
+**Live site:** https://baranzinilab.ucsf.edu/ (https://baranzinilab.github.io/ redirects there)
 
 ## Status
 
-Last updated 2026-12-03.
+Last updated 2026-12-11.
 
-### Moving to baranzinilab.ucsf.edu
+### baranzinilab.ucsf.edu
 
-UCSF provides only the domain name. The site stays hosted on GitHub Pages, the same setup biorouter.ucsf.edu has used since June 2026 (UCSF DNS ticket RITM0704801).
+UCSF provides only the domain name. The site is hosted on GitHub Pages, the same setup biorouter.ucsf.edu has used since June 2026 (UCSF DNS ticket RITM0704801). The move from the Drupal site was finished on 2026-12-11.
 
-Done:
-
-- The site is live at https://baranzinilab.github.io/ and deploys from `main`.
-- baranzinilab.ucsf.edu is added to the BaranziniLab organization's verified domains (organization Settings > Pages), pending verification.
-- **RITM0787749** (UCSF DNS request, open): change the CNAME of baranzinilab.ucsf.edu from the Drupal host (baranzinilab.ucsf.edu.cdn.cloudflare.net) to baranzinilab.github.io, and add the TXT record `_github-pages-challenge-BaranziniLab.baranzinilab.ucsf.edu` that GitHub uses to verify the domain.
-- **RITM0787785** (closed complete): the site's record in UCSF's website inventory (CMDB, https://ucsf.service-now.com/website_management) now lists GitHub Pages as the host, with the lab as hosting and technical contact.
-- **RITM0787786** (closed complete): request to retire the Drupal Site Builder site. Its notes ask IT to retire the Drupal site only after the DNS change and to keep the hostname for the new site.
+- **RITM0787749** (UCSF DNS request, done): baranzinilab.ucsf.edu is a CNAME for baranzinilab.github.io, and the TXT record `_github-pages-challenge-BaranziniLab.baranzinilab.ucsf.edu` holds GitHub's verification code.
+- baranzinilab.ucsf.edu is a verified domain of the BaranziniLab organization (organization Settings > Pages).
+- This repository's custom domain is baranzinilab.ucsf.edu (repository Settings > Pages), with HTTPS enforced. The site deploys through GitHub Actions, so the domain lives in the Pages settings, not in a `CNAME` file.
+- **RITM0787785** (closed complete): the site's record in UCSF's website inventory (CMDB, https://ucsf.service-now.com/website_management) lists GitHub Pages as the host, with the lab as hosting and technical contact.
+- **RITM0787786** (closed complete): retirement of the Drupal Site Builder site. Its notes ask IT to retire the Drupal site only after the DNS change and to keep the hostname for this site. UCSF IT Web Services set the website record back to operational on 2026-12-03; only the Drupal instance is retired.
 
 Open:
 
-- Closing RITM0787786 marked the whole baranzinilab.ucsf.edu website record as "Retired on 2026-12-03", although the hostname stays in use. Follow up with UCSF IT Web Services so the record stays active and only the Drupal instance is retired, after the DNS change.
-- Until RITM0787749 is done, baranzinilab.ucsf.edu still serves the Drupal site. Share https://baranzinilab.github.io/ in the meantime.
+- The old Drupal Site Builder instance still runs, although the website record says "Retired Drupal site on 2026-12-03 per RITM0787786". On 2026-12-11 its host (UCSF's Acquia environment behind Cloudflare, `baranzinilab.ucsf.edu.cdn.cloudflare.net`) still served freshly generated pages and the Drupal login page. Visitors no longer reach it, because DNS points to GitHub. Ask UCSF IT Web Services to shut it down.
 
-When IT confirms the DNS change:
+Keep the domain verified in the organization's settings. DNS points to GitHub, so without verification any GitHub account can claim the name for its own Pages site. After the DNS change, GitHub refused to set the domain on this repository ("already taken") until the domain was verified.
 
-1. Check DNS. `dig +short baranzinilab.ucsf.edu` should return `baranzinilab.github.io.`, and `dig +short TXT _github-pages-challenge-BaranziniLab.baranzinilab.ucsf.edu` should return the challenge value shown in the organization's Pages settings.
-2. Press Verify on the domain in the organization's Settings > Pages.
-3. Set the custom domain on this repository: `gh api -X PUT repos/BaranziniLab/baranzinilab.github.io/pages -f cname=baranzinilab.ucsf.edu` (or this repository's Settings > Pages).
-4. Once GitHub has issued the certificate, enforce HTTPS: `gh api -X PUT repos/BaranziniLab/baranzinilab.github.io/pages -F https_enforced=true`.
-5. Check the home page, a few detail pages, the sibling sites below, and old Drupal URLs (the legacy redirects) on https://baranzinilab.ucsf.edu/.
-6. Update the live address in this README and in `CLAUDE.md`, and confirm with IT that the Drupal site can now be retired.
-
-Set the custom domain only after DNS points to GitHub. GitHub redirects baranzinilab.github.io to the custom domain as soon as it is set, and before the DNS change that address still serves the Drupal site.
+To check the setup: `dig +short baranzinilab.ucsf.edu` returns `baranzinilab.github.io.`, and `gh api repos/BaranziniLab/baranzinilab.github.io/pages` shows `"cname":"baranzinilab.ucsf.edu"`, `"protected_domain_state":"verified"` and `"https_enforced":true`. If the domain ever has to be set again: `gh api -X PUT repos/BaranziniLab/baranzinilab.github.io/pages -f cname=baranzinilab.ucsf.edu`, then redeploy (`gh workflow run deploy.yml`).
 
 ### Sibling sites on the same host
 
-The organization's other Pages sites are served beside this one. Once the custom domain is set, they move to baranzinilab.ucsf.edu with no change on their side.
+The organization's other Pages sites are served beside this one, so they are at baranzinilab.ucsf.edu too, with no change on their side.
 
 | Path | Source | Notes |
 | --- | --- | --- |
