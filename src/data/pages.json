@@ -11,7 +11,12 @@
         "label": "About Us"
       }
     ],
-    "heroImage": null,
+    "heroImage": {
+      "src": "/images/pages/baranzini-lab-group.jpg",
+      "alt": "Baranzini Lab members standing together on a staircase",
+      "width": 3000,
+      "height": 2250
+    },
     "lead": "The Baranzini Lab research work crosses several disciplines—genetics, immunology, and data science. Our robust connections support the deep foundation of our work.",
     "html": "<p>Sergio E. Baranzini is the Heidrich Friends and Family Endowed Chair in Neurology at UCSF.</p>\n<p>The Baranzini lab is a member of:</p>\n<ul>\n<li><a href=\"https://weill.ucsf.edu\">Weill Institute for Neuroscience</a></li>\n<li><a href=\"http://neurology.ucsf.edu/\">UCSF Department of Neurology</a></li>\n<li><a href=\"https://medschool.ucsf.edu\">UCSF School of Medicine</a></li>\n<li><a href=\"https://humangenetics.ucsf.edu\">Institute for Human Genetics (IHG)</a></li>\n<li><a href=\"https://ipqb.ucsf.edu\">Integrative Program in Quantitative Biology (iPQB)</a></li>\n<li><a href=\"https://qb3.org\">California Institute for Quantitative Biosciences (QB3)</a></li>\n<li><a href=\"http://bakarinstitute.ucsf.edu\">Bakar Computational Health Sciences Institute (BCHSI)</a></li>\n<li><a href=\"https://msgenes.ucsf.edu/\">UCSF MS Genetics Research Laboratory</a></li>\n<li><a href=\"https://web.archive.org/web/20190606215724/http://msepicstudy.com/\">UCSF EPIC Study</a></li>\n<li><a href=\"https://web.archive.org/web/20221207165819/https://bioinformatics.ucsf.edu/\">PhD Program in Bioinformatics</a></li>\n</ul>"
   },
@@ -38,6 +43,38 @@
       {
         "type": "gallery",
         "images": [
+          {
+            "src": "/images/pages/lab-hike.jpg",
+            "alt": "Lab members on a mountain summit with a wide valley view behind them",
+            "width": 4032,
+            "height": 3024,
+            "title": "Lab Hike",
+            "caption": null
+          },
+          {
+            "src": "/images/pages/lab-get-together.jpg",
+            "alt": "Lab members gathered around a table at an indoor get-together",
+            "width": 5333,
+            "height": 3000,
+            "title": "Lab Get-Together",
+            "caption": null
+          },
+          {
+            "src": "/images/pages/lab-by-the-lake.jpg",
+            "alt": "Lab members on a lakeshore at dusk with snowy mountains across the water",
+            "width": 5333,
+            "height": 3000,
+            "title": "Lab by the Lake",
+            "caption": null
+          },
+          {
+            "src": "/images/pages/lab-lunch-outdoors.jpg",
+            "alt": "Lab members having lunch at an outdoor picnic table",
+            "width": 5333,
+            "height": 3000,
+            "title": "Lab Lunch Outdoors",
+            "caption": null
+          },
           {
             "src": "/images/pages/baranzinilabcoffee2023-0.jpg",
             "alt": "Lab Mate",

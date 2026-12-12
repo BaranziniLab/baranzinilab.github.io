@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { PageLayout, Prose, RowList, Row, SectionHeader, Icon } from '../../components';
+import { PageLayout, Prose, RowList, Row, SectionHeader, Icon, Img } from '../../components';
 import pages from '../../data/pages.json';
 import { stripHtml as textOf } from '../../lib';
 import { toCrumbs, hostOf } from './aboutUtils.js';
@@ -27,12 +27,14 @@ function splitMembership(html = '') {
 }
 
 /**
- * /about. No hero: the old group photo is retired (owner's decision), so the page opens on the
- * title and lead, then the intro line and the "member of" institutions as external link rows.
+ * /about: title and lead, the current lab group photo (pages['/about'].heroImage, shown whole at
+ * its own proportions so nobody is cropped), then the intro line and the "member of" institutions
+ * as external link rows. The old group photo stays retired (owner's decision).
  */
 export default function AboutPage() {
   const page = pages['/about'];
   const { intro, heading, links, after } = useMemo(() => splitMembership(page.html), [page.html]);
+  const photo = page.heroImage;
 
   return (
     <PageLayout
@@ -40,6 +42,19 @@ export default function AboutPage() {
       lead={page.lead}
       breadcrumbs={toCrumbs(page.breadcrumbs)}
       className="about-page"
+      hero={
+        photo ? (
+          <Img
+            src={photo.src}
+            alt={photo.alt || ''}
+            width={photo.width}
+            height={photo.height}
+            rounded="surface"
+            eager
+            className="about-page__photo"
+          />
+        ) : null
+      }
     >
       {intro ? <Prose html={intro} measure className="about-page__intro" /> : null}
 
