@@ -132,4 +132,4 @@ npm run qa:layout -- --base http://localhost:4173 --all --redirects
 
 ## Deploy
 
-Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml` (Pages source: GitHub Actions). An organization site is served from the root, so the build uses `BASE_PATH=/`. The workflow switches to `/<repo>/` if the code is ever deployed from a project repository.
+Every push to `main` builds the site and publishes it to GitHub Pages through `.github/workflows/deploy.yml` (Pages source: GitHub Actions). `main` is protected (repository ruleset "Protect main"): every change, a maintainer's too, goes through a pull request, which needs one approving review before it can be merged. Repository admins can merge their own pull requests without the review. Force pushes and deleting `main` are blocked. An organization site is served from the root, so the build uses `BASE_PATH=/`. The workflow switches to `/<repo>/` if the code is ever deployed from a project repository.
