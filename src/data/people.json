@@ -1842,6 +1842,26 @@
     "onTeamPage": true
   },
   {
+    "slug": "jennifer-shyong-phd",
+    "route": "/people/jennifer-shyong-phd",
+    "legacy": null,
+    "name": "Jennifer Shyong, PhD",
+    "position": "Molecular Biologist",
+    "department": "Neurology",
+    "departmentRaw": "M_Neurology",
+    "photo": "/images/people/jennifer-shyong-phd.jpg",
+    "photoAlt": "",
+    "photoPosition": "50% 50%",
+    "teaser": "Jennifer Shyong is a molecular biologist working in microbial biology and genetic perturbation. She received her PhD in Pharmaceutical Sciences from the University of Southern California in 2025, where her research focused on natural product discovery in filamentous fungi using genetic manipulation, including CRISPR-Cas9 gene editing.",
+    "bioHtml": "<p>Jennifer Shyong is a molecular biologist working in microbial biology and genetic perturbation. She received her PhD in Pharmaceutical Sciences from the University of Southern California in 2025, where her research focused on natural product discovery in filamentous fungi using genetic manipulation, including CRISPR-Cas9 gene editing.</p>\n<p>Before her PhD, she was a Junior Specialist at the University of California, Riverside, studying the cellular and circuit mechanisms behind the neuromodulation of sensory perception. She received her BS in Biology from UC Riverside.</p>",
+    "contact": {},
+    "links": [],
+    "publications": [],
+    "publicationList": [],
+    "sticky": false,
+    "onTeamPage": true
+  },
+  {
     "slug": "yihui-sun",
     "route": "/people/yihui-sun",
     "legacy": "/people/yihui-sun",
