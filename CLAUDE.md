@@ -21,6 +21,10 @@ The repo also holds package documentation that is published with the site, uncha
 
 Before pushing a change that adds links or images, run `npm run build`, serve it with `npx vite preview`, and run `npm run qa:layout -- --base http://localhost:4173 --all --redirects`.
 
+## Contributions
+
+Anyone in the lab can propose a change, with no programming knowledge, through Biorouter, Codex or Claude Code. The skill `.agents/skills/contribute-to-lab-website/SKILL.md` (Claude Code finds it through `.claude/skills/contribute-to-lab-website/SKILL.md`; Codex and Biorouter through `AGENTS.md`) sets up the computer, makes the change in the site's existing style, checks it (`npm run contribute:check`, build, layout QA) and opens a pull request. Contributions arrive only as pull requests from `contrib/...` branches, never as pushes to `main`. The maintainers triage them, and a merge deploys the site. The setup scripts are `scripts/contribute/setup.sh` (macOS, Linux) and `scripts/contribute/setup.ps1` (Windows); the pull request body follows `.github/pull_request_template.md`. When a content rule below changes, update the skill's `references/style-guardrails.md` too.
+
 ## Where things live
 
 - `src/data/*.json`: all content (pages, people, alumni, publications, journals, news, jobs, site chrome, legacy redirects). Page code reads it; it never hard-codes content.

@@ -4,6 +4,35 @@ The Baranzini Lab website at UCSF, rebuilt in React (Vite, React 19, React Route
 
 **Live site:** https://baranzinilab.ucsf.edu/ (https://baranzinilab.github.io/ redirects there)
 
+## Update the website (no programming needed)
+
+Anyone in the lab can add or change something on the website by describing it to an AI agent: a news item with a short text and a picture, a new lab member, a lab photo, a publication, a text fix, or an idea for the layout. The agent sets up the computer (it installs Git, the GitHub command-line tool and Node.js when they are missing, after asking), gets the code, makes the change in the site's existing style, checks it, and opens a pull request. A maintainer reviews the pull request, and once it is merged the live site updates within a few minutes. You need a free GitHub account (https://github.com/signup); the agent helps you sign in. You never type a password into the agent.
+
+The agent follows the skill in `.agents/skills/contribute-to-lab-website/`, which works in Biorouter, Codex and Claude Code:
+
+| Agent | Get it | How to start it in a folder |
+| --- | --- | --- |
+| Biorouter | https://biorouter.ucsf.edu/ | Before your first message, click the folder shown under the message box and choose the folder. Turn on the Developer extension (+ menu, Extensions) if it is off. |
+| Codex | https://developers.openai.com/codex | In the Codex app, choose the folder as the project. In a terminal: `cd` to the folder, then run `codex`. |
+| Claude Code | https://claude.com/product/claude-code | In the Claude desktop app, open Code and choose the folder. In a terminal: `cd` to the folder, then run `claude`. |
+
+The first time, start the agent in your home folder. The agent puts the code in a folder named `baranzinilab.github.io` there; start it in that folder from then on. Paste this prompt and replace the part in brackets with your change:
+
+```text
+I want to update the Baranzini Lab website (https://baranzinilab.ucsf.edu/). I don't know how to program, so please do every technical step for me, explain each step in plain words, and ask me before you install anything or do anything I need to approve.
+
+Follow the lab's contribution skill exactly. If the website code is already on this computer (a folder named baranzinilab.github.io in my home folder), use the skill in it: .agents/skills/contribute-to-lab-website/SKILL.md. If not, read the skill at https://raw.githubusercontent.com/BaranziniLab/baranzinilab.github.io/main/.agents/skills/contribute-to-lab-website/SKILL.md (use curl if you cannot open web pages; its reference files are in the references/ folder next to it), and follow its steps to set up this computer, install whatever is missing, and get the code from https://github.com/BaranziniLab/baranzinilab.github.io.
+
+Keep to the website's existing style, and use only what I give you: don't invent text, dates or details. When you are done, open a pull request for the lab's maintainers to review and give me the link.
+
+What I want to change:
+[Describe your change here. For example: "Add a news item about our lab retreat on December 5, 2026, with this text: ...". If you have pictures, save them on this computer, for example in Downloads, and write their file names here.]
+```
+
+If a maintainer asks for changes, GitHub emails you. Start the agent in the `baranzinilab.github.io` folder and say: "Address the review comments on my pull request <link>".
+
+Maintainers: `npm run contribute:check` reports what a contributor's computer is missing, and `scripts/contribute/` holds the setup scripts the skill runs.
+
 ## Status
 
 Last updated 2026-12-11.

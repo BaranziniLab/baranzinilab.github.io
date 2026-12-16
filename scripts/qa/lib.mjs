@@ -1,5 +1,6 @@
 // Shared helpers for the QA scripts (screenshot.mjs, check-layout.mjs, shell-states.mjs).
-// Uses the system Chrome through Playwright (channel: 'chrome'); no browser download needed.
+// Uses the system Chrome through Playwright (channel: 'chrome'), or Playwright's own Chromium when Chrome
+// is not installed (`npx playwright install chromium`).
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -69,12 +70,33 @@ export function ensureDir(dir) {
   return dir;
 }
 
+/**
+ * The system Chrome first (channel "chrome"). When it is not installed, Playwright's own Chromium
+ * (`npx playwright install chromium`), so contributors without Chrome can still run the checks.
+ */
 export async function launch() {
+  let chromeError;
   try {
     return await chromium.launch({ channel: 'chrome' });
   } catch (err) {
-    console.error('Could not launch the system Chrome (channel "chrome"). Is Google Chrome installed?');
-    throw err;
+    chromeError = err;
+  }
+  try {
+    const browser = await chromium.launch();
+    console.error("Google Chrome was not found, so the checks use Playwright's Chromium.");
+    return browser;
+  } catch (err) {
+    const firstLine = (e) => String(e?.message || e).split('\n')[0];
+    console.error(
+      [
+        'Could not start a browser for the checks.',
+        `  Google Chrome (channel "chrome"): ${firstLine(chromeError)}`,
+        `  Playwright's Chromium: ${firstLine(err)}`,
+        'Install Google Chrome, or run: npx playwright install chromium',
+        '(on Linux: npx playwright install --with-deps chromium)',
+      ].join('\n'),
+    );
+    throw chromeError;
   }
 }
 
