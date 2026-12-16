@@ -41,7 +41,8 @@ Most contributions are data edits, so the existing pages apply the design by the
 - **Logos and diagrams:** SVG when the source has one.
 - **Photos:** JPEG at quality 85, at most 2400 pixels wide. **Figures and screenshots with text:** PNG, at most 2400 pixels wide.
 - **Remove location data and turn the picture upright.** Phone photos record where they were taken. The command below does both.
-- **Alt text** says what the picture shows, in a short sentence ("Lab members on a mountain summit with a wide valley view behind them"). Do not start with "Image of" or "Photo of". A purely decorative picture has `""`.
+- **Alt text** says what the picture shows, in a short sentence ("Lab members on a mountain summit with a wide valley view behind them"). Write it from what you see in the picture, not from the story's text. Do not start with "Image of" or "Photo of". A purely decorative picture has `""`.
+- **Picture and text agree.** If the picture plainly does not match the text (the story is about a hike and the photo shows people indoors), ask the person whether it is the right file before you use it.
 - **Consent:** the person confirms they may publish the picture (they took it, or its owner agreed; a publisher's figure needs a license that allows reuse, such as CC BY) and that the people in it agreed to appear on the website.
 - **File names:** lowercase words joined by hyphens, no spaces: `lab-retreat-2026.jpg`. The live site treats names as case-sensitive.
 - Do not replace or delete existing pictures unless the request is exactly that.

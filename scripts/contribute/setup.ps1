@@ -40,10 +40,13 @@ if ($Help) {
 
 # ------------------------------------------------------------------ helpers
 function Update-SessionPath {
-  # winget installs change the PATH for new terminals; load it into this one too.
-  $machine = [Environment]::GetEnvironmentVariable('Path', 'Machine')
-  $user = [Environment]::GetEnvironmentVariable('Path', 'User')
-  $env:Path = (@($machine, $user) | Where-Object { $_ }) -join ';'
+  # winget installs change the PATH for new terminals; add the new folders to this one too. Folders
+  # already on this window's PATH stay where they are (including ones added only for this session);
+  # the new ones go first, so a tool installed just now is the one found.
+  $current = @($env:Path -split ';' | Where-Object { $_ })
+  $saved = @(([Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')) -split ';' | Where-Object { $_ })
+  $new = @($saved | Where-Object { $current -notcontains $_ } | Select-Object -Unique)
+  if ($new.Count -gt 0) { $env:Path = (@($new) + @($current)) -join ';' }
 }
 
 function Test-Command([string]$Name) {
@@ -68,7 +71,8 @@ function Write-Row([string]$Status, [string]$Label, [string]$Detail) {
   Write-Host ('  {0,-9} {1,-26} {2}' -f $Status, $Label, $Detail)
 }
 
-# The site's build tool (Vite 8) needs Node.js ^20.19 or >=22.12; the deploy uses 22.
+# The site's build tool (Vite 8) needs Node.js ^20.19 or >=22.12 (newer versions such as 24 or 26 work
+# too); the deploy uses 22.
 function Test-NodeVersion([string]$Version) {
   if (-not $Version) { return $false }
   $parts = $Version.TrimStart('v').Split('.')
@@ -269,7 +273,7 @@ function Get-Report {
 $Missing = Get-Report
 if ($Check) {
   if ($Missing.Count -eq 0) { Write-Host 'Nothing to install.'; exit 0 }
-  Write-Host ('Missing: ' + (Get-Friendly $Missing.ToArray()) + '. Run this script without -Check to install.')
+  Write-Host ('Missing: ' + (Get-Friendly $Missing.ToArray()) + '. To install, run this script again with -Yes instead of -Check (after the person agrees).')
   exit 1
 }
 if ($Missing.Count -eq 0) { Write-Host 'Nothing to install.'; exit 0 }

@@ -6,7 +6,7 @@
 //   node scripts/qa/shell-states.mjs --base http://localhost:4173 --out qa-output/states
 // Options: --route /research/genetics (page to use; default /research/genetics)
 import { resolve } from 'node:path';
-import { ensureDir, gotoAndSettle, launch, newContext, parseArgs, performAction, routeSlug } from './lib.mjs';
+import { checkServer, ensureDir, gotoAndSettle, launch, newContext, parseArgs, performAction, routeSlug } from './lib.mjs';
 
 const args = parseArgs();
 const base = String(args.base || 'http://localhost:4173').replace(/\/$/, '');
@@ -24,6 +24,7 @@ const STATES = [
   { width: 390, action: 'scroll:500', name: 'sticky' },
 ];
 
+await checkServer(base, args);
 const browser = await launch();
 for (const s of STATES) {
   const context = await newContext(browser, s.width, 900);

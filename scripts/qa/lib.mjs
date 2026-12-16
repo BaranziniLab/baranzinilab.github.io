@@ -1,12 +1,74 @@
 // Shared helpers for the QA scripts (screenshot.mjs, check-layout.mjs, shell-states.mjs).
 // Uses the system Chrome through Playwright (channel: 'chrome'), or Playwright's own Chromium when Chrome
 // is not installed (`npx playwright install chromium`).
-import { readFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 export const HERE = dirname(fileURLToPath(import.meta.url));
+const DIST_INDEX = resolve(HERE, '..', '..', 'dist', 'index.html');
+
+/** The hashed /assets/ files an index.html loads: a fingerprint of one build (same as serve.mjs). */
+function buildFingerprint(html) {
+  return [...String(html).matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)]
+    .map((m) => m[1])
+    .sort()
+    .join(' ');
+}
+
+/**
+ * For a local --base, make sure the server answers and serves this folder's build (dist/), so a
+ * check never reports PASS for another program on the same port or for an old build. A Vite
+ * development server is accepted with a note. Remote bases (the live site) are not checked.
+ * --any-server skips the check. Exits with code 2 when the server is wrong or silent.
+ */
+export async function checkServer(base, args = {}) {
+  if (args['any-server']) return;
+  let host;
+  try {
+    host = new URL(base).hostname;
+  } catch {
+    console.error(`--base ${base} is not a web address, such as http://localhost:4173`);
+    process.exit(2);
+  }
+  if (!['localhost', '127.0.0.1', '[::1]'].includes(host) && !host.endsWith('.localhost')) return;
+  let html = null;
+  try {
+    const res = await fetch(`${base}/`, { signal: AbortSignal.timeout(10000) });
+    if (res.status < 400) html = await res.text();
+  } catch {
+    html = null;
+  }
+  if (html === null) {
+    console.error(
+      [
+        `Nothing serves the site at ${base}/.`,
+        'Start this folder\'s QA server first, and use the address on its READY line:',
+        '  npm run serve:qa -- --port auto',
+      ].join('\n'),
+    );
+    process.exit(2);
+  }
+  if (html.includes('/@vite/client')) {
+    console.error(`Note: ${base} is a development server, so the checks test the source files, not the build.`);
+    return;
+  }
+  if (!existsSync(DIST_INDEX)) return;
+  const want = buildFingerprint(readFileSync(DIST_INDEX, 'utf8'));
+  if (want && buildFingerprint(html) !== want) {
+    console.error(
+      [
+        `The server at ${base} is not serving this folder's build (${dirname(DIST_INDEX)}).`,
+        'Another program may be using the port, or the server was started from another folder.',
+        'Start this folder\'s QA server on a free port, and use the address on its READY line:',
+        '  npm run serve:qa -- --port auto',
+        '(Add --any-server to check that server anyway.)',
+      ].join('\n'),
+    );
+    process.exit(2);
+  }
+}
 
 /** --key value / --key=value / --flag parsing. Repeated keys collect into arrays. */
 export function parseArgs(argv = process.argv.slice(2)) {

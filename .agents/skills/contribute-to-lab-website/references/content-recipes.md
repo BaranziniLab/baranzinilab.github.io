@@ -12,7 +12,7 @@ Rules for every recipe:
 - `scripts/qa/routes.json` lists the routes the checks visit. When a route you remove is listed under `"dynamic"`, replace it with another live route of the same kind and add the old one under `"redirects"`.
 - Find existing text with `git grep -n "a few exact words" -- src/data` (works on every system).
 
-Check routes are given for Step 5 as a comma-separated list for `--routes`.
+Check routes are given for Step 5 as a comma-separated list for `--routes`, in single quotes. Keep the quotes when you paste them: zsh, the macOS shell, reads the `?` in routes such as `/search?q=retreat` as a wildcard and stops with "no matches found". Example: `npm run qa:layout -- --base <address> --routes '/,/news,/search?q=retreat' --widths 1440,768,390`.
 
 ## News item
 
@@ -72,10 +72,10 @@ A real entry:
 
 Fields:
 
-- `date` is `YYYY-MM-DD`. `dateDisplay` is the month name, a two-digit day and the year: `December 05, 2026`, `February 07, 2020`.
+- `date` is `YYYY-MM-DD`. `dateDisplay` is the month name, a two-digit day and the year: `December 05, 2026`, `February 07, 2020`. The News page and the story page print `dateDisplay` as it is; the home page formats `date` by itself (`December 5, 2026`). That difference is expected.
 - `author` is the name to print as "By <name>", or `null`.
 - `summary` is plain text (no HTML) for the News list and the home page. A blank line (`\n\n`) starts a new paragraph.
-- `html` is the story. Put every link of `links` inside the text too: the article page lists only links the text does not already show.
+- `html` is the story. Put every link of `links` inside the text too: the article page lists only links the text does not already show. With no links, `links` is `[]`.
 - `image` is the story's picture, shown above the text on the article page and as the thumbnail in lists. Keep `imageInBody: false` and do not repeat the picture inside `html`. With no picture, `image` is `null` and `imageAlt` is `""`.
 - `legacy` is `null` for new items.
 
@@ -85,7 +85,7 @@ The home page shows the four newest stories, so a new item appears there automat
 
 Biorouter release news follows the "News" section of `CLAUDE.md` instead (one item that tracks the newest release, with a redirect from its old route). Leave it to the maintainers unless the person asks for exactly that.
 
-Check: `/,/news,/news/<slug>,/search?q=<a word from the title>`.
+Check: `'/,/news,/news/<slug>,/search?q=<a word from the title>'`.
 
 ## New lab member
 
@@ -135,7 +135,7 @@ In `scripts/publications/members.json`, add the member's PubMed-style name (surn
 
 Photo: a headshot, ideally square or portrait, at least 400 pixels wide. Prepare it as in `style-guardrails.md` and save it as `public/images/people/<slug>.jpg`.
 
-Check: `/people,/people/<slug>,/search?q=<surname>`.
+Check: `'/people,/people/<slug>,/search?q=<surname>'`.
 
 ## Member leaves (to alumni)
 
@@ -177,7 +177,7 @@ Ask for: the years they were in the lab ("2021-2025"), their new position, insti
 
 Their papers stay on the site. The "Lab members" list on each publication page comes from `people.json`, so it updates by itself.
 
-Check: `/people,/alumni,/alumni/<slug>` with `--redirects` added to the `qa:layout` command.
+Check: `'/people,/alumni,/alumni/<slug>'` with `--redirects` added to the `qa:layout` command.
 
 ## Alumni update
 
@@ -195,7 +195,7 @@ Find the entry by name (`git grep -n "Name" -- src/data/alumni.json`). Change th
 
 A new alumnus who was never listed gets the shape in "Member leaves", placed by their years.
 
-Check: `/alumni,/alumni/<slug>`.
+Check: `'/alumni,/alumni/<slug>'`.
 
 ## Lab Photos picture
 
@@ -221,7 +221,7 @@ Add one object at the **top** of `images` (newest first). A real entry:
 - The page shows each photo whole at its own proportions: portrait photos sit beside their caption, landscape photos run the full column. Nothing is cropped.
 - File name: `public/images/pages/lab-<short-description>.jpg`.
 
-Check: `/lab-photos`.
+Check: `'/lab-photos'`.
 
 ## Page text
 
@@ -243,7 +243,7 @@ Where the words live:
 
 Home page slide, if the person wants one: `home.json` `slides` entries are `{"title", "text", "link": {"label", "href"} or null, "image": "/images/home/<file>", "imageAlt"}`. The carousel's teal progress bar adds a segment for each slide by itself.
 
-Check: the changed page, plus `/search?q=<a changed word>`.
+Check: the changed page, plus the search for a changed word: `'<page>,/search?q=<a changed word>'`.
 
 ## Typo fix
 
@@ -308,7 +308,7 @@ Removing (the position is filled):
 3. If `/openings/<slug>` is under `"dynamic"` in `scripts/qa/routes.json`, replace it with another opening, or remove it when no other exists, and add it under `"redirects"` with the target `/openings`.
 4. If this empties the "Join Our Team" list, say so in the pull request: what the box should show then is a design question for the maintainers.
 
-Check: `/openings,/openings/<slug>,/about` (the sidebar), with `--redirects` when you removed one.
+Check: `'/openings,/openings/<slug>,/about'` (the sidebar), with `--redirects` when you removed one.
 
 ## Resources entry
 
@@ -345,7 +345,7 @@ Page 1 (`/resources`) shows SPOKE and the group with `"key": "current"` ("Softwa
 - The first link shows as a button and the others as text links. External links open in a new tab by themselves.
 - Add a new tool at the top of `"current"`, unless the person says otherwise.
 
-Check: `/resources,/resources?page=2,/search?q=<name>`.
+Check: `'/resources,/resources?page=2,/search?q=<name>'`.
 
 ## Publication
 
@@ -375,23 +375,38 @@ Publications are never edited by hand. The scripts in `scripts/publications/` fe
 
    The script uses `scripts/publications/members.json` to link lab members.
 
-Check: `/publications,/publications/<slug>,/people/sergio-baranzini-phd` and the pages of the lab members on the paper.
+Check: `'/publications,/publications/<slug>,/people/sergio-baranzini-phd'` and the pages of the lab members on the paper.
 
 ## Layout or design proposal
 
-The site follows one design system (`DESIGN.md`). A proposal changes how something looks or is arranged, never the system's look itself.
+The site follows one design system (`DESIGN.md`). A proposal changes how something looks or is arranged within that system, never the system's look itself.
 
 1. Ask what the person wants to improve: which page, what looks wrong or is missing, and on which screen (computer, phone).
-2. Read `DESIGN.md` sections 1 (principles), 2 (tokens), 4 (page template), 5 (components), and the page's code in `src/pages/<section>/`.
-3. Take "before" screenshots from the live site:
+2. Read `DESIGN.md` sections 1 (principles), 2 (tokens), 4 (page template), 5 (components) and 6 (writing a page, with the page patterns), and the page's code in `src/pages/<section>/`.
+3. Compare the request with the rules before you edit. These principles in `DESIGN.md` section 1 block most requests for a new look:
+   - 1, Calm: "Nothing glows, bounces or gradients."
+   - 3, Rows, not cards, for anything enumerable: "A box never sits inside a box."
+   - 4, Colour is evidence: "No coloured section backgrounds, no decorative colour."
+   - 5: "Nothing else casts a shadow" (only the menu's dropdown does).
+   - 6: "A headline is one colour."
+
+   Values that a section fixes (a thumbnail size, an image ratio, a page pattern in section 6) are rules too. When the request conflicts with one, tell the person in plain words which rule it is, why the site has it, and what you can do instead, as in Step 3.4 of the skill. Offer the closest version that fits the system, a proposal that only describes the idea for the maintainers (no code change), or both. Get a yes before you edit.
+4. Take "before" screenshots from the live site:
 
    ```bash
-   npm run qa:shots -- --base https://baranzinilab.ucsf.edu --routes <route> --widths 1440,390 --out qa-output/before
+   npm run qa:shots -- --base https://baranzinilab.ucsf.edu --routes '<route>' --widths 1440,390 --out qa-output/before
    ```
 
-4. Make the smallest change that solves it with what exists: reorder content in the data, use an existing component or prop (`Row` with `thumbSize`, `Img` with another `ratio`, a `Button` variant), or page CSS in the page's own `.css` file using tokens only.
-5. Not without the maintainers: new colors, fonts, sizes, shadows or other tokens; restyling a shared component from page CSS; new components; changes to the header, menu or footer; new routes. If the request needs one of these, build the closest version that uses the existing system and explain the gap.
-6. Take "after" screenshots (Step 5.5) at 1440, 1024, 768 and 390.
-7. Open the pull request as a draft titled "Proposal: <what changes>", with the problem, the change, the trade-off, what `DESIGN.md` lacks (if anything), and the before and after screenshots.
+5. Make the smallest change that solves it with what exists: reorder content in the data, use an existing component or prop (`Row` with `thumbSize`, `Img` with another `ratio`, a `Button` variant), or page CSS in the page's own `.css` file using tokens only.
+6. Not without the maintainers: new colors, fonts, sizes, shadows or other tokens; restyling a shared component from page CSS; new components; changes to the header, menu or footer; new routes. If the request needs one of these, build the closest version that uses the existing system, or none at all, and explain the gap.
+7. If the change alters a value that `DESIGN.md` documents (for example a thumbnail size in section 6), change that line of `DESIGN.md` in the same commit, so the design system and the site agree.
+8. When the closest version is no code change, the proposal is still a draft pull request. Make an empty commit so there is something to open it from, and put the whole idea in the body:
+
+   ```bash
+   git commit --allow-empty -m "Proposal: <what changes>" -m "Describes the idea for the maintainers; no files change."
+   ```
+
+9. Take "after" screenshots (Step 5.6) at 1440, 1024, 768 and 390, unless nothing changed. Each one of a changed page must differ from its "before" picture.
+10. Open the pull request as a draft titled "Proposal: <what changes>", with the problem, the change, the trade-off, what `DESIGN.md` lacks (if anything), and the before and after screenshots. Under "Notes for the maintainers", quote each `DESIGN.md` rule that shaped or blocked the request, with its section and number, for example: DESIGN.md 1.4, "No coloured section backgrounds, no decorative colour."
 
 Check: the changed pages at `--widths 1440,1024,768,390`.

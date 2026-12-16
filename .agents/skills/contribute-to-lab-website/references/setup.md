@@ -8,7 +8,7 @@ The setup scripts (`scripts/contribute/setup.sh` for macOS and Linux, `scripts/c
 | --- | --- | --- | --- |
 | Git | Keeps track of changes and sends them to GitHub | 2.23 or newer (for `git switch`) | yes |
 | GitHub CLI (`gh`) | Signs in to GitHub, makes forks, opens pull requests | any 2.x; newer ones can attach screenshots (`gh pr create --attach`) | yes |
-| Node.js and npm | Build and preview the site, run the checks | 20.19+ or 22.12+ (Vite 8). Install 22: the deploy uses 22 | yes |
+| Node.js and npm | Build and preview the site, run the checks | 20.19+ or 22.12+ (Vite 8); newer versions such as 24 or 26 work too. Install 22: the deploy uses 22 | yes |
 | A browser for the checks | `npm run qa:layout` and `npm run qa:shots` drive it | Google Chrome, or Playwright's Chromium | yes |
 | ImageMagick | Prepare pictures: rotate, remove location data, resize | 6 or 7 | for pictures |
 | Python 3 | The publication scripts in `scripts/publications/` | 3.8 or newer | for publications |
@@ -66,6 +66,8 @@ Install:
    node --version
    ```
 
+   An agent's shell may not read `~/.zprofile`. Then start each command with the setup script's PATH line, which adds Homebrew and `node@22` only when the shell lacks them: `eval "$(bash scripts/contribute/setup.sh --print-path)" && node --version`.
+
 4. **Browser for the checks.** Google Chrome, if it is installed, is used as it is. Otherwise install Playwright's Chromium inside the website folder (no administrator password; a few hundred megabytes in `~/Library/Caches/ms-playwright`):
 
    ```bash
@@ -101,12 +103,12 @@ winget install --id GitHub.cli -e --source winget
 winget install --id OpenJS.NodeJS.22 -e --source winget
 ```
 
-`OpenJS.NodeJS.LTS` also works: any Node.js from 22.12 on is fine. When an agent runs winget without a person at the keyboard, add `--accept-package-agreements --accept-source-agreements` (after the person agreed to the installs).
+`OpenJS.NodeJS.LTS` (currently Node.js 24) also works: any Node.js from 22.12 on is fine. When an agent runs winget without a person at the keyboard, add `--accept-package-agreements --accept-source-agreements` (after the person agreed to the installs).
 
-Then close PowerShell and open a new one, or load the new PATH into the current window:
+Then close PowerShell and open a new one, or add the new folders to the current window's PATH (this keeps what is already there):
 
 ```powershell
-$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+$env:Path = $env:Path + ';' + [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
 ```
 
 Browser for the checks: Google Chrome, if installed, is used as it is. Otherwise, inside the website folder:
@@ -165,7 +167,7 @@ sudo apt-get update
 sudo apt-get install -y gh
 ```
 
-Node.js 22 from NodeSource (Ubuntu's own Node.js is too old on most releases):
+Node.js 22 from NodeSource (Ubuntu's own Node.js is too old on most releases). This runs NodeSource's official install script as root, as its own instructions say:
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh
@@ -194,9 +196,17 @@ Optional: `sudo apt-get install -y imagemagick python3`. Ubuntu's ImageMagick 6 
 
 ## Linux: Fedora and RHEL (dnf)
 
+Check what Node.js the system offers before installing it:
+
+```bash
+dnf -q repoquery --latest-limit 1 --qf '%{version}\n' nodejs   # needs 20.19+ or 22.12+
+```
+
+Install (use the system's `nodejs npm` only when that version is new enough; otherwise leave them out and use NodeSource below):
+
 ```bash
 sudo dnf install -y git gh nodejs npm
-node --version             # needs v20.19+ or v22.12+
+node --version
 ```
 
 If `gh` is not in the system's repositories, add GitHub's:
@@ -208,13 +218,17 @@ sudo dnf config-manager addrepo --from-repofile=https://cli.github.com/packages/
 sudo dnf install -y gh --repo gh-cli
 ```
 
-If Node.js is too old, install 22 from NodeSource:
+If Node.js is too old, install 22 from NodeSource. On RHEL 8 and 9, first turn off the system's `nodejs` module, which would otherwise hide NodeSource's package (Fedora has no modules; the line does nothing there):
 
 ```bash
+sudo dnf module disable -y nodejs
 curl -fsSL https://rpm.nodesource.com/setup_22.x -o /tmp/nodesource_setup.sh
 sudo bash /tmp/nodesource_setup.sh
 sudo dnf install -y nodejs
+sudo dnf upgrade -y nodejs     # replaces an older system Node.js, if one was installed
 ```
+
+Without administrator rights, use nvm as on Debian and Ubuntu.
 
 Browser: `npx playwright install chromium` inside the website folder. Playwright installs Chromium's system libraries only on Debian and Ubuntu; if Chromium does not start on Fedora, install Google Chrome (x86_64): `sudo dnf install -y https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm`.
 
@@ -253,6 +267,7 @@ Never ask for, or type, the person's password, a personal access token or a two-
 
 ## Folder and code
 
-- Put the code in the home folder: `~/baranzinilab.github.io` (Windows `$HOME\baranzinilab.github.io`). Avoid synced folders (Desktop, Documents, iCloud, OneDrive).
+- Put the code in a new, empty folder in the home folder, such as `~/baranzinilab-website` (Windows `$HOME\baranzinilab-website`). Avoid synced folders (Desktop, Documents, iCloud, OneDrive).
 - Install the project's packages with `npm ci`, never `npm install`.
 - The QA scripts use the system Chrome first and Playwright's Chromium when Chrome is missing (`scripts/qa/lib.mjs`).
+- Local servers: `npm run serve:dev` (to look at the site) and `npm run serve:qa -- --port auto` (the build, for the checks) pick a free port and print `READY <address>`; `npm run serve:stop` stops them. The QA scripts refuse a local address that does not serve this folder's build.

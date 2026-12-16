@@ -20,11 +20,12 @@
 //   node scripts/qa/check-layout.mjs --all --redirects                         (also verify legacy redirects)
 // Options: --json <file> (write the JSON report; "-" prints JSON to stdout and the summary to stderr),
 //          --height 900, --action <see screenshot.mjs>, --ignore type1,type2 (skip issue types),
-//          --quiet (only the summary).
+//          --quiet (only the summary), --any-server (skip the check that a local --base serves this
+//          folder's dist/; see checkServer in lib.mjs).
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { analyzePage } from './analyze.js';
-import { ensureDir, gotoAndSettle, launch, loadRouteFile, newContext, parseArgs, performAction, resolveRoutes, resolveWidths } from './lib.mjs';
+import { checkServer, ensureDir, gotoAndSettle, launch, loadRouteFile, newContext, parseArgs, performAction, resolveRoutes, resolveWidths } from './lib.mjs';
 
 const args = parseArgs();
 const base = String(args.base || 'http://localhost:4173').replace(/\/$/, '');
@@ -37,6 +38,7 @@ const jsonTarget = args.json && args.json !== true ? String(args.json) : null;
 const log = jsonTarget === '-' ? (...a) => console.error(...a) : (...a) => console.log(...a);
 const origin = new URL(base).origin;
 
+await checkServer(base, args);
 const browser = await launch();
 const results = [];
 

@@ -36,6 +36,6 @@
 
 ## Notes for the maintainers
 
-<!-- Questions, anything left for the maintainers to decide, problems noticed elsewhere. For a proposal: the problem, the trade-off, and what DESIGN.md lacks. Write "None." if there is nothing. -->
+<!-- Questions, anything left for the maintainers to decide, problems noticed elsewhere. For a proposal: the problem, the trade-off, what DESIGN.md lacks, and the DESIGN.md rules that shaped it, quoted with their sections. Write "None." if there is nothing. -->
 
 Prepared with: <!-- Biorouter, Codex, Claude Code, or by hand -->

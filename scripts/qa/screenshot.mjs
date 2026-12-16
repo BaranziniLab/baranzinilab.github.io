@@ -9,9 +9,10 @@
 //
 // Files: <out>/<route-slug>@<width>.png (with an action: <route-slug>@<width>--<action>.png;
 // action shots capture the viewport, not the full page, unless --full is passed).
-// Options: --height 900 (viewport height), --full / --no-full, --action menu|dropdown:<Label>|hover:<Label>|scroll:<px>|focus:<n>
+// Options: --height 900 (viewport height), --full / --no-full, --action menu|dropdown:<Label>|hover:<Label>|scroll:<px>|focus:<n>,
+//          --any-server (skip the check that a local --base serves this folder's dist/; see checkServer in lib.mjs)
 import { resolve } from 'node:path';
-import { ensureDir, gotoAndSettle, launch, newContext, parseArgs, performAction, resolveRoutes, resolveWidths, routeSlug } from './lib.mjs';
+import { checkServer, ensureDir, gotoAndSettle, launch, newContext, parseArgs, performAction, resolveRoutes, resolveWidths, routeSlug } from './lib.mjs';
 
 const args = parseArgs();
 const base = String(args.base || 'http://localhost:4173').replace(/\/$/, '');
@@ -22,6 +23,7 @@ const height = parseInt(args.height || '900', 10);
 const action = args.action && args.action !== true ? String(args.action) : null;
 const fullPage = args['no-full'] ? false : args.full ? true : !action;
 
+await checkServer(base, args);
 const browser = await launch();
 let failures = 0;
 for (const width of widths) {

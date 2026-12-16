@@ -16,12 +16,12 @@ The agent follows the skill in `.agents/skills/contribute-to-lab-website/`, whic
 | Codex | https://developers.openai.com/codex | In the Codex app, choose the folder as the project. In a terminal: `cd` to the folder, then run `codex`. |
 | Claude Code | https://claude.com/product/claude-code | In the Claude desktop app, open Code and choose the folder. In a terminal: `cd` to the folder, then run `claude`. |
 
-The first time, start the agent in your home folder. The agent puts the code in a folder named `baranzinilab.github.io` there; start it in that folder from then on. Paste this prompt and replace the part in brackets with your change:
+The first time, make a new, empty folder for the website in your home folder, for example `baranzinilab-website`. Do not use the Desktop, Documents, iCloud or OneDrive: they sync files, which slows the project down. On a Mac, open Finder, choose Go > Home, then File > New Folder. On Windows, open File Explorer, go to `C:\Users\<your name>`, and choose New > Folder. Start the agent in that folder. The agent puts the code there, and you start it in the same folder every time after that. Paste this prompt and replace the part in brackets with your change:
 
 ```text
 I want to update the Baranzini Lab website (https://baranzinilab.ucsf.edu/). I don't know how to program, so please do every technical step for me, explain each step in plain words, and ask me before you install anything or do anything I need to approve.
 
-Follow the lab's contribution skill exactly. If the website code is already on this computer (a folder named baranzinilab.github.io in my home folder), use the skill in it: .agents/skills/contribute-to-lab-website/SKILL.md. If not, read the skill at https://raw.githubusercontent.com/BaranziniLab/baranzinilab.github.io/main/.agents/skills/contribute-to-lab-website/SKILL.md (use curl if you cannot open web pages; its reference files are in the references/ folder next to it), and follow its steps to set up this computer, install whatever is missing, and get the code from https://github.com/BaranziniLab/baranzinilab.github.io.
+Follow the lab's contribution skill exactly. If the website code is already on this computer (in this folder, or in a folder named baranzinilab-website or baranzinilab.github.io in my home folder), update it from GitHub first, then use the skill in it: .agents/skills/contribute-to-lab-website/SKILL.md. If not, read the skill at https://raw.githubusercontent.com/BaranziniLab/baranzinilab.github.io/main/.agents/skills/contribute-to-lab-website/SKILL.md (use curl if you cannot open web pages; its reference files are in the references/ folder next to it), and follow its steps to set up this computer, install whatever is missing, and get the code from https://github.com/BaranziniLab/baranzinilab.github.io into this folder.
 
 Keep to the website's existing style, and use only what I give you: don't invent text, dates or details. When you are done, open a pull request for the lab's maintainers to review and give me the link.
 
@@ -29,9 +29,9 @@ What I want to change:
 [Describe your change here. For example: "Add a news item about our lab retreat on December 5, 2026, with this text: ...". If you have pictures, save them on this computer, for example in Downloads, and write their file names here.]
 ```
 
-If a maintainer asks for changes, GitHub emails you. Start the agent in the `baranzinilab.github.io` folder and say: "Address the review comments on my pull request <link>".
+If a maintainer asks for changes, GitHub emails you. Start the agent in your website folder and say: "Address the review comments on my pull request <link>".
 
-Maintainers: `npm run contribute:check` reports what a contributor's computer is missing, and `scripts/contribute/` holds the setup scripts the skill runs.
+Maintainers: `npm run contribute:check` reports what a contributor's computer is missing, `scripts/contribute/` holds the setup scripts the skill runs, and `npm run serve:dev`, `npm run serve:qa -- --port auto` and `npm run serve:stop` start and stop the local servers it uses.
 
 ## Status
 

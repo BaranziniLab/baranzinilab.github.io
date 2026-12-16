@@ -496,18 +496,29 @@ Data: `pages['/resources'].resources` = `{ featured, groups: [{ key, title, page
 - **Search:** `searchIndex.js` adds one "Pages" record per tool (title = name, text = full name +
   description, meta "Resources · <group>"), linked to `/resources#<key>` or `/resources?page=2#<key>`.
 
-## 7. QA (`scripts/qa`, Playwright with the system Chrome; no browser download)
+## 7. QA (`scripts/qa`, Playwright with the system Chrome, or Playwright's Chromium when Chrome is missing)
 
 Serve a build, or use the dev server:
 
 ```bash
-npm run serve:qa                                    # vite build && vite preview --port 4173 --strictPort
-npx vite --port 5181 --strictPort --bypass-lock     # dev server on your own port (also shows React warnings)
+npm run serve:qa                                    # vite build, then vite preview on 4173 (stops if the port is taken)
+npm run serve:qa -- --port auto                     # the same on the first free port from 4173
+npm run serve:dev                                   # dev server on the first free port from 5173 (also shows React warnings)
+npm run serve:stop                                  # stop the servers serve:qa and serve:dev started from this folder
+npx vite --port 5181 --strictPort --bypass-lock     # dev server on your own port, by hand
 ```
-Vite 8 allows one dev and one preview process per project unless `--bypass-lock` is passed. When several
-people (or agents) work at once, each runs its own dev server on its own port with `--bypass-lock`, passes
-that port as `--base`, and stops only its own server. Do not run `serve:qa` in parallel: concurrent builds
-overwrite the same `dist/`.
+`scripts/qa/serve.mjs` behind these commands refuses a port another program answers on, prints
+`READY <address>` once the server serves this folder's site, and records the server in `qa-output/servers/`
+for `serve:stop`, which stops only those. A running preview serves each new `npm run build` without a
+restart. Vite 8 allows one dev and one preview process per project unless `--bypass-lock` is passed;
+serve.mjs passes it to its servers, not to its build. When several people (or agents) work at once, each
+runs its own server on its own port, passes that port as `--base`, and stops only its own server. Do not
+run `serve:qa` in parallel: concurrent builds overwrite the same `dist/`.
+
+The QA scripts check a local `--base` before they start: it must answer and serve this folder's `dist/`
+(the same hashed assets as `dist/index.html`), or they stop with exit code 2. A check therefore never
+passes against another program on the same port or an old build. A dev server is accepted with a note;
+remote bases (the live site) are not checked. `--any-server` skips the check.
 
 Screenshots (full page, fonts and lazy images loaded, reduced motion so reveals are at rest):
 

@@ -12,13 +12,14 @@ Every contribution ends in one pull request on BaranziniLab/baranzinilab.github.
 
 - Write in plain words. Replace each `<!-- ... -->` comment with the answer, and delete the comments.
 - Tick a box (`- [x]`) only when it is true. When an item does not apply (no pictures, nothing removed), tick it and add "(not applicable)".
+- A change with no new text or pictures (most layout proposals) replaces the four "Content and permissions" lines with one line: `No new text or pictures.`
 - "Pages to look at" lists paths, such as `/news/lab-retreat-2026`, so a maintainer can open them on a local preview.
-- "Requested by" is the contributor's name as they gave it. Do not add their email or other personal details.
+- "Requested by" is the contributor's name as they gave it (Step 3.2 of the skill asks for it), and their role if they want it shown. Do not add their email or other personal details.
 - "Screenshots": with `--attach`, reference each file in the body as `![The News page at desktop width](qa-output/contrib/news@1440.png)` and pass the same file with `--attach`; gh uploads it and rewrites the link. Without `--attach`, describe the change in words (what moved, what is new) and say that screenshots can be added in a comment.
-- "Notes for the maintainers": anything they must decide, anything you noticed but did not change, any original-site text that changed, and for a proposal the problem, the trade-off and what `DESIGN.md` lacks.
+- "Notes for the maintainers": anything they must decide, anything you noticed but did not change, any original-site text that changed, and for a proposal the problem, the trade-off, what `DESIGN.md` lacks, and each `DESIGN.md` rule that shaped or blocked the request, quoted with its section (for example: DESIGN.md 1.4, "No coloured section backgrounds, no decorative colour.").
 - "Prepared with": the agent's name (Biorouter, Codex or Claude Code).
 
-Write the body to a file outside the repository and pass it with `--body-file`:
+Write the body to a file outside the repository and pass it with `--body-file`, running the command from the website folder (gh finds the screenshots named in the body there):
 
 ```bash
 gh pr create --repo BaranziniLab/baranzinilab.github.io --base main --head <head> \
@@ -69,7 +70,7 @@ gh pr create --repo BaranziniLab/baranzinilab.github.io --base main --head <head
 
 ## Notes for the maintainers
 
-<!-- Questions, anything left for the maintainers to decide, problems noticed elsewhere. For a proposal: the problem, the trade-off, and what DESIGN.md lacks. Write "None." if there is nothing. -->
+<!-- Questions, anything left for the maintainers to decide, problems noticed elsewhere. For a proposal: the problem, the trade-off, what DESIGN.md lacks, and the DESIGN.md rules that shaped it, quoted with their sections. Write "None." if there is nothing. -->
 
 Prepared with: <!-- Biorouter, Codex, Claude Code, or by hand -->
 ```
