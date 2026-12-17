@@ -101,7 +101,7 @@ Add one object. The list is in page order: Sergio Baranzini first, then four gro
   "route": "/people/yihui-sun",
   "legacy": "/people/yihui-sun",
   "name": "Yihui Sun",
-  "position": "Bioinformatics Programmer",
+  "position": "Associate Specialist",
   "department": "Neurology",
   "departmentRaw": "M_Neurology",
   "photo": "/images/people/yihui-sun.jpg",
@@ -121,7 +121,7 @@ Add one object. The list is in page order: Sergio Baranzini first, then four gro
 Fields:
 
 - `legacy` is `null` for a new member.
-- `position`: use the wording already in use when it fits: "Postdoctoral Scholar", "Graduate Student", "Clinical Research Coordinator", "Associate Specialist", "Bioinformatics Programmer".
+- `position`: use the wording already in use when it fits: "Postdoctoral Scholar", "Graduate Student", "Clinical Research Coordinator", "Associate Specialist", "Associate Research Specialist".
 - `department` stays `"Neurology"` and `departmentRaw` `"M_Neurology"` (the page does not show them; everyone in the lab is in Neurology).
 - `photoPosition` is the focus point of the square crop, `"x% y%"`: `"50% 50%"` is the center, `"50% 30%"` moves the crop up toward a face near the top.
 - `photoAlt` is `""` (the name is printed beside the photo).
