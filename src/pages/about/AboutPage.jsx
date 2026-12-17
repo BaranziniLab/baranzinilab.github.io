@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
-import { PageLayout, Prose, RowList, Row, SectionHeader, Icon, Img } from '../../components';
+import { PageLayout, Prose, RowList, Row, SectionHeader, Icon } from '../../components';
 import pages from '../../data/pages.json';
 import { stripHtml as textOf } from '../../lib';
 import { toCrumbs, hostOf } from './aboutUtils.js';
+import { LabPhotoReveal } from './LabPhotoReveal.jsx';
 import './AboutPage.css';
 
 /**
@@ -27,9 +28,9 @@ function splitMembership(html = '') {
 }
 
 /**
- * /about: title and lead, the current lab group photo (pages['/about'].heroImage, shown whole at
- * its own proportions so nobody is cropped), then the intro line and the "member of" institutions
- * as external link rows. The old group photo stays retired (owner's decision).
+ * /about: title and lead, the lab photo (pages['/about'].heroImage: a focus pull from the mate to
+ * the team to the whole group on hover or tap, see LabPhotoReveal), then the intro line and the
+ * "member of" institutions as external link rows. The old group photos stay retired (owner's decision).
  */
 export default function AboutPage() {
   const page = pages['/about'];
@@ -42,19 +43,7 @@ export default function AboutPage() {
       lead={page.lead}
       breadcrumbs={toCrumbs(page.breadcrumbs)}
       className="about-page"
-      hero={
-        photo ? (
-          <Img
-            src={photo.src}
-            alt={photo.alt || ''}
-            width={photo.width}
-            height={photo.height}
-            rounded="surface"
-            eager
-            className="about-page__photo"
-          />
-        ) : null
-      }
+      hero={photo ? <LabPhotoReveal photo={photo} /> : null}
     >
       {intro ? <Prose html={intro} measure className="about-page__intro" /> : null}
 

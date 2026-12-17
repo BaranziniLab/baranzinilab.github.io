@@ -39,7 +39,7 @@ Anyone in the lab can propose a change, with no programming knowledge, through B
 - No "Give to UCSF" or donation links anywhere (owner's decision).
 - The product is spelled "Biorouter" in all visible text, never "BioRouter". URLs keep whatever casing the target uses.
 - Images: always use the highest-resolution original available. When an image looks soft, go back to its true source (the paper on the publisher's site, UCSF Profiles, the organization's own site) for the same picture at a higher resolution rather than upscaling. Prefer SVG for logos and diagrams.
-- The About page's hero is the current lab group photo (`/images/pages/baranzini-lab-group.jpg`, added 2026-12-11), shown whole, never cropped. The old group photo (`about-us-1-0.jpg`) stays retired: do not add it back.
+- The About page's hero (`src/pages/about/LabPhotoReveal.jsx`, added 2026-12-17) is a focus pull on hover or tap: the mate in focus (`/images/pages/baranzini-lab-mate.jpg`), then the team in focus behind it (`baranzini-lab-mate-team.jpg`), then the whole group (`baranzini-lab-group-2026.jpg`, which carries the alt text). All three are 3:2 crops with everyone in the group frame. The older group photos (`baranzini-lab-group.jpg` from 2026-12-11 and `about-us-1-0.jpg`) stay retired: do not add them back.
 - The home page lab diagram is a native SVG component (`src/pages/home/LabNetworkDiagram.jsx`), not an image.
 - List bullets are small rounded squares in the UCSF teal (the Biorouter marker style), never round dots.
 - Shapes are square, not circular: icon buttons (carousel ‹ ›, pagination, menu), markers and avatar thumbnails use rounded squares (radius tokens), never circles.

@@ -28,3 +28,125 @@
 .about-page__after {
   margin-top: var(--space-7);
 }
+
+/* The hero photo's focus pull (LabPhotoReveal): mate -> team -> whole group. The layers stack
+   group < team < mate and only the upper one fades, so the picture never dims on the way. Each
+   outgoing frame drifts and goes soft while the next one sharpens into place, like a lens refocusing. */
+.lab-reveal {
+  --lab-reveal-dur: calc(var(--dur-slow) * 1.4);
+  /* A symmetric ease-in-out (no bounce): the site's --ease front-loads the change, which makes a
+     crossfade read as a cut rather than a lens refocusing. */
+  --lab-reveal-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--r-surface);
+  background: var(--fill);
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lab-reveal__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity var(--lab-reveal-dur) var(--lab-reveal-ease),
+    filter var(--lab-reveal-dur) var(--lab-reveal-ease),
+    transform var(--lab-reveal-dur) var(--lab-reveal-ease);
+  will-change: opacity, filter, transform;
+}
+
+/* At rest: the mate in focus. The frames underneath wait out of focus. */
+.lab-reveal__group {
+  filter: blur(10px);
+  transform: scale(1.08);
+}
+
+.lab-reveal__team {
+  filter: blur(14px);
+  transform: scale(1.05);
+  /* Back at rest, the team frame returns only once the mate covers it again. */
+  transition-delay: var(--lab-reveal-dur);
+}
+
+/* Focus on the team: the mate drifts toward the camera and out of focus. */
+.lab-reveal:not([data-stage='mate']) .lab-reveal__mate {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.12);
+}
+
+.lab-reveal[data-stage='team'] .lab-reveal__team {
+  filter: none;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* The whole group: the team frame pulls back as the wide shot settles. */
+.lab-reveal[data-stage='group'] .lab-reveal__team {
+  opacity: 0;
+  filter: blur(8px);
+  transform: scale(0.94);
+  transition-delay: 0s;
+}
+
+.lab-reveal[data-stage='group'] .lab-reveal__group {
+  filter: none;
+  transform: none;
+}
+
+/* "Hover to meet the team": a paper label with the site's teal square marker; gone once revealed. */
+.lab-reveal__hint {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--r-element);
+  background: var(--paper);
+  color: var(--navy);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-medium);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-med) var(--ease),
+    transform var(--dur-med) var(--ease);
+}
+
+.lab-reveal__hint::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 1.5px;
+  background: var(--teal-dark);
+}
+
+.lab-reveal:not([data-stage='mate']) .lab-reveal__hint {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.lab-reveal__hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .lab-reveal {
+    cursor: pointer;
+  }
+
+  .lab-reveal__hint-fine {
+    display: none;
+  }
+
+  .lab-reveal__hint-touch {
+    display: inline;
+  }
+}
