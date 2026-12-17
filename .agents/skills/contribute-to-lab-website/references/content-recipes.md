@@ -91,9 +91,9 @@ Check: `'/,/news,/news/<slug>,/search?q=<a word from the title>'`.
 
 Files: `src/data/people.json`, `scripts/publications/members.json`, and the photo in `public/images/people/`.
 
-Ask for: the name as it should appear (with a degree if they use one, "Jane Doe, PhD"), the position, a short bio (the member's own words), a photo, and whether to show an email or links. Confirm that the member agreed to all of it.
+Ask for: the name as it should appear (with a degree if they use one, "Jane Doe, PhD"), their highest degree or whether they are a PhD student (it sets their place on the page), the position, a short bio (the member's own words), a photo, and whether to show an email or links. Confirm that the member agreed to all of it.
 
-Add one object. The list is in page order: Sergio Baranzini first, then everyone else by surname, A to Z. A real entry:
+Add one object. The list is in page order: Sergio Baranzini first, then four groups, each by surname, A to Z: (1) members with a PhD, MD or MD/PhD; (2) PhD students; (3) members with a master's degree; (4) everyone else (no master's degree, not a PhD student). Put the new member in their group, in surname order. A real entry:
 
 ```json
 {
