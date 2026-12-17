@@ -12,7 +12,7 @@ The site has one look, and contributions keep it. `DESIGN.md` (the design system
 - The lab's news lives under About Us > News (`/news`). There is no "News & Events" tab.
 - People pages show no department tag (everyone in the lab is in Neurology).
 - The Lab Team page lists people in the order of `src/data/people.json`: Sergio Baranzini first, then members with a PhD, MD or MD/PhD, then PhD students, then members with a master's degree, then everyone else; by surname, A to Z, within each group.
-- The About page's photo is the current lab group photo, `/images/pages/baranzini-lab-group.jpg`, shown whole and never cropped. The old group photo (`about-us-1-0.jpg`) stays retired.
+- The About page's photo is a hover or tap reveal from the mate to the team to the whole group (`/images/pages/baranzini-lab-mate.jpg`, `baranzini-lab-mate-team.jpg`, `baranzini-lab-group-2026.jpg`, all 3:2). A new group photo replaces the last one at 3:2 with everyone in the frame; ask a maintainer before changing the reveal. The older group photos (`baranzini-lab-group.jpg`, `about-us-1-0.jpg`) stay retired.
 - The home page's lab diagram is an SVG component (`src/pages/home/LabNetworkDiagram.jsx`), not an image. Do not replace it with a picture.
 - Publications are peer-reviewed, published work only, and they are added with the scripts in `scripts/publications/`, never by hand.
 - Link text says where the link goes ("Read the paper", "Release notes"), never "click here". Do not add emoji, exclamation marks or decoration the person did not write.
