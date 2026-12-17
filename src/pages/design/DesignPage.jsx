@@ -329,23 +329,23 @@ export default function DesignPage() {
           />
           <Row
             to="/people/gianmarco-bellucci-md"
-            title="Gianmarco Bellucci, MD"
+            title="Gianmarco Bellucci, MD, PhD"
             meta="thumb.position = people[].photoPosition ('2% 50%'), circle"
-            thumb={{ name: 'Gianmarco Bellucci, MD', src: '/images/people/gianmarco-bellucci-md.jpg', position: '2% 50%' }}
+            thumb={{ name: 'Gianmarco Bellucci, MD, PhD', src: '/images/people/gianmarco-bellucci-md.jpg', position: '2% 50%' }}
             thumbShape="circle"
             thumbSize="sm"
           />
           <Row
             to="/people/gianmarco-bellucci-md"
-            title="Gianmarco Bellucci, MD"
+            title="Gianmarco Bellucci, MD, PhD"
             meta="The same photo without a position: the centre of the frame"
-            thumb={{ name: 'Gianmarco Bellucci, MD', src: '/images/people/gianmarco-bellucci-md.jpg' }}
+            thumb={{ name: 'Gianmarco Bellucci, MD, PhD', src: '/images/people/gianmarco-bellucci-md.jpg' }}
             thumbShape="circle"
             thumbSize="sm"
           />
           <Row
             to="/people/gianmarco-bellucci-md"
-            title="Gianmarco Bellucci, MD"
+            title="Gianmarco Bellucci, MD, PhD"
             meta="Square thumb with thumb.position"
             thumb={{ src: '/images/people/gianmarco-bellucci-md.jpg', alt: '', position: '2% 50%' }}
             thumbShape="square"
