@@ -47,6 +47,7 @@ Anyone in the lab can propose a change, with no programming knowledge, through B
 - The home carousel's teal block is a progress indicator: one segment per slide, moving with the current slide.
 - There is no "News & Events" tab: the lab's own news lives under About Us > News (/news). /news-events redirects there.
 - People pages do not show a department tag: everyone in the lab is in Neurology, so the tag is redundant.
+- The Lab Team page (/people) shows `people.json` in file order: Sergio Baranzini first, then (1) PhD, MD or MD/PhD, (2) PhD students, (3) master's degree, (4) everyone else (no master's, not a PhD student), by surname A–Z within each group (owner's decision, 2026-12-17).
 
 ## News
 
